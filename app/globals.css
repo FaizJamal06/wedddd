@@ -1,0 +1,214 @@
+@import 'tailwindcss';
+
+/* Registered as colours so they can be interpolated if ever animated. Each scene carries its own stop's tokens
+   statically via data-stop (lib/theme.ts), so scrolling never restyles the whole document. */
+@property --fg { syntax: '<color>'; inherits: true; initial-value: #3e4a36; }
+@property --fg-muted { syntax: '<color>'; inherits: true; initial-value: #4f5b43; }
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #6e5524; }
+@property --shadow { syntax: '<color>'; inherits: true; initial-value: #5a4320; }
+@property --glow { syntax: '<color>'; inherits: true; initial-value: #fff0c8; }
+
+/* Palette values come from lib/theme.ts (injected as --c-*). Tailwind utilities read them live. */
+@theme inline {
+  --color-parchment: var(--c-parchment);
+  --color-moss: var(--c-moss);
+  --color-sage: var(--c-sage);
+  --color-gold: var(--c-gold);
+  --color-blush: var(--c-blush);
+  --color-ink: var(--c-ink);
+  --color-champagne: var(--c-champagne);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-accent: var(--accent);
+  --font-body: var(--stack-body);
+  --font-names: var(--stack-names);
+}
+
+html {
+  background: var(--c-parchment);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+}
+
+/* ---------- Root, fonts per language ---------- */
+
+.inv {
+  --stack-body: var(--font-fraunces), Georgia, serif;
+  --stack-names: var(--font-script), var(--font-fraunces), cursive;
+  position: relative;
+  isolation: isolate;
+  color: var(--fg);
+  font-family: var(--stack-body);
+  font-size: 17px;
+  line-height: 1.6;
+  font-variation-settings: 'SOFT' 50;
+}
+
+/* Bare Fraunces/Pinyon first (Latin-only unicode-range) keeps Latin digits and punctuation consistent; script glyphs
+   fall through to the language face before any system fallback can claim them (layout.tsx, --ff-*). */
+.inv:lang(hi) {
+  --stack-body: var(--ff-fraunces), var(--font-deva), var(--font-fraunces), serif;
+  --stack-names: var(--ff-script), var(--font-deva), var(--font-script), serif;
+}
+.inv:lang(ta) {
+  --stack-body: var(--ff-fraunces), var(--font-tamil), var(--font-fraunces), serif;
+  --stack-names: var(--ff-script), var(--font-tamil), var(--font-script), serif;
+}
+.inv:lang(ar) {
+  --stack-body: var(--ff-fraunces), var(--font-arabic), var(--font-fraunces), serif;
+  --stack-names: var(--ff-script), var(--font-arabic), var(--font-script), serif;
+}
+
+/* ---------- Type (DESIGN.md §4) ---------- */
+
+.t-names {
+  font-family: var(--stack-names);
+  font-size: clamp(3.25rem, 15vw, 4rem);
+  line-height: 1.15;
+  font-weight: 400;
+}
+.t-display {
+  font-size: clamp(2rem, 9vw, 2.5rem);
+  font-weight: 380;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.t-heading {
+  font-size: 1.75rem;
+  font-weight: 420;
+  line-height: 1.15;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.t-body {
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+.text-center .t-body {
+  margin-inline: auto;
+}
+.t-label {
+  font-size: 12.5px;
+  font-weight: 560;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variation-settings: 'SOFT' 0;
+  color: var(--accent);
+}
+.t-muted {
+  color: var(--fg-muted);
+}
+
+/* Floors for thin-stroke scripts: contrast ratios are colour-only, so these keep strokes legible at the same ratio. */
+.inv:is(:lang(hi), :lang(ta)) .t-body {
+  font-size: 18px;
+  line-height: 1.75;
+}
+.inv:lang(ar) .t-body {
+  font-size: 20px; /* Amiri sets small for its size */
+  line-height: 1.8;
+}
+.inv:is(:lang(hi), :lang(ta), :lang(ar)) .t-label {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.inv:lang(ar) .t-label {
+  font-size: 16px;
+}
+/* No fake obliques for scripts without an italic tradition; a Latin guest name keeps Fraunces' real italic. */
+.inv:is(:lang(hi), :lang(ta), :lang(ar)) {
+  font-synthesis: weight;
+}
+.inv:lang(ar),
+.inv:lang(ar) * {
+  letter-spacing: 0 !important; /* tracking breaks Arabic letter joining */
+}
+.inv:lang(ta) .t-display {
+  font-size: clamp(1.75rem, 7.5vw, 2.125rem); /* long Tamil words */
+}
+
+/* ---------- Layout (DESIGN.md §7) ---------- */
+
+.stage {
+  width: min(100%, 430px);
+  margin-inline: auto;
+  padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right));
+}
+.scene {
+  color: var(--fg); /* this scene's own stop tokens (data-stop); colour must be re-resolved here, it inherits as a value */
+  position: relative;
+  display: grid;
+  align-content: center;
+  padding-block: 14svh;
+}
+/* Where the light flips polarity: a text-free spacer the sky crossfade completes inside (LightArc). */
+.scene[data-horizon] {
+  padding-top: 40svh;
+}
+.scene[data-bleed] {
+  display: block;
+  padding: 0;
+}
+
+/* The page can't scroll behind the gate, even before hydration (unlockScroll flips the attribute). */
+html:has(.inv[data-opening='closed']) {
+  overflow: hidden;
+}
+
+/* ---------- Sky (grain is baked into its background, see LightArc) ---------- */
+
+.sky {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 100lvh; /* no gap when the mobile URL bar collapses */
+  z-index: -1;
+  pointer-events: none;
+}
+.sky-over {
+  opacity: 0;
+  will-change: opacity;
+}
+
+
+/* ---------- Surfaces ---------- */
+
+.card {
+  background: var(--c-parchment);
+  color: var(--c-ink);
+  --accent: var(--c-gold-ink);
+  --fg-muted: var(--c-sage-ink);
+  border-radius: 6px;
+  padding: 20px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 14px 32px -20px var(--shadow);
+}
+.card[data-palette] {
+  background: var(--ev-tint);
+  color: var(--ev-fg);
+}
+
+summary {
+  min-height: 44px;
+  list-style-position: outside;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+

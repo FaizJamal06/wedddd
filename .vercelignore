@@ -1,0 +1,14 @@
+# Never upload: someone else's commercial template (reference), working files, generation masters.
+reference/
+shots/
+asset-pipeline/
+.claude/
+.playwright-mcp/
+skills-lock.json
+public/assets/generated/MANIFEST.md
+node_modules/
+.next/
+out/
+# local secrets written by `vercel link` (OIDC token)
+.env*
+.vercel/

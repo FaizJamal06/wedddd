@@ -1,0 +1,107 @@
+/**
+ * The content schema. Keep this file when swapping weddings: replace content/wedding.ts and
+ * content/guests.csv, and the type checker tells you what's missing.
+ */
+import type { PaletteKey } from '../lib/theme';
+
+export type Lang = 'en' | 'hi' | 'ta' | 'ar';
+
+/** Localised text. English is required, other languages fall back to it. */
+export type L = { en: string } & Partial<Record<Exclude<Lang, 'en'>, string>>;
+
+export interface Person {
+  name: L;
+  parents: L;
+}
+
+export interface Place {
+  name: L;
+  address: L;
+  lat: number;
+  lng: number;
+}
+
+export interface WeddingEvent {
+  /** Stable id, also used in guests.csv. Lowercase letters, digits, dashes. */
+  key: string;
+  name: L;
+  /** ISO 8601 with offset, e.g. 2027-02-20T17:30:00+05:30. */
+  start: string;
+  end: string;
+  venue: Place;
+  dressCode: { note: L; swatches: string[] };
+  palette: PaletteKey;
+  notes?: L;
+}
+
+export interface StoryChapter {
+  title: L;
+  caption: L;
+  when: L;
+  /** Asset slot id, e.g. story.ch1 → /public/assets/story/ch1.avif */
+  slot: string;
+}
+
+export interface Wedding {
+  site: {
+    /** Absolute URL of the deployed site, used for share links and OG tags. */
+    url: string;
+    title: L;
+    description: L;
+  };
+  /** IANA zone the times are shown in, e.g. Asia/Kolkata. */
+  timezone: string;
+  defaultLang: Lang;
+  languages: Lang[];
+  couple: {
+    partner1: Person;
+    partner2: Person;
+    /** Two initials shown in the monogram, e.g. ["A", "M"]. */
+    initials: [string, string];
+  };
+  /** Event key the countdown and the save-the-date point at. */
+  mainEventKey: string;
+  /** The date itself comes from the main event, formatted per language. */
+  saveTheDate: { city: L };
+  story: StoryChapter[];
+  events: WeddingEvent[];
+  travel: {
+    arrivals: { label: L; lat: number; lng: number }[];
+    stay: L;
+    gettingThere: L;
+    parking: L;
+  };
+  faq: { q: L; a: L }[];
+  blessings: { intro: L; seeds: L[]; registryUrl?: string };
+  rsvp: {
+    kind: 'mock' | 'sheets' | 'formspree';
+    /** Apps Script web-app URL (sheets) or form endpoint (formspree). Unused for mock. */
+    endpoint?: string;
+    /** ISO date. */
+    deadline: string;
+  };
+  music: { src: string };
+  /** UI copy. `{name}`-style placeholders are filled at render time. */
+  strings: Record<UiKey, L>;
+}
+
+export type UiKey =
+  | 'tapToOpen' | 'skipIntro' | 'gettingMarried' | 'scroll' | 'nameJoin'
+  | 'dear' | 'dearFallback' | 'welcomeBody'
+  | 'storyTitle' | 'saveTheDate' | 'scratchHint' | 'reveal' | 'addGoogle' | 'downloadIcs'
+  | 'countdownTitle' | 'days' | 'hours' | 'minutes' | 'seconds' | 'countdownAria' | 'todayWeCelebrate' | 'thankYou'
+  | 'celebrationsTitle' | 'dressCode' | 'venueTitle' | 'openMaps' | 'showLiveMap'
+  | 'travelTitle' | 'stay' | 'gettingThere' | 'parking' | 'faqTitle'
+  | 'blessingsTitle' | 'rsvpTitle' | 'finaleLine' | 'share'
+  | 'musicOn' | 'musicOff' | 'language';
+
+/** One row of content/guests.csv after validation. */
+export interface Guest {
+  slug: string;
+  /** Used in the greeting ("Dear {name},"). */
+  name: string;
+  /** Link-preview title, e.g. "For the Sharma Family". Falls back to name. */
+  shareTitle: string;
+  events: string[];
+  lang?: Lang;
+}

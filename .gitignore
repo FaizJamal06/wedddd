@@ -1,0 +1,20 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+shots/
+.playwright-mcp/
+
+# Local secrets and Vercel link (vercel link writes an OIDC token to .env.local)
+.vercel
+.env*
+
+# The reference is a recording of someone else's commercial template: keep only our own analysis.
+reference/*
+!reference/NOTES.md
+
+# Vendored agent skills: restore with `npx skills experimental_install` (skills-lock.json is committed)
+.claude/skills/
+
+asset-pipeline/__pycache__/

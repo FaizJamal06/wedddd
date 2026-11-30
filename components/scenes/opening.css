@@ -1,0 +1,724 @@
+/* Scenes 0–3: preloader, gate, strand curtain + stage, names (STORYBOARD.md). */
+
+.op {
+  --pw: min(100vw, 600px); /* the gateway: full width on a phone, a framed portal on desktop */
+}
+
+/* ---------- Stage (in the page flow) ---------- */
+
+.op-stage {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+}
+.sun {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 45% at 50% 24%,
+    color-mix(in srgb, var(--glow) 95%, transparent),
+    color-mix(in srgb, var(--glow) 35%, transparent) 45%,
+    transparent 75%
+  );
+}
+.rays {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.7;
+  transform-origin: 50% 23%;
+  animation: rays 9s ease-in-out infinite alternate paused;
+}
+.op-stage.live .rays {
+  animation-play-state: running; /* only while the stage is on screen */
+}
+@keyframes rays {
+  from {
+    opacity: 0.5;
+    transform: rotate(-1.5deg);
+  }
+  to {
+    opacity: 0.85;
+    transform: rotate(1.5deg);
+  }
+}
+
+/* Three isolated layers (ASSETS.md). Each box has its art's own aspect ratio, so an image or the drawn
+   placeholder fills it without distortion. */
+.arches-band {
+  /* a 16:9 strip sized to its band: the bottom 45% on a phone (centre crop of the strip), full width on desktop */
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  height: max(45%, calc(100vw * 9 / 16));
+  aspect-ratio: 16 / 9;
+  opacity: 0.92;
+}
+.mandap-box {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: min(94%, 540px, 48svh);
+  aspect-ratio: 4 / 3;
+}
+.bloom {
+  position: absolute;
+  bottom: -2%;
+  width: min(54%, 380px);
+  aspect-ratio: 1;
+}
+.bloom-l {
+  left: -6%;
+}
+.bloom-r {
+  right: -6%;
+  transform: scaleX(-1);
+}
+.fill-img,
+.arches-band svg,
+.mandap-box svg,
+.bloom svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+img.fill-img {
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+.bloom img.fill-img {
+  object-position: 0 100%;
+}
+.petals {
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+}
+
+/* ---------- Names ---------- */
+
+.n-block {
+  position: relative;
+  z-index: 4;
+  height: 100%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 0 24px 22svh;
+  text-align: center;
+}
+.n-divider {
+  width: 150px;
+  color: var(--accent);
+  transform: scaleX(0);
+}
+.n-label,
+.n-join,
+.n-parents > *,
+.scroll-cue {
+  opacity: 0;
+  visibility: hidden;
+}
+.n-names {
+  display: grid;
+  justify-items: center;
+  margin: 0;
+  font-weight: 400;
+}
+.n-names:focus {
+  outline: none;
+}
+.n-join {
+  line-height: 1;
+  color: var(--accent);
+}
+.n-parents p {
+  margin: 0;
+}
+
+/* The handwriting mask (lib/write.ts): opaque up to --w, clear 18px later, in writing direction. */
+.n-wrap {
+  --w: -60px;
+  --nib: 0;
+  position: relative;
+  display: inline-block;
+}
+.n-name {
+  --wdir: 90deg;
+  display: inline-block;
+  /* room for swashes that overhang the letter boxes; the mask only covers the border box */
+  padding: 0.08em 0.4em 0.2em;
+  margin: -0.08em -0.4em -0.2em;
+  -webkit-mask-image: linear-gradient(var(--wdir), #000 calc(var(--w) - 1px), transparent calc(var(--w) + 18px));
+  mask-image: linear-gradient(var(--wdir), #000 calc(var(--w) - 1px), transparent calc(var(--w) + 18px));
+  /* inked gold foil (≥ 3:1 on dawn, npm run check) + a specular band parked off to the right */
+  background-image:
+    linear-gradient(100deg, transparent 42%, rgb(255 244 210 / 0.95) 50%, transparent 58%),
+    linear-gradient(170deg, var(--foil-0), var(--foil-1) 30%, var(--foil-2) 55%, var(--foil-3) 80%, var(--foil-0));
+  background-size: 300% 100%, 100% 100%;
+  background-position: 100% 0, 0 0;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.inv[dir='rtl'] .n-name {
+  --wdir: 270deg;
+}
+.n-nib {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 30%;
+  width: 12px;
+  height: 12px;
+  margin-inline-start: calc(-6px - 0.4em);
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, #fff8dc 0 20%, rgb(233 196 106 / 0.9) 45%, transparent 72%);
+  opacity: var(--nib);
+  transform: translateX(calc(var(--w) * var(--sx, 1)));
+}
+.inv[dir='rtl'] .n-nib {
+  --sx: -1;
+}
+
+.scroll-cue {
+  margin: 2.5svh 0 0;
+  text-align: center;
+  color: var(--accent);
+}
+.scroll-cue span {
+  display: inline-grid;
+  justify-items: center;
+  gap: 6px;
+  animation: breathe 2.4s ease-in-out infinite paused;
+}
+.scroll-cue.on span {
+  animation-play-state: running;
+}
+.scroll-cue svg {
+  width: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+@keyframes breathe {
+  50% {
+    transform: translateY(6px);
+    opacity: 0.55;
+  }
+}
+
+/* ---------- Strand curtain ---------- */
+
+.strands {
+  position: absolute;
+  z-index: 6;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - var(--pw) / 2);
+  width: var(--pw);
+  pointer-events: none;
+}
+.toran {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: var(--toran) repeat-x 0 0 / 28px 40px;
+}
+.strand {
+  position: absolute;
+  top: 4px;
+  width: 24px;
+  margin-left: -12px;
+  background: var(--strand) repeat-y 50% 0 / 24px 30px;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+.strand::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -12px;
+  width: 24px;
+  height: 24px;
+  background: var(--tassel) center / contain no-repeat;
+}
+
+/* ---------- Gate ----------
+   The scene is a 400×860 box fitted to the screen height (art/opening.tsx, GateScene). Narrower phones crop
+   a few px of pier; wider screens see the .gate background continue the same sky, wall and steps (vertical
+   positions in dvh match the box's percentages because the box is exactly 100dvh tall). */
+
+.gate {
+  --seal-y: 51.16%; /* 440 / 860, in box coordinates */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100dvh;
+  z-index: 50;
+  transform-origin: 50% 51%;
+  will-change: transform; /* the camera push scales this; without it Chrome re-rasters the masked scene every frame */
+  background:
+    /* diya glows and flames along the wall base */
+    radial-gradient(2px 4px at 50% 100%, #ffd27a 98%, transparent) 0 calc(95.35dvh - 8px) / 220px 10px repeat-x,
+    radial-gradient(70px 60px at 50% 100%, rgb(255 190 110 / 0.32), transparent) 0 calc(95.35dvh - 60px) / 220px 60px repeat-x,
+    /* steps */
+    linear-gradient(180deg, #6a4836 0 45%, #4e3528 45%) 0 95.35dvh / 100% 4.65dvh no-repeat,
+    /* wall courses, wall, coping */
+    repeating-linear-gradient(180deg, transparent 0 21px, rgb(0 0 0 / 0.14) 21px 22px) 0 65.35dvh / 100% 30dvh no-repeat,
+    linear-gradient(180deg, #5a4232 0 1.2dvh, #4a3530 1.2dvh, #6e4c38) 0 64.2dvh / 100% 31.2dvh no-repeat,
+    /* stars */
+    radial-gradient(1px 1px at 30% 40%, rgb(255 246 224 / 0.8) 98%, transparent) 0 0 / 170px 120px,
+    radial-gradient(1px 1px at 70% 20%, rgb(255 246 224 / 0.5) 98%, transparent) 40px 20px / 230px 160px,
+    /* sky: same stops as GateScene */
+    linear-gradient(180deg, #121631 0%, #1f2647 28%, #57423f 48%, #a0623e 60%, #e2a15a 65.1%);
+}
+.gate-box {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  aspect-ratio: 400 / 860;
+  translate: -50% 0;
+}
+.gate-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+.gs-glow circle {
+  animation: diya 2.3s ease-in-out infinite alternate;
+}
+.gs-glow circle + circle {
+  animation-duration: 1.9s;
+}
+@keyframes diya {
+  to {
+    opacity: 0.72;
+  }
+}
+.gate-portal {
+  /* the doorway: x 60–340, y 130–820 of the 400×860 box */
+  position: absolute;
+  left: 15%;
+  width: 70%;
+  top: 15.12%;
+  bottom: 4.65%;
+  z-index: 1;
+  perspective: 1200px;
+}
+.gate-bloom {
+  position: absolute;
+  left: 50%;
+  top: 44.93%;
+  width: 120vmax;
+  height: 120vmax;
+  margin: -60vmax 0 0 -60vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 246 222 / 0.95), rgb(255 222 160 / 0.55) 25%, transparent 60%);
+  opacity: 0;
+  pointer-events: none;
+}
+.gate-spill {
+  /* the same light falling across the stone in front of the doors */
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: var(--seal-y);
+  width: 160vmax;
+  height: 160vmax;
+  margin: -80vmax 0 0 -80vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 226 170 / 0.55), rgb(255 200 130 / 0.18) 22%, transparent 45%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background:
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.08) 0 1px, transparent 1px 6px),
+    linear-gradient(90deg, #2f1f15, #4a3324 45%, #3b281c);
+}
+.door-l {
+  left: 0;
+  transform-origin: 0 50%;
+  box-shadow: inset -2px 0 0 #8a6a2e;
+}
+.door-r {
+  right: 0;
+  transform-origin: 100% 50%;
+  box-shadow: inset 2px 0 0 #8a6a2e;
+}
+.door::after {
+  /* dusk light from above, warm diya light from below */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(18 22 49 / 0.55), rgb(18 22 49 / 0.15) 45%, rgb(120 60 20 / 0.05) 80%, rgb(255 170 90 / 0.12));
+  pointer-events: none;
+}
+.door-img,
+.door-img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* The top quarter of each leaf hides behind the arch; the carving starts below the springing line. */
+.door-studs {
+  position: absolute;
+  inset: 26.5% 10% auto;
+  height: 2.6%;
+  background: radial-gradient(circle, #caa866 0 2px, #6b5228 2.6px, transparent 3.2px) 0 0 / 18px 100%;
+  opacity: 0.85;
+}
+.door-frame {
+  position: absolute;
+  inset: 30% 9% 4%;
+  border: 1.5px solid rgb(184 155 94 / 0.45);
+  box-shadow:
+    inset 0 0 0 5px rgb(0 0 0 / 0.22),
+    inset 0 0 0 6.5px rgb(184 155 94 / 0.22);
+}
+.door-jaali {
+  position: absolute;
+  inset: 32.5% 14% 41%;
+  border-radius: 48% 48% 4px 4px / 22% 22% 4px 4px;
+  background: var(--lattice) center / 28px, #1c120c;
+  box-shadow: inset 0 0 18px rgb(0 0 0 / 0.65);
+}
+.door-panel {
+  position: absolute;
+  inset: 64% 14% 7%;
+  border: 1px solid rgb(184 155 94 / 0.3);
+  background: var(--lotus) center / 70% no-repeat;
+}
+.door-ring {
+  position: absolute;
+  top: 44.93%; /* the seal's height, in door coordinates: (440 − 130) / 690 */
+  width: 30px;
+  height: 30px;
+  margin-top: -15px;
+  border: 3px solid #b89b5e;
+  border-radius: 50%;
+  box-shadow:
+    0 2px 3px rgb(0 0 0 / 0.5),
+    inset 0 1px 0 rgb(255 255 255 / 0.2);
+}
+.door-l .door-ring {
+  right: 63px; /* ring centres sit 78px either side of the seam, where the thread ends */
+}
+.door-r .door-ring {
+  left: 63px;
+}
+.door-shade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+}
+
+.gate-seam {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: linear-gradient(180deg, transparent 20%, rgb(255 214 150 / 0.75) 50%, transparent 92%);
+}
+.mote {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #ffe7b8;
+  opacity: 0;
+  animation: mote 5s linear var(--d) infinite;
+}
+@keyframes mote {
+  20% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), -70px);
+  }
+}
+.thread {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: var(--seal-y);
+  width: 200px;
+  height: 80px;
+  margin: -40px 0 0 -100px;
+}
+
+/* ---------- Seal: loading → (queued) → ready ---------- */
+
+.seal-btn {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: var(--seal-y);
+  width: clamp(84px, 28%, 116px); /* scales with the gate on short phones */
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: scale 0.08s ease-out;
+}
+.seal-btn:active,
+.seal-btn[data-state='queued'] {
+  scale: 0.97; /* instant press feedback, works before hydration */
+}
+.seal-half {
+  position: absolute;
+  inset: 0;
+}
+.seal-half svg,
+.seal-half img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.seal-half.l {
+  clip-path: polygon(0 0, 53% 0, 47% 16%, 55% 33%, 46% 50%, 54% 67%, 47% 84%, 52% 100%, 0 100%);
+}
+.seal-half.r {
+  clip-path: polygon(53% 0, 100% 0, 100% 100%, 52% 100%, 47% 84%, 54% 67%, 46% 50%, 55% 33%, 47% 16%);
+}
+.seal-mono {
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.seal-glow {
+  position: absolute;
+  inset: -32%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 196 140 / 0.6), transparent 64%);
+  opacity: 0;
+}
+.seal-shimmer {
+  position: absolute;
+  inset: 8%;
+  overflow: hidden;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.seal-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(110deg, transparent 35%, rgb(255 236 214 / 0.42) 50%, transparent 65%);
+  transform: translateX(-130%);
+}
+.seal-btn[data-state='loading'] .seal-shimmer::after {
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+.seal-btn[data-state='queued'] .seal-shimmer::after {
+  animation: shimmer 0.8s ease-in-out infinite;
+}
+.seal-btn[data-state='ready'] .seal-glow {
+  animation: glow 2.8s ease-in-out infinite;
+}
+@keyframes shimmer {
+  to {
+    transform: translateX(130%);
+  }
+}
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.06);
+  }
+}
+.gate-label {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  top: calc(var(--seal-y) + 72px);
+  margin: 0;
+  text-align: center;
+  color: var(--c-champagne);
+  transition: opacity 0.4s ease;
+}
+.seal-btn[data-state='loading'] ~ .gate-label {
+  opacity: 0.55;
+}
+.gate-skip {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  translate: -50% 0;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--c-champagne);
+  opacity: 0.85;
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.gate :focus-visible {
+  outline-color: var(--c-champagne);
+}
+
+/* ---------- Preloader ---------- */
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, var(--pd0), var(--pd1) 55%, var(--pd2));
+  animation: pre-out 0.6s ease 2.5s forwards; /* fallback when JS is slow */
+}
+.preloader[data-done] {
+  animation: pre-done 0.6s ease forwards;
+}
+.preloader[data-done] .mono {
+  transform: scale(0.9);
+}
+@keyframes pre-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes pre-done {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.mono {
+  display: grid;
+  place-items: center;
+  color: var(--c-gold);
+  transition: transform 0.6s ease;
+}
+.mono-ring {
+  grid-area: 1 / 1;
+  width: 136px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+.mono-ring > * {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.1s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+}
+.mono-ring > circle {
+  animation-delay: 0.15s;
+}
+.mono-ring > path + circle ~ path {
+  animation-delay: 0.45s;
+  animation-duration: 0.7s;
+}
+.mono-initials {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-size: 34px;
+  font-weight: 380;
+  letter-spacing: 0.04em;
+  color: var(--c-champagne);
+  clip-path: inset(0 100% 0 0);
+  animation: wipe 0.6s cubic-bezier(0.45, 0, 0.55, 1) 0.5s forwards;
+}
+.mono-initials span {
+  margin: 0 0.25em;
+  color: var(--c-gold);
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes wipe {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .strands,
+  .petals,
+  .mote {
+    display: none;
+  }
+  .rays {
+    animation: none;
+  }
+  .mono-ring > *,
+  .mono-initials {
+    animation: none;
+    stroke-dashoffset: 0;
+    clip-path: none;
+  }
+  .preloader[data-done] {
+    animation-duration: 0.3s;
+  }
+  .seal-btn[data-state] .seal-shimmer::after,
+  .seal-btn[data-state] .seal-glow,
+  .gs-glow circle,
+  .scroll-cue span {
+    animation: none;
+  }
+  .seal-btn[data-state='ready'] .seal-glow {
+    opacity: 0.55;
+  }
+}
