@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from 'next';
-import { Amiri, Fraunces, Noto_Serif_Devanagari, Noto_Serif_Tamil, Pinyon_Script } from 'next/font/google';
+import { Amiri, Amita, Aref_Ruqaa, Fraunces, Kavivanar, Noto_Serif_Devanagari, Noto_Serif_Tamil, Pinyon_Script } from 'next/font/google';
 import { wedding } from '@/content/wedding';
 import { stops, themeCss } from '@/lib/theme';
+import { listSlots } from '@/lib/assets';
+import { ornamentCss } from '@/components/art/ornaments';
 import 'lenis/dist/lenis.css';
 import './globals.css';
 
@@ -14,6 +16,11 @@ const pinyon = Pinyon_Script({ weight: '400', subsets: ['latin'], display: 'swap
 const deva = Noto_Serif_Devanagari({ subsets: ['devanagari'], display: 'swap', preload: false, variable: '--font-deva' });
 const tamil = Noto_Serif_Tamil({ subsets: ['tamil'], display: 'swap', preload: false, variable: '--font-tamil' });
 const amiri = Amiri({ weight: ['400', '700'], subsets: ['arabic'], display: 'swap', preload: false, variable: '--font-arabic' });
+
+// Calligraphic faces for the couple's names only, the counterpart of Pinyon in each script. Same lazy rule as above.
+const namesDeva = Amita({ weight: '400', subsets: ['devanagari'], display: 'swap', preload: false, variable: '--font-names-deva' });
+const namesTamil = Kavivanar({ weight: '400', subsets: ['tamil'], display: 'swap', preload: false, variable: '--font-names-tamil' });
+const namesArabic = Aref_Ruqaa({ weight: '400', subsets: ['arabic'], display: 'swap', preload: false, variable: '--font-names-ar' });
 
 // next/font's metric-matched fallbacks are local system fonts (Times New Roman, Arial) with no unicode-range, and some
 // carry Arabic glyphs. Language stacks therefore need the bare web-font family, so the script font sits before the fallback.
@@ -65,9 +72,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={wedding.defaultLang} className={[fraunces, pinyon, deva, tamil, amiri].map((f) => f.variable).join(' ')}>
+    <html lang={wedding.defaultLang} className={[fraunces, pinyon, deva, tamil, amiri, namesDeva, namesTamil, namesArabic].map((f) => f.variable).join(' ')}>
       <head>
-        <style dangerouslySetInnerHTML={{ __html: themeCss() + fontVars }} />
+        <style dangerouslySetInnerHTML={{ __html: themeCss() + fontVars + ornamentCss(listSlots()) }} />
         <script dangerouslySetInnerHTML={{ __html: earlyTap }} />
       </head>
       <body>{children}</body>

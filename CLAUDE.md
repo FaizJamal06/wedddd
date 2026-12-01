@@ -13,6 +13,7 @@ Bundle analysis: `ANALYZE=static npx next build --webpack` → `.next/analyze/cl
 - `lib/motion.ts`: the only place GSAP is set up (core + ScrollTrigger up front). Import gsap from here. Other plugins load lazily inside the scene that needs them.
 - `components/Invitation.tsx`: the scene `plan` (order, light stop, height, bleed). Scenes 4–13 load through `next/dynamic`.
 - `components/scenes/*`: one component per scene; `placeholders.tsx` holds the not-yet-built scenes. CSS: `opening.css` (0–3), `scenes.css` (4–7).
+- `components/art/ornaments.tsx`: the card system's ornaments and every pattern tile; `ornamentCss()` turns tiles into CSS custom properties (injected by `app/layout.tsx`). Card styles live in `components/scenes/cards.css`.
 - `components/art/*`: drawn placeholders. `components/env.tsx` `<Slot>` swaps in `/assets/generated/{scene}/{name}.webp` when the file exists (detected at build by `lib/assets.ts`).
 - `app/layout.tsx`: fonts, theme CSS, and the inline early-tap script (`window.__kft`). `app/to/[slug]`: per-guest pages.
 
@@ -33,4 +34,5 @@ Record with a context that has `recordVideo`. When a frame rate drops, take a tr
 ## Never
 - Commit or deploy `reference/` media (someone else's commercial template), `.env*` or `shots/`.
 - Hard-code couple content in components.
-- Run `vercel deploy --prod` without the owner's go-ahead (production is outward-facing).
+- Skip the deploy check: each step ships with `vercel deploy --prod` to https://kept-for-two.vercel.app (owner-approved). Then verify the four pages return 200 with the right og:title and og:image, plus noindex.
+- Delete Vercel deployments without the owner's explicit yes.

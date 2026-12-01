@@ -21,6 +21,8 @@ export interface Place {
   lng: number;
 }
 
+export type Fabric = 'silk' | 'cotton' | 'brocade';
+
 export interface WeddingEvent {
   /** Stable id, also used in guests.csv. Lowercase letters, digits, dashes. */
   key: string;
@@ -29,7 +31,8 @@ export interface WeddingEvent {
   start: string;
   end: string;
   venue: Place;
-  dressCode: { note: L; swatches: string[] };
+  /** Fabric chips (decorative; the note carries the meaning for screen readers). */
+  dressCode: { note: L; swatches: { c: string; fabric: Fabric }[] };
   palette: PaletteKey;
   notes?: L;
 }
@@ -68,8 +71,11 @@ export interface Wedding {
   travel: {
     arrivals: { label: L; lat: number; lng: number }[];
     stay: L;
-    gettingThere: L;
     parking: L;
+    /** The boarding pass (scene 10). */
+    shuttle: { line: L; from: L; fromAlt: L; to: L; toAlt: L; dates: L; runs: L; pickup: L; admit: L };
+    /** The brass key tag. `code` is what guests quote when booking. */
+    hotel: { name: L; code: string; held: L };
   };
   faq: { q: L; a: L }[];
   blessings: { intro: L; seeds: L[]; registryUrl?: string };
@@ -88,18 +94,21 @@ export interface Wedding {
 export type UiKey =
   | 'tapToOpen' | 'skipIntro' | 'gettingMarried' | 'scroll' | 'nameJoin'
   | 'dear' | 'dearFallback' | 'welcomeBody'
-  | 'storyTitle' | 'saveTheDate' | 'scratchHint' | 'reveal' | 'addGoogle' | 'downloadIcs'
+  | 'storyTitle' | 'saveTheDate' | 'scratchHint' | 'reveal'
   | 'countdownTitle' | 'days' | 'hours' | 'minutes' | 'seconds' | 'countdownAria' | 'todayWeCelebrate' | 'thankYou'
   | 'celebrationsTitle' | 'dressCode' | 'venueTitle' | 'openMaps' | 'showLiveMap'
-  | 'travelTitle' | 'stay' | 'gettingThere' | 'parking' | 'faqTitle'
+  | 'travelTitle' | 'stay' | 'parking' | 'faqTitle'
+  | 'boardingPass' | 'from' | 'to' | 'dates' | 'runs' | 'pickup' | 'admit' | 'bookingCode'
   | 'blessingsTitle' | 'rsvpTitle' | 'finaleLine' | 'share'
   | 'musicOn' | 'musicOff' | 'language';
 
 /** One row of content/guests.csv after validation. */
 export interface Guest {
   slug: string;
-  /** Used in the greeting ("Dear {name},"). */
+  /** display_name: used in the greeting ("Dear {name},") whenever the page isn't in the guest's own language. */
   name: string;
+  /** display_name_local: the name in the guest's own script, used when the page is in their `lang`. */
+  nameLocal?: string;
   /** Link-preview title, e.g. "For the Sharma Family". Falls back to name. */
   shareTitle: string;
   events: string[];

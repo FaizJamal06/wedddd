@@ -1,13 +1,23 @@
 # Translations
 
 Generated from `content/wedding.ts` by `npm run translations`. Don't edit the tables by hand: fix the content, then regenerate.
-95 localised strings.
+110 localised strings.
 
 | Language | Status |
 |---|---|
 | Hindi (hi) | Owner reviewing |
 | Tamil (ta) | Owner reviewing |
 | **Arabic (ar)** | **⚠ Needs review by a native Arabic speaker before anything is sent.** Machine-drafted placeholder copy; also check that names (آراف, ميرا) are transliterated the way the families want. |
+
+## Guest names in their own script (content/guests.csv)
+
+Used in localised text (the welcome greeting and its underline) whenever the page is in that guest's language; the Latin display name is used otherwise.
+
+| Guest | lang | display_name | display_name_local | Reviewed |
+|---|---|---|---|---|
+| `sharma-family` | hi | Sharma Family | शर्मा परिवार |  |
+| `iyer-family` | ta | Iyer Family | ஐயர் குடும்பம் |  |
+| `rania-omar` | ar | Rania & Omar | رانيا وعمر | ⚠ native review |
 
 ## ⚠ Arabic: needs native review
 
@@ -55,59 +65,74 @@ Generated from `content/wedding.ts` by `npm run translations`. Don't edit the ta
 | 40 | `travel.arrivals[0].label` | Udaipur airport | مطار أودايبور | |
 | 41 | `travel.arrivals[1].label` | Udaipur City station | محطة أودايبور سيتي | |
 | 42 | `travel.stay` | Rooms are held for you at Kesar Bagh and two guesthouses a short walk away. Mention our names when you book. | حجزنا لكم غرفًا في كيسر باغ وفي دارَي ضيافة قريبتين. اذكروا اسمينا عند الحجز. | |
-| 43 | `travel.gettingThere` | A shuttle runs from the airport and the station every hour on 18 and 19 February, 9 am to 9 pm. | تعمل حافلة نقل كل ساعة من المطار والمحطة يومي 18 و19 فبراير، من 9 صباحًا حتى 9 مساءً. | |
-| 44 | `travel.parking` | Free parking at the north gate. Valet on the wedding and reception nights. | مواقف مجانية عند البوابة الشمالية، وخدمة صفّ السيارات ليلتَي الزفاف والاستقبال. | |
-| 45 | `faq[0].q` | Can we bring the kids? | هل يمكننا إحضار الأطفال؟ | |
-| 46 | `faq[0].a` | Yes, please. There's a quiet room and a sitter during the evening events. | بكل سرور. ستتوفر غرفة هادئة ومربّية خلال الفعاليات المسائية. | |
-| 47 | `faq[1].q` | Can I bring a plus-one? | هل يمكنني إحضار مرافق؟ | |
-| 48 | `faq[1].a` | Your invitation lists everyone we've planned for. Message us if something's changed. | تشمل دعوتكم كل من خططنا لاستقبالهم. راسلونا إن تغيّر شيء. | |
-| 49 | `faq[2].q` | Can we take photos? | هل يمكننا التقاط الصور؟ | |
-| 50 | `faq[2].a` | During the pheras, please keep phones away. Our photographers have you covered. Everywhere else, go ahead. | خلال طقوس الفيرا نرجو إبعاد الهواتف، فمصوّرونا سيتكفّلون بذلك. وفي بقية الأوقات صوّروا كما تشاؤون. | |
-| 51 | `faq[3].q` | What will the weather be like? | كيف سيكون الطقس؟ | |
-| 52 | `faq[3].a` | Warm days around 27°C and cool nights near 12°C. Bring a shawl for the evenings. | أيام دافئة بنحو 27°م وليالٍ باردة قرب 12°م. أحضروا شالًا للأمسيات. | |
-| 53 | `blessings.intro` | Your presence is the gift. If you'd like to bless us with more, a note in our wedding book means the world. | حضوركم هو الهدية. وإن أردتم أن تباركونا أكثر، فكلمة في دفتر زفافنا تعني لنا الكثير. | |
-| 54 | `blessings.seeds[0]` | May your home always smell of jasmine and fresh rotis. — Nani | عسى أن يفوح بيتكما دائمًا بالياسمين والخبز الطازج. — الجدّة | |
-| 55 | `blessings.seeds[1]` | Argue about small things, agree on the big ones. — Rao uncle | اختلفا في الصغائر، واتفقا في الكبائر. — العمّ راو | |
-| 56 | `blessings.seeds[2]` | Finally! — the whole library | أخيرًا! — المكتبة بأكملها | |
-| 57 | `strings.tapToOpen` | Tap to open | اضغط للفتح | |
-| 58 | `strings.skipIntro` | Skip intro | تخطَّ المقدمة | |
-| 59 | `strings.gettingMarried` | We're getting married | سنتزوّج | |
-| 60 | `strings.scroll` | Scroll | مرّر للأسفل | |
-| 61 | `strings.nameJoin` | & | و | |
-| 62 | `strings.dear` | Dear {name}, | أعزّاءنا {name}، | |
-| 63 | `strings.dearFallback` | friends and family | الأهل والأصدقاء | |
-| 64 | `strings.welcomeBody` | you're part of our story. Come walk through the day with us. | أنتم جزء من قصتنا. تعالوا نمشِ معًا في هذا اليوم. | |
-| 65 | `strings.storyTitle` | Our story | قصتنا | |
-| 66 | `strings.saveTheDate` | Save the date | احفظوا التاريخ | |
-| 67 | `strings.scratchHint` | Scratch the foil to reveal | اكشط الورق الذهبي لتكتشف | |
-| 68 | `strings.reveal` | Reveal the date | اكشف التاريخ | |
-| 69 | `strings.addGoogle` | Add to Google Calendar | أضف إلى تقويم Google | |
-| 70 | `strings.downloadIcs` | Download .ics | تنزيل ملف التقويم | |
-| 71 | `strings.countdownTitle` | Counting down to the vows | العدّ التنازلي حتى الزفاف | |
-| 72 | `strings.days` | Days | أيام | |
-| 73 | `strings.hours` | Hours | ساعات | |
-| 74 | `strings.minutes` | Minutes | دقائق | |
-| 75 | `strings.seconds` | Seconds | ثوانٍ | |
-| 76 | `strings.countdownAria` | {d} days, {h} hours and {m} minutes to go | تبقّى {d} يومًا و{h} ساعة و{m} دقيقة | |
-| 77 | `strings.todayWeCelebrate` | Today we celebrate | اليوم نحتفل | |
-| 78 | `strings.thankYou` | Thank you for celebrating with us | شكرًا لاحتفالكم معنا | |
-| 79 | `strings.celebrationsTitle` | The celebrations | الاحتفالات | |
-| 80 | `strings.dressCode` | Dress code | قواعد اللباس | |
-| 81 | `strings.venueTitle` | The venue | المكان | |
-| 82 | `strings.openMaps` | Open in Google Maps | افتح في خرائط Google | |
-| 83 | `strings.showLiveMap` | Show live map | اعرض الخريطة | |
-| 84 | `strings.travelTitle` | Travel & stay | السفر والإقامة | |
-| 85 | `strings.stay` | Where to stay | أين تقيمون | |
-| 86 | `strings.gettingThere` | Getting there | كيف تصلون | |
-| 87 | `strings.parking` | Parking | المواقف | |
-| 88 | `strings.faqTitle` | Good to know | معلومات مفيدة | |
-| 89 | `strings.blessingsTitle` | Gifts & blessings | الهدايا والدعوات | |
-| 90 | `strings.rsvpTitle` | Will you join us? | هل ستنضمون إلينا؟ | |
-| 91 | `strings.finaleLine` | We can't wait to celebrate with you. | لا نطيق الانتظار للاحتفال معكم. | |
-| 92 | `strings.share` | Share the invitation | شارك الدعوة | |
-| 93 | `strings.musicOn` | Play music | شغّل الموسيقى | |
-| 94 | `strings.musicOff` | Pause music | أوقف الموسيقى | |
-| 95 | `strings.language` | Language | اللغة | |
+| 43 | `travel.parking` | Free parking at the north gate. Valet on the wedding and reception nights. | مواقف مجانية عند البوابة الشمالية، وخدمة صفّ السيارات ليلتَي الزفاف والاستقبال. | |
+| 44 | `travel.shuttle.line` | Kesar Bagh shuttle | حافلة كيسر باغ | |
+| 45 | `travel.shuttle.from` | Airport | المطار | |
+| 46 | `travel.shuttle.fromAlt` | or City station | أو محطة المدينة | |
+| 47 | `travel.shuttle.to` | Kesar Bagh | كيسر باغ | |
+| 48 | `travel.shuttle.toAlt` | Udaipur | أودايبور | |
+| 49 | `travel.shuttle.dates` | 18 & 19 Feb | 18 و19 فبراير | |
+| 50 | `travel.shuttle.runs` | Hourly, 9 am – 9 pm | كل ساعة، 9 ص – 9 م | |
+| 51 | `travel.shuttle.pickup` | Arrivals hall: look for the marigold sign | صالة الوصول: ابحثوا عن لافتة القطيفة | |
+| 52 | `travel.shuttle.admit` | Everyone on your invitation | كل المذكورين في دعوتكم | |
+| 53 | `travel.hotel.name` | Kesar Bagh | كيسر باغ | |
+| 54 | `travel.hotel.held` | Rooms held until 10 January | الغرف محجوزة حتى 10 يناير | |
+| 55 | `faq[0].q` | Can we bring the kids? | هل يمكننا إحضار الأطفال؟ | |
+| 56 | `faq[0].a` | Yes, please. There's a quiet room and a sitter during the evening events. | بكل سرور. ستتوفر غرفة هادئة ومربّية خلال الفعاليات المسائية. | |
+| 57 | `faq[1].q` | Can I bring a plus-one? | هل يمكنني إحضار مرافق؟ | |
+| 58 | `faq[1].a` | Your invitation lists everyone we've planned for. Message us if something's changed. | تشمل دعوتكم كل من خططنا لاستقبالهم. راسلونا إن تغيّر شيء. | |
+| 59 | `faq[2].q` | Can we take photos? | هل يمكننا التقاط الصور؟ | |
+| 60 | `faq[2].a` | During the pheras, please keep phones away. Our photographers have you covered. Everywhere else, go ahead. | خلال طقوس الفيرا نرجو إبعاد الهواتف، فمصوّرونا سيتكفّلون بذلك. وفي بقية الأوقات صوّروا كما تشاؤون. | |
+| 61 | `faq[3].q` | What will the weather be like? | كيف سيكون الطقس؟ | |
+| 62 | `faq[3].a` | Warm days around 27°C and cool nights near 12°C. Bring a shawl for the evenings. | أيام دافئة بنحو 27°م وليالٍ باردة قرب 12°م. أحضروا شالًا للأمسيات. | |
+| 63 | `blessings.intro` | Your presence is the gift. If you'd like to bless us with more, a note in our wedding book means the world. | حضوركم هو الهدية. وإن أردتم أن تباركونا أكثر، فكلمة في دفتر زفافنا تعني لنا الكثير. | |
+| 64 | `blessings.seeds[0]` | May your home always smell of jasmine and fresh rotis. — Nani | عسى أن يفوح بيتكما دائمًا بالياسمين والخبز الطازج. — الجدّة | |
+| 65 | `blessings.seeds[1]` | Argue about small things, agree on the big ones. — Rao uncle | اختلفا في الصغائر، واتفقا في الكبائر. — العمّ راو | |
+| 66 | `blessings.seeds[2]` | Finally! — the whole library | أخيرًا! — المكتبة بأكملها | |
+| 67 | `strings.tapToOpen` | Tap to open | اضغط للفتح | |
+| 68 | `strings.skipIntro` | Skip intro | تخطَّ المقدمة | |
+| 69 | `strings.gettingMarried` | We're getting married | سنتزوّج | |
+| 70 | `strings.scroll` | Scroll | مرّر للأسفل | |
+| 71 | `strings.nameJoin` | & | و | |
+| 72 | `strings.dear` | Dear {name}, | أعزّاءنا {name}، | |
+| 73 | `strings.dearFallback` | friends and family | الأهل والأصدقاء | |
+| 74 | `strings.welcomeBody` | you're part of our story. Come walk through the day with us. | أنتم جزء من قصتنا. تعالوا نمشِ معًا في هذا اليوم. | |
+| 75 | `strings.storyTitle` | Our story | قصتنا | |
+| 76 | `strings.saveTheDate` | Save the date | احفظوا التاريخ | |
+| 77 | `strings.scratchHint` | Scratch the foil to reveal | اكشط الورق الذهبي لتكتشف | |
+| 78 | `strings.reveal` | Reveal the date | اكشف التاريخ | |
+| 79 | `strings.countdownTitle` | Counting down to the vows | العدّ التنازلي حتى الزفاف | |
+| 80 | `strings.days` | Days | أيام | |
+| 81 | `strings.hours` | Hours | ساعات | |
+| 82 | `strings.minutes` | Minutes | دقائق | |
+| 83 | `strings.seconds` | Seconds | ثوانٍ | |
+| 84 | `strings.countdownAria` | {d} days, {h} hours and {m} minutes to go | تبقّى {d} يومًا و{h} ساعة و{m} دقيقة | |
+| 85 | `strings.todayWeCelebrate` | Today we celebrate | اليوم نحتفل | |
+| 86 | `strings.thankYou` | Thank you for celebrating with us | شكرًا لاحتفالكم معنا | |
+| 87 | `strings.celebrationsTitle` | The celebrations | الاحتفالات | |
+| 88 | `strings.dressCode` | Dress code | قواعد اللباس | |
+| 89 | `strings.venueTitle` | The venue | المكان | |
+| 90 | `strings.openMaps` | Open in Google Maps | افتح في خرائط Google | |
+| 91 | `strings.showLiveMap` | Show live map | اعرض الخريطة | |
+| 92 | `strings.travelTitle` | Travel & stay | السفر والإقامة | |
+| 93 | `strings.stay` | Where to stay | أين تقيمون | |
+| 94 | `strings.parking` | Parking | المواقف | |
+| 95 | `strings.faqTitle` | Good to know | معلومات مفيدة | |
+| 96 | `strings.boardingPass` | Boarding pass | بطاقة الصعود | |
+| 97 | `strings.from` | From | من | |
+| 98 | `strings.to` | To | إلى | |
+| 99 | `strings.dates` | Dates | التواريخ | |
+| 100 | `strings.runs` | Runs | المواعيد | |
+| 101 | `strings.pickup` | Pickup | نقطة الانطلاق | |
+| 102 | `strings.admit` | Admit | الركّاب | |
+| 103 | `strings.bookingCode` | Booking code | رمز الحجز | |
+| 104 | `strings.blessingsTitle` | Gifts & blessings | الهدايا والدعوات | |
+| 105 | `strings.rsvpTitle` | Will you join us? | هل ستنضمون إلينا؟ | |
+| 106 | `strings.finaleLine` | We can't wait to celebrate with you. | لا نطيق الانتظار للاحتفال معكم. | |
+| 107 | `strings.share` | Share the invitation | شارك الدعوة | |
+| 108 | `strings.musicOn` | Play music | شغّل الموسيقى | |
+| 109 | `strings.musicOff` | Pause music | أوقف الموسيقى | |
+| 110 | `strings.language` | Language | اللغة | |
 
 ## Hindi
 
@@ -155,59 +180,74 @@ Generated from `content/wedding.ts` by `npm run translations`. Don't edit the ta
 | 40 | `travel.arrivals[0].label` | Udaipur airport | उदयपुर हवाई अड्डा | |
 | 41 | `travel.arrivals[1].label` | Udaipur City station | उदयपुर सिटी स्टेशन | |
 | 42 | `travel.stay` | Rooms are held for you at Kesar Bagh and two guesthouses a short walk away. Mention our names when you book. | केसर बाग़ और पास के दो गेस्टहाउस में आपके लिए कमरे रखे गए हैं। बुकिंग करते समय हमारा नाम बताएँ। | |
-| 43 | `travel.gettingThere` | A shuttle runs from the airport and the station every hour on 18 and 19 February, 9 am to 9 pm. | 18 और 19 फ़रवरी को सुबह 9 से रात 9 बजे तक हवाई अड्डे और स्टेशन से हर घंटे शटल चलेगी। | |
-| 44 | `travel.parking` | Free parking at the north gate. Valet on the wedding and reception nights. | उत्तरी द्वार पर मुफ़्त पार्किंग। विवाह और रिसेप्शन की रात वैले सेवा। | |
-| 45 | `faq[0].q` | Can we bring the kids? | क्या बच्चे साथ आ सकते हैं? | |
-| 46 | `faq[0].a` | Yes, please. There's a quiet room and a sitter during the evening events. | ज़रूर। शाम के कार्यक्रमों में एक शांत कमरा और देखभाल करने वाली रहेंगी। | |
-| 47 | `faq[1].q` | Can I bring a plus-one? | क्या मैं किसी को साथ ला सकता/सकती हूँ? | |
-| 48 | `faq[1].a` | Your invitation lists everyone we've planned for. Message us if something's changed. | आपके निमंत्रण में वे सभी नाम हैं जिनके लिए हमने तैयारी की है। कुछ बदला हो तो हमें संदेश भेजें। | |
-| 49 | `faq[2].q` | Can we take photos? | क्या हम तस्वीरें ले सकते हैं? | |
-| 50 | `faq[2].a` | During the pheras, please keep phones away. Our photographers have you covered. Everywhere else, go ahead. | फेरों के दौरान कृपया फ़ोन दूर रखें, हमारे फ़ोटोग्राफ़र सब सँभाल लेंगे। बाक़ी हर जगह खुलकर लीजिए। | |
-| 51 | `faq[3].q` | What will the weather be like? | मौसम कैसा रहेगा? | |
-| 52 | `faq[3].a` | Warm days around 27°C and cool nights near 12°C. Bring a shawl for the evenings. | दिन में लगभग 27°C की गर्माहट और रात में 12°C के आसपास ठंडक। शाम के लिए शॉल साथ रखें। | |
-| 53 | `blessings.intro` | Your presence is the gift. If you'd like to bless us with more, a note in our wedding book means the world. | आपकी उपस्थिति ही हमारा उपहार है। यदि आप और आशीर्वाद देना चाहें, तो हमारी विवाह-पुस्तिका में एक संदेश हमारे लिए अनमोल होगा। | |
-| 54 | `blessings.seeds[0]` | May your home always smell of jasmine and fresh rotis. — Nani | तुम्हारा घर हमेशा चमेली और ताज़ी रोटियों की ख़ुशबू से महकता रहे। — नानी | |
-| 55 | `blessings.seeds[1]` | Argue about small things, agree on the big ones. — Rao uncle | छोटी बातों पर बहस करना, बड़ी बातों पर एक रहना। — राव अंकल | |
-| 56 | `blessings.seeds[2]` | Finally! — the whole library | आख़िरकार! — पूरी लाइब्रेरी | |
-| 57 | `strings.tapToOpen` | Tap to open | खोलने के लिए छुएँ | |
-| 58 | `strings.skipIntro` | Skip intro | परिचय छोड़ें | |
-| 59 | `strings.gettingMarried` | We're getting married | हम शादी कर रहे हैं | |
-| 60 | `strings.scroll` | Scroll | नीचे देखें | |
-| 61 | `strings.nameJoin` | & | — (falls back to English) | |
-| 62 | `strings.dear` | Dear {name}, | प्रिय {name}, | |
-| 63 | `strings.dearFallback` | friends and family | परिवारजन और मित्रगण | |
-| 64 | `strings.welcomeBody` | you're part of our story. Come walk through the day with us. | आप हमारी कहानी का हिस्सा हैं। आइए, इस दिन को हमारे साथ जिएँ। | |
-| 65 | `strings.storyTitle` | Our story | हमारी कहानी | |
-| 66 | `strings.saveTheDate` | Save the date | तारीख़ याद रखें | |
-| 67 | `strings.scratchHint` | Scratch the foil to reveal | पन्नी खुरचकर देखें | |
-| 68 | `strings.reveal` | Reveal the date | तारीख़ देखें | |
-| 69 | `strings.addGoogle` | Add to Google Calendar | Google कैलेंडर में जोड़ें | |
-| 70 | `strings.downloadIcs` | Download .ics | .ics डाउनलोड करें | |
-| 71 | `strings.countdownTitle` | Counting down to the vows | फेरों तक की उल्टी गिनती | |
-| 72 | `strings.days` | Days | दिन | |
-| 73 | `strings.hours` | Hours | घंटे | |
-| 74 | `strings.minutes` | Minutes | मिनट | |
-| 75 | `strings.seconds` | Seconds | सेकंड | |
-| 76 | `strings.countdownAria` | {d} days, {h} hours and {m} minutes to go | {d} दिन, {h} घंटे और {m} मिनट बाकी | |
-| 77 | `strings.todayWeCelebrate` | Today we celebrate | आज हमारा उत्सव है | |
-| 78 | `strings.thankYou` | Thank you for celebrating with us | हमारे साथ जश्न मनाने के लिए धन्यवाद | |
-| 79 | `strings.celebrationsTitle` | The celebrations | उत्सव | |
-| 80 | `strings.dressCode` | Dress code | पहनावा | |
-| 81 | `strings.venueTitle` | The venue | स्थान | |
-| 82 | `strings.openMaps` | Open in Google Maps | Google Maps में खोलें | |
-| 83 | `strings.showLiveMap` | Show live map | लाइव नक्शा दिखाएँ | |
-| 84 | `strings.travelTitle` | Travel & stay | यात्रा और ठहरना | |
-| 85 | `strings.stay` | Where to stay | कहाँ ठहरें | |
-| 86 | `strings.gettingThere` | Getting there | कैसे पहुँचें | |
-| 87 | `strings.parking` | Parking | पार्किंग | |
-| 88 | `strings.faqTitle` | Good to know | जानने योग्य बातें | |
-| 89 | `strings.blessingsTitle` | Gifts & blessings | उपहार और आशीर्वाद | |
-| 90 | `strings.rsvpTitle` | Will you join us? | क्या आप आएँगे? | |
-| 91 | `strings.finaleLine` | We can't wait to celebrate with you. | आपके साथ जश्न मनाने का हमें बेसब्री से इंतज़ार है। | |
-| 92 | `strings.share` | Share the invitation | निमंत्रण साझा करें | |
-| 93 | `strings.musicOn` | Play music | संगीत चलाएँ | |
-| 94 | `strings.musicOff` | Pause music | संगीत रोकें | |
-| 95 | `strings.language` | Language | भाषा | |
+| 43 | `travel.parking` | Free parking at the north gate. Valet on the wedding and reception nights. | उत्तरी द्वार पर मुफ़्त पार्किंग। विवाह और रिसेप्शन की रात वैले सेवा। | |
+| 44 | `travel.shuttle.line` | Kesar Bagh shuttle | केसर बाग़ शटल | |
+| 45 | `travel.shuttle.from` | Airport | हवाई अड्डा | |
+| 46 | `travel.shuttle.fromAlt` | or City station | या सिटी स्टेशन | |
+| 47 | `travel.shuttle.to` | Kesar Bagh | केसर बाग़ | |
+| 48 | `travel.shuttle.toAlt` | Udaipur | उदयपुर | |
+| 49 | `travel.shuttle.dates` | 18 & 19 Feb | 18 और 19 फ़रवरी | |
+| 50 | `travel.shuttle.runs` | Hourly, 9 am – 9 pm | हर घंटे, सुबह 9 – रात 9 | |
+| 51 | `travel.shuttle.pickup` | Arrivals hall: look for the marigold sign | आगमन हॉल: गेंदे के फूल वाला बोर्ड देखें | |
+| 52 | `travel.shuttle.admit` | Everyone on your invitation | आपके निमंत्रण में शामिल सभी | |
+| 53 | `travel.hotel.name` | Kesar Bagh | केसर बाग़ | |
+| 54 | `travel.hotel.held` | Rooms held until 10 January | कमरे 10 जनवरी तक आरक्षित हैं | |
+| 55 | `faq[0].q` | Can we bring the kids? | क्या बच्चे साथ आ सकते हैं? | |
+| 56 | `faq[0].a` | Yes, please. There's a quiet room and a sitter during the evening events. | ज़रूर। शाम के कार्यक्रमों में एक शांत कमरा और देखभाल करने वाली रहेंगी। | |
+| 57 | `faq[1].q` | Can I bring a plus-one? | क्या मैं किसी को साथ ला सकता/सकती हूँ? | |
+| 58 | `faq[1].a` | Your invitation lists everyone we've planned for. Message us if something's changed. | आपके निमंत्रण में वे सभी नाम हैं जिनके लिए हमने तैयारी की है। कुछ बदला हो तो हमें संदेश भेजें। | |
+| 59 | `faq[2].q` | Can we take photos? | क्या हम तस्वीरें ले सकते हैं? | |
+| 60 | `faq[2].a` | During the pheras, please keep phones away. Our photographers have you covered. Everywhere else, go ahead. | फेरों के दौरान कृपया फ़ोन दूर रखें, हमारे फ़ोटोग्राफ़र सब सँभाल लेंगे। बाक़ी हर जगह खुलकर लीजिए। | |
+| 61 | `faq[3].q` | What will the weather be like? | मौसम कैसा रहेगा? | |
+| 62 | `faq[3].a` | Warm days around 27°C and cool nights near 12°C. Bring a shawl for the evenings. | दिन में लगभग 27°C की गर्माहट और रात में 12°C के आसपास ठंडक। शाम के लिए शॉल साथ रखें। | |
+| 63 | `blessings.intro` | Your presence is the gift. If you'd like to bless us with more, a note in our wedding book means the world. | आपकी उपस्थिति ही हमारा उपहार है। यदि आप और आशीर्वाद देना चाहें, तो हमारी विवाह-पुस्तिका में एक संदेश हमारे लिए अनमोल होगा। | |
+| 64 | `blessings.seeds[0]` | May your home always smell of jasmine and fresh rotis. — Nani | तुम्हारा घर हमेशा चमेली और ताज़ी रोटियों की ख़ुशबू से महकता रहे। — नानी | |
+| 65 | `blessings.seeds[1]` | Argue about small things, agree on the big ones. — Rao uncle | छोटी बातों पर बहस करना, बड़ी बातों पर एक रहना। — राव अंकल | |
+| 66 | `blessings.seeds[2]` | Finally! — the whole library | आख़िरकार! — पूरी लाइब्रेरी | |
+| 67 | `strings.tapToOpen` | Tap to open | खोलने के लिए छुएँ | |
+| 68 | `strings.skipIntro` | Skip intro | परिचय छोड़ें | |
+| 69 | `strings.gettingMarried` | We're getting married | हम शादी कर रहे हैं | |
+| 70 | `strings.scroll` | Scroll | नीचे देखें | |
+| 71 | `strings.nameJoin` | & | — (falls back to English) | |
+| 72 | `strings.dear` | Dear {name}, | प्रिय {name}, | |
+| 73 | `strings.dearFallback` | friends and family | परिवारजन और मित्रगण | |
+| 74 | `strings.welcomeBody` | you're part of our story. Come walk through the day with us. | आप हमारी कहानी का हिस्सा हैं। आइए, इस दिन को हमारे साथ जिएँ। | |
+| 75 | `strings.storyTitle` | Our story | हमारी कहानी | |
+| 76 | `strings.saveTheDate` | Save the date | तारीख़ याद रखें | |
+| 77 | `strings.scratchHint` | Scratch the foil to reveal | पन्नी खुरचकर देखें | |
+| 78 | `strings.reveal` | Reveal the date | तारीख़ देखें | |
+| 79 | `strings.countdownTitle` | Counting down to the vows | फेरों तक की उल्टी गिनती | |
+| 80 | `strings.days` | Days | दिन | |
+| 81 | `strings.hours` | Hours | घंटे | |
+| 82 | `strings.minutes` | Minutes | मिनट | |
+| 83 | `strings.seconds` | Seconds | सेकंड | |
+| 84 | `strings.countdownAria` | {d} days, {h} hours and {m} minutes to go | {d} दिन, {h} घंटे और {m} मिनट बाकी | |
+| 85 | `strings.todayWeCelebrate` | Today we celebrate | आज हमारा उत्सव है | |
+| 86 | `strings.thankYou` | Thank you for celebrating with us | हमारे साथ जश्न मनाने के लिए धन्यवाद | |
+| 87 | `strings.celebrationsTitle` | The celebrations | उत्सव | |
+| 88 | `strings.dressCode` | Dress code | पहनावा | |
+| 89 | `strings.venueTitle` | The venue | स्थान | |
+| 90 | `strings.openMaps` | Open in Google Maps | Google Maps में खोलें | |
+| 91 | `strings.showLiveMap` | Show live map | लाइव नक्शा दिखाएँ | |
+| 92 | `strings.travelTitle` | Travel & stay | यात्रा और ठहरना | |
+| 93 | `strings.stay` | Where to stay | कहाँ ठहरें | |
+| 94 | `strings.parking` | Parking | पार्किंग | |
+| 95 | `strings.faqTitle` | Good to know | जानने योग्य बातें | |
+| 96 | `strings.boardingPass` | Boarding pass | बोर्डिंग पास | |
+| 97 | `strings.from` | From | कहाँ से | |
+| 98 | `strings.to` | To | कहाँ तक | |
+| 99 | `strings.dates` | Dates | तारीख़ें | |
+| 100 | `strings.runs` | Runs | समय | |
+| 101 | `strings.pickup` | Pickup | पिकअप | |
+| 102 | `strings.admit` | Admit | प्रवेश | |
+| 103 | `strings.bookingCode` | Booking code | बुकिंग कोड | |
+| 104 | `strings.blessingsTitle` | Gifts & blessings | उपहार और आशीर्वाद | |
+| 105 | `strings.rsvpTitle` | Will you join us? | क्या आप आएँगे? | |
+| 106 | `strings.finaleLine` | We can't wait to celebrate with you. | आपके साथ जश्न मनाने का हमें बेसब्री से इंतज़ार है। | |
+| 107 | `strings.share` | Share the invitation | निमंत्रण साझा करें | |
+| 108 | `strings.musicOn` | Play music | संगीत चलाएँ | |
+| 109 | `strings.musicOff` | Pause music | संगीत रोकें | |
+| 110 | `strings.language` | Language | भाषा | |
 
 ## Tamil
 
@@ -255,56 +295,71 @@ Generated from `content/wedding.ts` by `npm run translations`. Don't edit the ta
 | 40 | `travel.arrivals[0].label` | Udaipur airport | உதய்பூர் விமான நிலையம் | |
 | 41 | `travel.arrivals[1].label` | Udaipur City station | உதய்பூர் சிட்டி நிலையம் | |
 | 42 | `travel.stay` | Rooms are held for you at Kesar Bagh and two guesthouses a short walk away. Mention our names when you book. | கேசர் பாக் மற்றும் அருகிலுள்ள இரண்டு விருந்தினர் இல்லங்களில் உங்களுக்காக அறைகள் ஒதுக்கப்பட்டுள்ளன. முன்பதிவின்போது எங்கள் பெயரைக் குறிப்பிடுங்கள். | |
-| 43 | `travel.gettingThere` | A shuttle runs from the airport and the station every hour on 18 and 19 February, 9 am to 9 pm. | பிப்ரவரி 18, 19 தேதிகளில் காலை 9 முதல் இரவு 9 வரை விமான நிலையம் மற்றும் ரயில் நிலையத்திலிருந்து ஒவ்வொரு மணி நேரமும் ஷட்டில் இயங்கும். | |
-| 44 | `travel.parking` | Free parking at the north gate. Valet on the wedding and reception nights. | வடக்கு வாயிலில் இலவச வாகன நிறுத்தம். திருமணம், வரவேற்பு இரவுகளில் வேலே சேவை. | |
-| 45 | `faq[0].q` | Can we bring the kids? | குழந்தைகளை அழைத்து வரலாமா? | |
-| 46 | `faq[0].a` | Yes, please. There's a quiet room and a sitter during the evening events. | நிச்சயமாக. மாலை நிகழ்வுகளின்போது அமைதியான அறையும் பராமரிப்பாளரும் இருப்பார்கள். | |
-| 47 | `faq[1].q` | Can I bring a plus-one? | என்னுடன் ஒருவரை அழைத்து வரலாமா? | |
-| 48 | `faq[1].a` | Your invitation lists everyone we've planned for. Message us if something's changed. | நாங்கள் திட்டமிட்ட அனைவரும் உங்கள் அழைப்பில் உள்ளனர். ஏதாவது மாறியிருந்தால் எங்களுக்குச் செய்தி அனுப்புங்கள். | |
-| 49 | `faq[2].q` | Can we take photos? | புகைப்படம் எடுக்கலாமா? | |
-| 50 | `faq[2].a` | During the pheras, please keep phones away. Our photographers have you covered. Everywhere else, go ahead. | சப்தபதியின்போது தயவுசெய்து கைப்பேசிகளை ஒதுக்கி வையுங்கள்; எங்கள் புகைப்படக் கலைஞர்கள் பார்த்துக்கொள்வார்கள். மற்ற நேரங்களில் தாராளமாக எடுங்கள். | |
-| 51 | `faq[3].q` | What will the weather be like? | வானிலை எப்படி இருக்கும்? | |
-| 52 | `faq[3].a` | Warm days around 27°C and cool nights near 12°C. Bring a shawl for the evenings. | பகலில் சுமார் 27°C வெப்பம், இரவில் 12°C அளவில் குளிர். மாலைக்கு ஒரு சால்வை கொண்டு வாருங்கள். | |
-| 53 | `blessings.intro` | Your presence is the gift. If you'd like to bless us with more, a note in our wedding book means the world. | உங்கள் வருகையே எங்களுக்குப் பரிசு. மேலும் வாழ்த்த விரும்பினால், எங்கள் திருமணப் புத்தகத்தில் ஒரு குறிப்பு எங்களுக்கு மிகப் பெரியது. | |
-| 54 | `blessings.seeds[0]` | May your home always smell of jasmine and fresh rotis. — Nani | உங்கள் வீடு எப்போதும் மல்லிகையும் சூடான ரொட்டியும் மணக்கட்டும். — பாட்டி | |
-| 55 | `blessings.seeds[1]` | Argue about small things, agree on the big ones. — Rao uncle | சிறியவற்றில் வாதிடுங்கள், பெரியவற்றில் ஒன்றுபடுங்கள். — ராவ் மாமா | |
-| 56 | `blessings.seeds[2]` | Finally! — the whole library | ஒருவழியாக! — முழு நூலகமும் | |
-| 57 | `strings.tapToOpen` | Tap to open | திறக்க தொடவும் | |
-| 58 | `strings.skipIntro` | Skip intro | அறிமுகத்தைத் தவிர் | |
-| 59 | `strings.gettingMarried` | We're getting married | நாங்கள் திருமணம் செய்துகொள்கிறோம் | |
-| 60 | `strings.scroll` | Scroll | கீழே உருட்டவும் | |
-| 61 | `strings.nameJoin` | & | — (falls back to English) | |
-| 62 | `strings.dear` | Dear {name}, | அன்புள்ள {name}, | |
-| 63 | `strings.dearFallback` | friends and family | குடும்பத்தினரே, நண்பர்களே | |
-| 64 | `strings.welcomeBody` | you're part of our story. Come walk through the day with us. | நீங்கள் எங்கள் கதையின் ஒரு பகுதி. இந்த நாளை எங்களுடன் கடந்து செல்ல வாருங்கள். | |
-| 65 | `strings.storyTitle` | Our story | எங்கள் கதை | |
-| 66 | `strings.saveTheDate` | Save the date | தேதியைக் குறித்துக்கொள்ளுங்கள் | |
-| 67 | `strings.scratchHint` | Scratch the foil to reveal | தகட்டைச் சுரண்டிப் பாருங்கள் | |
-| 68 | `strings.reveal` | Reveal the date | தேதியைக் காட்டு | |
-| 69 | `strings.addGoogle` | Add to Google Calendar | Google நாட்காட்டியில் சேர் | |
-| 70 | `strings.downloadIcs` | Download .ics | .ics பதிவிறக்கு | |
-| 71 | `strings.countdownTitle` | Counting down to the vows | திருமண நாள் வரை | |
-| 72 | `strings.days` | Days | நாட்கள் | |
-| 73 | `strings.hours` | Hours | மணி | |
-| 74 | `strings.minutes` | Minutes | நிமிடம் | |
-| 75 | `strings.seconds` | Seconds | வினாடி | |
-| 76 | `strings.countdownAria` | {d} days, {h} hours and {m} minutes to go | இன்னும் {d} நாட்கள், {h} மணி, {m} நிமிடங்கள் | |
-| 77 | `strings.todayWeCelebrate` | Today we celebrate | இன்று நம் கொண்டாட்டம் | |
-| 78 | `strings.thankYou` | Thank you for celebrating with us | எங்களுடன் கொண்டாடியதற்கு நன்றி | |
-| 79 | `strings.celebrationsTitle` | The celebrations | கொண்டாட்டங்கள் | |
-| 80 | `strings.dressCode` | Dress code | உடை நெறி | |
-| 81 | `strings.venueTitle` | The venue | இடம் | |
-| 82 | `strings.openMaps` | Open in Google Maps | Google Maps-இல் திற | |
-| 83 | `strings.showLiveMap` | Show live map | நேரடி வரைபடம் காட்டு | |
-| 84 | `strings.travelTitle` | Travel & stay | பயணம் & தங்குமிடம் | |
-| 85 | `strings.stay` | Where to stay | எங்கே தங்குவது | |
-| 86 | `strings.gettingThere` | Getting there | எப்படி வருவது | |
-| 87 | `strings.parking` | Parking | வாகன நிறுத்தம் | |
-| 88 | `strings.faqTitle` | Good to know | தெரிந்துகொள்ள வேண்டியவை | |
-| 89 | `strings.blessingsTitle` | Gifts & blessings | பரிசுகள் & ஆசீர்வாதங்கள் | |
-| 90 | `strings.rsvpTitle` | Will you join us? | நீங்கள் வருவீர்களா? | |
-| 91 | `strings.finaleLine` | We can't wait to celebrate with you. | உங்களுடன் கொண்டாட ஆவலுடன் காத்திருக்கிறோம். | |
-| 92 | `strings.share` | Share the invitation | அழைப்பைப் பகிர் | |
-| 93 | `strings.musicOn` | Play music | இசையை இயக்கு | |
-| 94 | `strings.musicOff` | Pause music | இசையை நிறுத்து | |
-| 95 | `strings.language` | Language | மொழி | |
+| 43 | `travel.parking` | Free parking at the north gate. Valet on the wedding and reception nights. | வடக்கு வாயிலில் இலவச வாகன நிறுத்தம். திருமணம், வரவேற்பு இரவுகளில் வேலே சேவை. | |
+| 44 | `travel.shuttle.line` | Kesar Bagh shuttle | கேசர் பாக் ஷட்டில் | |
+| 45 | `travel.shuttle.from` | Airport | விமான நிலையம் | |
+| 46 | `travel.shuttle.fromAlt` | or City station | அல்லது சிட்டி நிலையம் | |
+| 47 | `travel.shuttle.to` | Kesar Bagh | கேசர் பாக் | |
+| 48 | `travel.shuttle.toAlt` | Udaipur | உதய்பூர் | |
+| 49 | `travel.shuttle.dates` | 18 & 19 Feb | பிப். 18, 19 | |
+| 50 | `travel.shuttle.runs` | Hourly, 9 am – 9 pm | மணிக்கு ஒருமுறை, காலை 9 – இரவு 9 | |
+| 51 | `travel.shuttle.pickup` | Arrivals hall: look for the marigold sign | வருகை மண்டபம்: சாமந்திப்பூ பலகையைத் தேடுங்கள் | |
+| 52 | `travel.shuttle.admit` | Everyone on your invitation | உங்கள் அழைப்பில் உள்ள அனைவரும் | |
+| 53 | `travel.hotel.name` | Kesar Bagh | கேசர் பாக் | |
+| 54 | `travel.hotel.held` | Rooms held until 10 January | ஜனவரி 10 வரை அறைகள் ஒதுக்கப்பட்டுள்ளன | |
+| 55 | `faq[0].q` | Can we bring the kids? | குழந்தைகளை அழைத்து வரலாமா? | |
+| 56 | `faq[0].a` | Yes, please. There's a quiet room and a sitter during the evening events. | நிச்சயமாக. மாலை நிகழ்வுகளின்போது அமைதியான அறையும் பராமரிப்பாளரும் இருப்பார்கள். | |
+| 57 | `faq[1].q` | Can I bring a plus-one? | என்னுடன் ஒருவரை அழைத்து வரலாமா? | |
+| 58 | `faq[1].a` | Your invitation lists everyone we've planned for. Message us if something's changed. | நாங்கள் திட்டமிட்ட அனைவரும் உங்கள் அழைப்பில் உள்ளனர். ஏதாவது மாறியிருந்தால் எங்களுக்குச் செய்தி அனுப்புங்கள். | |
+| 59 | `faq[2].q` | Can we take photos? | புகைப்படம் எடுக்கலாமா? | |
+| 60 | `faq[2].a` | During the pheras, please keep phones away. Our photographers have you covered. Everywhere else, go ahead. | சப்தபதியின்போது தயவுசெய்து கைப்பேசிகளை ஒதுக்கி வையுங்கள்; எங்கள் புகைப்படக் கலைஞர்கள் பார்த்துக்கொள்வார்கள். மற்ற நேரங்களில் தாராளமாக எடுங்கள். | |
+| 61 | `faq[3].q` | What will the weather be like? | வானிலை எப்படி இருக்கும்? | |
+| 62 | `faq[3].a` | Warm days around 27°C and cool nights near 12°C. Bring a shawl for the evenings. | பகலில் சுமார் 27°C வெப்பம், இரவில் 12°C அளவில் குளிர். மாலைக்கு ஒரு சால்வை கொண்டு வாருங்கள். | |
+| 63 | `blessings.intro` | Your presence is the gift. If you'd like to bless us with more, a note in our wedding book means the world. | உங்கள் வருகையே எங்களுக்குப் பரிசு. மேலும் வாழ்த்த விரும்பினால், எங்கள் திருமணப் புத்தகத்தில் ஒரு குறிப்பு எங்களுக்கு மிகப் பெரியது. | |
+| 64 | `blessings.seeds[0]` | May your home always smell of jasmine and fresh rotis. — Nani | உங்கள் வீடு எப்போதும் மல்லிகையும் சூடான ரொட்டியும் மணக்கட்டும். — பாட்டி | |
+| 65 | `blessings.seeds[1]` | Argue about small things, agree on the big ones. — Rao uncle | சிறியவற்றில் வாதிடுங்கள், பெரியவற்றில் ஒன்றுபடுங்கள். — ராவ் மாமா | |
+| 66 | `blessings.seeds[2]` | Finally! — the whole library | ஒருவழியாக! — முழு நூலகமும் | |
+| 67 | `strings.tapToOpen` | Tap to open | திறக்க தொடவும் | |
+| 68 | `strings.skipIntro` | Skip intro | அறிமுகத்தைத் தவிர் | |
+| 69 | `strings.gettingMarried` | We're getting married | நாங்கள் திருமணம் செய்துகொள்கிறோம் | |
+| 70 | `strings.scroll` | Scroll | கீழே உருட்டவும் | |
+| 71 | `strings.nameJoin` | & | — (falls back to English) | |
+| 72 | `strings.dear` | Dear {name}, | அன்புள்ள {name}, | |
+| 73 | `strings.dearFallback` | friends and family | குடும்பத்தினரே, நண்பர்களே | |
+| 74 | `strings.welcomeBody` | you're part of our story. Come walk through the day with us. | நீங்கள் எங்கள் கதையின் ஒரு பகுதி. இந்த நாளை எங்களுடன் கடந்து செல்ல வாருங்கள். | |
+| 75 | `strings.storyTitle` | Our story | எங்கள் கதை | |
+| 76 | `strings.saveTheDate` | Save the date | தேதியைக் குறித்துக்கொள்ளுங்கள் | |
+| 77 | `strings.scratchHint` | Scratch the foil to reveal | தகட்டைச் சுரண்டிப் பாருங்கள் | |
+| 78 | `strings.reveal` | Reveal the date | தேதியைக் காட்டு | |
+| 79 | `strings.countdownTitle` | Counting down to the vows | திருமண நாள் வரை | |
+| 80 | `strings.days` | Days | நாட்கள் | |
+| 81 | `strings.hours` | Hours | மணி | |
+| 82 | `strings.minutes` | Minutes | நிமிடம் | |
+| 83 | `strings.seconds` | Seconds | வினாடி | |
+| 84 | `strings.countdownAria` | {d} days, {h} hours and {m} minutes to go | இன்னும் {d} நாட்கள், {h} மணி, {m} நிமிடங்கள் | |
+| 85 | `strings.todayWeCelebrate` | Today we celebrate | இன்று நம் கொண்டாட்டம் | |
+| 86 | `strings.thankYou` | Thank you for celebrating with us | எங்களுடன் கொண்டாடியதற்கு நன்றி | |
+| 87 | `strings.celebrationsTitle` | The celebrations | கொண்டாட்டங்கள் | |
+| 88 | `strings.dressCode` | Dress code | உடை நெறி | |
+| 89 | `strings.venueTitle` | The venue | இடம் | |
+| 90 | `strings.openMaps` | Open in Google Maps | Google Maps-இல் திற | |
+| 91 | `strings.showLiveMap` | Show live map | நேரடி வரைபடம் காட்டு | |
+| 92 | `strings.travelTitle` | Travel & stay | பயணம் & தங்குமிடம் | |
+| 93 | `strings.stay` | Where to stay | எங்கே தங்குவது | |
+| 94 | `strings.parking` | Parking | வாகன நிறுத்தம் | |
+| 95 | `strings.faqTitle` | Good to know | தெரிந்துகொள்ள வேண்டியவை | |
+| 96 | `strings.boardingPass` | Boarding pass | போர்டிங் பாஸ் | |
+| 97 | `strings.from` | From | புறப்படும் இடம் | |
+| 98 | `strings.to` | To | சேருமிடம் | |
+| 99 | `strings.dates` | Dates | தேதிகள் | |
+| 100 | `strings.runs` | Runs | நேரம் | |
+| 101 | `strings.pickup` | Pickup | ஏறும் இடம் | |
+| 102 | `strings.admit` | Admit | அனுமதி | |
+| 103 | `strings.bookingCode` | Booking code | முன்பதிவுக் குறியீடு | |
+| 104 | `strings.blessingsTitle` | Gifts & blessings | பரிசுகள் & ஆசீர்வாதங்கள் | |
+| 105 | `strings.rsvpTitle` | Will you join us? | நீங்கள் வருவீர்களா? | |
+| 106 | `strings.finaleLine` | We can't wait to celebrate with you. | உங்களுடன் கொண்டாட ஆவலுடன் காத்திருக்கிறோம். | |
+| 107 | `strings.share` | Share the invitation | அழைப்பைப் பகிர் | |
+| 108 | `strings.musicOn` | Play music | இசையை இயக்கு | |
+| 109 | `strings.musicOff` | Pause music | இசையை நிறுத்து | |
+| 110 | `strings.language` | Language | மொழி | |

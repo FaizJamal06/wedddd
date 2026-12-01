@@ -1,42 +1,9 @@
 /* Scenes 4–7: welcome, our story, save the date, countdown (STORYBOARD.md). */
 
-/* ---------- Buttons (one pair for the whole site) ---------- */
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0 22px;
-  border: 1px solid var(--c-gold-ink);
-  border-radius: 999px;
-  background: var(--c-gold-ink);
-  color: var(--c-parchment);
-  font: inherit;
-  font-size: 15px;
-  font-weight: 560;
-  letter-spacing: 0.01em;
-  text-decoration: none;
-  cursor: pointer;
-  transition: translate 0.15s ease, background-color 0.2s ease;
-}
-.btn:hover {
-  translate: 0 -1px;
-}
-.btn:active {
-  translate: 0 1px;
-}
-.btn-quiet {
-  background: transparent;
-  color: var(--c-gold-ink);
-}
-
 /* ---------- Scene 4 · welcome ---------- */
 
 .wel {
-  min-height: 64svh;
   display: grid;
-  align-content: center;
 }
 .wel-text {
   margin: 0;
@@ -81,10 +48,16 @@
 /* ---------- Scene 5 · our story ---------- */
 
 .story-pin {
+  --panel: 100vw; /* one chapter per screen on a phone */
   position: relative;
   height: 100svh;
   min-height: 560px;
   overflow: hidden;
+}
+@media (min-width: 1024px) {
+  .story-pin {
+    --panel: 520px; /* desktop: the chapter centred, its neighbours fully in view, a short 1:1 scroll */
+  }
 }
 .story-head {
   position: absolute;
@@ -98,16 +71,18 @@
 .story-track {
   display: flex;
   height: 100%;
-  width: calc(var(--n) * 100%);
+  width: calc(var(--n) * var(--panel));
+  margin-inline-start: calc((100% - var(--panel)) / 2); /* chapter 1 starts centred */
 }
 .ch {
-  flex: 0 0 calc(100% / var(--n));
+  flex: 0 0 var(--panel);
   height: 100%;
   display: grid;
   place-items: center;
   padding: 10svh 24px 12svh;
 }
 .ch-inner {
+  --ph-w: min(62vw, 30svh, 260px); /* photo width; the caption below never gets wider than its card */
   display: grid;
   justify-items: center;
   gap: 22px;
@@ -124,7 +99,7 @@
     0 22px 38px -20px var(--shadow);
 }
 .ph {
-  width: min(62vw, 30svh, 260px);
+  width: var(--ph-w);
   aspect-ratio: 4 / 5;
   overflow: hidden;
   background: #e9dfc9;
@@ -178,7 +153,7 @@
 .ch-text {
   display: grid;
   gap: 4px;
-  max-width: 30ch;
+  width: calc(var(--ph-w) + 20px); /* the polaroid's width: photo + its 10px borders */
   text-align: center;
 }
 .ch-text p,
@@ -207,6 +182,7 @@
   --wdir: 270deg;
 }
 .ch-cap {
+  max-width: none;
   margin-inline: auto;
 }
 .story-thread {
@@ -260,11 +236,13 @@
   .story-track {
     flex-direction: column;
     width: 100%;
-    gap: 6svh;
+    margin-inline-start: 0;
+    gap: var(--space-block);
   }
   .ch {
+    flex: none;
     height: auto;
-    padding-block: 6svh;
+    padding-block: var(--space-block);
   }
   .story-thread {
     display: none;
@@ -323,6 +301,22 @@
 .std-city {
   color: var(--c-sage-ink);
 }
+.std-mono {
+  /* the foil's embossed monogram, fading on the first stroke so it never sits over the revealed date */
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-size: clamp(2.6rem, 13vw, 3.4rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #b89b5e;
+  text-shadow:
+    -1px -1px 0 rgb(255 250 230 / 0.6),
+    1px 1px 0 rgb(90 64 20 / 0.45);
+  pointer-events: none;
+}
 .std-foil {
   position: absolute;
   inset: 0;
@@ -352,17 +346,6 @@
   text-underline-offset: 4px;
   cursor: pointer;
 }
-.std-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-}
-.std-actions > * {
-  opacity: 0;
-  visibility: hidden;
-}
-
 /* ---------- Scene 7 · countdown ---------- */
 
 .cd {

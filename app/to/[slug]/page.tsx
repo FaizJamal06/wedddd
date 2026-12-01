@@ -29,6 +29,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function GuestPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const { name, events, lang } = guestFor(slug);
-  return <Invitation guest={{ name, events, lang }} env={{ slots: listSlots(), music: musicSrc() }} />;
+  const { name, nameLocal, events, lang } = guestFor(slug);
+  return <Invitation guest={{ name, nameLocal, events, lang }} env={{ slots: listSlots(), music: musicSrc() }} />;
 }

@@ -11,7 +11,7 @@ npm install
 npm run dev            # http://localhost:3000
 npm run build          # static site in out/
 npm run serve          # serve out/ on http://localhost:4173
-npm run check          # contrast of every light stop + unit checks (CSV, handwriting, calendar, scratch)
+npm run check          # contrast of every light stop and event card + unit checks (CSV, handwriting, scratch)
 npm run translations   # regenerate TRANSLATIONS.md from content/wedding.ts
 ```
 

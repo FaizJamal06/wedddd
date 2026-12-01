@@ -53,15 +53,15 @@ body {
    fall through to the language face before any system fallback can claim them (layout.tsx, --ff-*). */
 .inv:lang(hi) {
   --stack-body: var(--ff-fraunces), var(--font-deva), var(--font-fraunces), serif;
-  --stack-names: var(--ff-script), var(--font-deva), var(--font-script), serif;
+  --stack-names: var(--ff-script), var(--font-names-deva), var(--font-deva), serif;
 }
 .inv:lang(ta) {
   --stack-body: var(--ff-fraunces), var(--font-tamil), var(--font-fraunces), serif;
-  --stack-names: var(--ff-script), var(--font-tamil), var(--font-script), serif;
+  --stack-names: var(--ff-script), var(--font-names-tamil), var(--font-tamil), serif;
 }
 .inv:lang(ar) {
   --stack-body: var(--ff-fraunces), var(--font-arabic), var(--font-fraunces), serif;
-  --stack-names: var(--ff-script), var(--font-arabic), var(--font-script), serif;
+  --stack-names: var(--ff-script), var(--font-names-ar), var(--font-arabic), serif;
 }
 
 /* ---------- Type (DESIGN.md §4) ---------- */
@@ -135,6 +135,19 @@ body {
 .inv:lang(ar) * {
   letter-spacing: 0 !important; /* tracking breaks Arabic letter joining */
 }
+/* The names' calligraphic faces have larger x-heights than Pinyon, so each script gets its own size and room. */
+.inv:lang(hi) .t-names {
+  font-size: clamp(2.6rem, 12vw, 3.2rem);
+  line-height: 1.45;
+}
+.inv:lang(ta) .t-names {
+  font-size: clamp(2.2rem, 10vw, 2.8rem);
+  line-height: 1.5;
+}
+.inv:lang(ar) .t-names {
+  font-size: clamp(2.9rem, 13.5vw, 3.5rem);
+  line-height: 1.55;
+}
 .inv:lang(ta) .t-display {
   font-size: clamp(1.75rem, 7.5vw, 2.125rem); /* long Tamil words */
 }
@@ -142,24 +155,96 @@ body {
 /* ---------- Layout (DESIGN.md §7) ---------- */
 
 .stage {
-  width: min(100%, 430px);
+  width: min(100%, var(--space-column));
   margin-inline: auto;
   padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right));
+}
+main {
+  overflow-x: clip; /* posies spill over card edges; never a sideways scroll */
 }
 .scene {
   color: var(--fg); /* this scene's own stop tokens (data-stop); colour must be re-resolved here, it inherits as a value */
   position: relative;
   display: grid;
   align-content: center;
-  padding-block: 14svh;
-}
-/* Where the light flips polarity: a text-free spacer the sky crossfade completes inside (LightArc). */
-.scene[data-horizon] {
-  padding-top: 40svh;
+  /* sized to its content: half the section gap above and below, so content-to-content is one --space-section */
+  padding-block: calc(var(--space-section) / 2);
 }
 .scene[data-bleed] {
   display: block;
   padding: 0;
+}
+@media (min-width: 1024px) {
+  .stage {
+    width: min(100%, var(--space-column-wide));
+  }
+}
+
+/* Each section after the welcome opens under a toran of mango leaves and marigolds (B's toran, --toran from
+   ornamentCss). It hangs from the section's top edge into its top padding, above the heading. */
+.scene:not([data-bleed])::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(100% - 40px, 520px);
+  height: 40px;
+  translate: -50% 0;
+  background: var(--toran) center top / auto 40px round no-repeat;
+  filter: drop-shadow(0 3px 2px rgb(60 35 0 / 0.22));
+  pointer-events: none;
+}
+.scene:first-child + .scene::before {
+  display: none;
+}
+
+/* Either side of the dusk → twilight flip the fixed sky changes polarity under the text, so text there carries a
+   soft halo of its own background (theme `scrim`, checked by npm run check). No blank spacer is needed. */
+.scene[data-scrim='light'] {
+  --halo: var(--scrim-light);
+}
+.scene[data-scrim='dark'] {
+  --halo: var(--scrim-dark);
+}
+.scene[data-scrim] :is(h1, h2, h3, p, li, summary, label):not(.card *, .paper *) {
+  text-shadow:
+    0 0 0.45em var(--halo),
+    0 0 0.12em var(--halo);
+}
+
+/* Section headings: B's rangoli rosette as an accent above, a faint gold rangoli behind (--rosette, --rangoli). */
+.sh {
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+}
+.sh::before {
+  content: '';
+  display: block;
+  width: 34px;
+  aspect-ratio: 1;
+  margin: 0 auto 10px;
+  background: var(--rosette) center / contain no-repeat;
+}
+.sh::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 58%;
+  width: min(230px, 64vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: var(--rangoli) center / contain no-repeat;
+  opacity: 0.16;
+  pointer-events: none;
+}
+.sh-sub::before {
+  width: 26px;
+  margin-bottom: 6px;
+}
+.sh-sub::after {
+  width: 150px;
 }
 
 /* The page can't scroll behind the gate, even before hydration (unlockScroll flips the attribute). */
@@ -182,6 +267,69 @@ html:has(.inv[data-opening='closed']) {
 }
 
 
+/* ---------- Desktop margin garden (components/Margins.tsx) ---------- */
+
+.margins {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .margins {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: -1; /* above the sky, behind every scene */
+    pointer-events: none;
+  }
+  .margin {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: calc((100vw - var(--space-column-wide)) / 2);
+    overflow: hidden;
+  }
+  .margin-l {
+    left: 0;
+  }
+  .margin-r {
+    right: 0;
+    transform: scaleX(-1); /* the same garden, mirrored */
+  }
+  .vine {
+    position: absolute;
+    top: 0;
+    right: max(2%, 12px); /* climbs beside the column, leaves reaching outward */
+    width: min(240px, 62%);
+    height: 200vh;
+    opacity: 0.92;
+    will-change: transform, clip-path;
+  }
+  .vine-bloom {
+    transform-box: fill-box;
+    transform-origin: center;
+    scale: 0.3;
+    opacity: 0;
+    transition:
+      scale 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.5s ease;
+  }
+  .vine-bloom.open {
+    scale: 1;
+    opacity: 1;
+  }
+  .margin-bed {
+    position: absolute;
+    bottom: -3%;
+    right: -6%;
+    width: min(380px, 88%);
+  }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .vine-bloom {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
 /* ---------- Surfaces ---------- */
 
 .card {
@@ -194,10 +342,6 @@ html:has(.inv[data-opening='closed']) {
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.55),
     0 14px 32px -20px var(--shadow);
-}
-.card[data-palette] {
-  background: var(--ev-tint);
-  color: var(--ev-fg);
 }
 
 summary {

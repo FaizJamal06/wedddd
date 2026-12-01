@@ -56,6 +56,16 @@ The keepsakes (library card, ticket stub, pressed marigold, rings), the thread a
 ## Scenes 6–7
 No images. The save-the-date card, its gold foil and the flip cards are drawn in code.
 
+## Cards and section headers · `deco` (scenes 8 and 10, and every section top)
+Four slots. Each already has a drawn placeholder in `components/art/ornaments.tsx`; drop the file in and it replaces the drawing (the toran through `ornamentCss`, the others through `<Slot>`). Transparent WebP, no shadows baked in (CSS adds them).
+
+| Slot | File | Size | Alpha | Placement | Prompt (after the art direction) |
+|---|---|---|---|---|---|
+| `deco.posy` | `generated/deco/posy.webp` | 768×768 (1:1) | yes | Its **centre** sits on a card corner or edge at 23–30% of the card width, rotated and mirrored freely, so half of it spills off the card. Mehendi, Haldi, Wedding, the ticket and the FAQ. Keep it round and dense at the centre, leaves and buds thinning outward in every direction. | *A small round posy seen from above: three orange and yellow marigolds, one deep red rose, jasmine buds and glossy mango leaves radiating outward, isolated.* |
+| `deco.posy-night` | `generated/deco/posy-night.webp` | 768×768 (1:1) | yes | Same placement, on the Sangeet and Reception cards. | *The same round posy for an evening party: white jasmine, ivory and magenta roses, tuberose buds, dark green leaves radiating outward, isolated.* |
+| `deco.toran` | `generated/deco/toran.webp` | 224×320, shown 40px tall | yes | **Tiles horizontally** across the top of every section (`background-repeat: round`), so the left and right edges must join seamlessly. One repeat: a cord along the top, one hanging mango leaf, half a marigold on each edge so neighbours complete it. | *One seamless repeat of a door toran: a twisted golden cord, one long glossy mango leaf hanging straight down, marigold beads on the cord, front view, isolated.* |
+| `deco.stamp` | `generated/deco/stamp.webp` | 400×496 (100:124) | yes | Pinned to the boarding pass corner, 66px wide, tilted 8°. Include the perforated white border; the site draws nothing on top. | *A vintage Indian postage stamp with a perforated white border: a painted ivory lake palace with domes over teal water at dawn, a pale orange sun, a small boat.* |
+
 ## Audio
 
 | Slot | File | Spec | Notes |

@@ -33,6 +33,8 @@ export default function Story() {
         const knots = gsap.utils.toArray<HTMLElement>('.knot', el);
         const sign = getComputedStyle(el).direction === 'rtl' ? 1 : -1;
         const step = 1 / (n - 1);
+        // One panel per chapter: the full width on a phone, 520px on desktop (neighbours stay fully in view).
+        const travel = () => panels[0].offsetWidth * (n - 1);
         const shown = new Set<number>();
 
         // Reveal timelines measure their titles, so they're built once the fonts are in, never mid-scroll.
@@ -70,14 +72,16 @@ export default function Story() {
             pin: true,
             // stable GPU layers for everything that moves, but only while the story is on screen
             toggleClass: { targets: el, className: 'live' },
+            // When scrolling stops, settle on the nearest chapter: never rest between two half-visible polaroids.
+            snap: { snapTo: 1 / (n - 1), inertia: false, directional: false, delay: 0.08, duration: { min: 0.25, max: 0.6 }, ease: 'power1.inOut' },
             start: 'top top',
-            end: () => `+=${(n - 1) * innerHeight}`,
+            end: () => `+=${travel()}`, // exactly the horizontal travel: one scroll px per px moved
             scrub: 0.8,
             anticipatePin: 1,
             invalidateOnRefresh: true,
           },
         });
-        tl.to(track, { x: () => sign * (track.offsetWidth - pin.offsetWidth), duration: 1 }, 0);
+        tl.to(track, { x: () => sign * travel(), duration: 1 }, 0);
         tl.fromTo(el.querySelector('.thread-line'), { scaleX: 0 }, { scaleX: 1, duration: 1 }, 0);
         panels.forEach((p, i) => {
           drift(p.querySelector('.ph-art'), 'xPercent', 6, i); // the photo sits deeper than its frame

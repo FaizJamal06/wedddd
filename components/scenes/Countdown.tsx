@@ -106,7 +106,7 @@ export default function Countdown({ main }: SceneProps) {
 
   return (
     <div ref={root} className="cd">
-      <h2 className="t-label">{s('countdownTitle')}</h2>
+      <h2 className="sh t-label">{s('countdownTitle')}</h2>
       {phase === 'before' ? (
         <>
           <div className="cd-row" style={{ '--count': count } as CSSProperties} aria-hidden>

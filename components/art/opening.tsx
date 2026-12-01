@@ -6,12 +6,12 @@
 import { useId, type CSSProperties } from 'react';
 
 const f = (n: number) => n.toFixed(2);
-const svgUrl = (svg: string) => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+export const svgUrl = (svg: string) => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 
 /* ---------- Monogram (preloader) ---------- */
 
 /** A scalloped ring, one continuous path so it can be stroke-drawn. */
-function scallop(cx: number, cy: number, r: number, n: number, bump: number) {
+export function scallop(cx: number, cy: number, r: number, n: number, bump: number) {
   let d = '';
   for (let i = 0; i <= n; i++) {
     const a = (i / n) * Math.PI * 2 - Math.PI / 2;
@@ -49,7 +49,7 @@ export function Monogram({ initials }: { initials: [string, string] }) {
 
 /* ---------- Gate ---------- */
 
-const LATTICE = svgUrl(
+export const LATTICE = svgUrl(
   `<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30'><path d='M15 1L29 15L15 29L1 15Z' fill='none' stroke='#8a6a2e' stroke-width='1.5'/><rect x='8' y='8' width='14' height='14' fill='none' stroke='#6e5524' stroke-width='1.1'/><circle cx='15' cy='15' r='2.1' fill='#b89b5e'/></svg>`,
 );
 const LOTUS = svgUrl(
@@ -248,7 +248,7 @@ export function Thread({ className }: { className?: string }) {
 
 /* ---------- Strand curtain ---------- */
 
-const marigold = (cx: number, cy: number, r: number) => {
+export const marigold = (cx: number, cy: number, r: number) => {
   const ring = Array.from({ length: 10 }, (_, i) => {
     const a = (i / 10) * Math.PI * 2;
     return `<circle cx='${f(cx + r * 0.72 * Math.cos(a))}' cy='${f(cy + r * 0.72 * Math.sin(a))}' r='${f(r * 0.36)}' fill='#f0a03a'/>`;
@@ -260,7 +260,7 @@ const STRAND_TILE = svgUrl(
   `<svg xmlns='http://www.w3.org/2000/svg' width='24' height='30'><path d='M12 0V30' stroke='#7a5a24' stroke-width='.8'/>${marigold(12, 9, 7.6)}<path d='M12 19.4c2.5 1.7 2.7 5.8 0 8.3c-2.7-2.5-2.5-6.6 0-8.3z' fill='#fbf5e6' stroke='#dcd0b4' stroke-width='.6'/></svg>`,
 );
 const TASSEL = svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'>${marigold(12, 12, 10.5)}</svg>`);
-const TORAN = svgUrl(
+export const TORAN = svgUrl(
   `<svg xmlns='http://www.w3.org/2000/svg' width='28' height='40'><rect width='28' height='5' fill='#7a5a24'/><path d='M14 5c5.5 7 5.5 20 0 30c-5.5-10-5.5-23 0-30z' fill='#6f7f5c'/><path d='M14 7V33' stroke='#4f5b43' stroke-width='.7'/>${marigold(0, 5, 6)}${marigold(28, 5, 6)}</svg>`,
 );
 export const strandVars = { '--strand': STRAND_TILE, '--tassel': TASSEL, '--toran': TORAN } as CSSProperties;

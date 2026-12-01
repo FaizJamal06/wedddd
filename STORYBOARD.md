@@ -146,23 +146,26 @@ The first build swapped tokens on the root, which restyled all ~700 elements on 
 - *Reduced:* the full text is shown at once, with the underline drawn.
 
 ### 5 · Our Story (built)
-- 4 chapters from content. The section pins for `(n − 1) × 100svh` (measured pin spacer: 3376px at 844px tall) and the track travels sideways, one screen of scroll per chapter.
+- 4 chapters from content. The scroll distance is **exactly the horizontal travel** (1 scroll px per px moved, no dead scroll): 1,170px on a 390px phone and 1,560px on desktop.
+  On desktop the panels are 520px, so the active chapter rests centred with its neighbours fully in view.
 - **Everything is keyed to the pin's progress**, not to element positions: chapter *i* is centred at *i* / (*n* − 1). So RTL simply travels the other way: chapters enter from the left and the thread fills from the right.
 - Depth: the photo drifts ±6% inside its frame (it reads as deeper), and the keepsake (library card, ticket stub, pressed marigold, rings) drifts ±60px (nearer).
 - When a chapter is ~2/3 of the way in, its date label fades in, its title writes itself with the names' baseline-mask technique (titles that wrap get one smooth sweep), and its caption rises.
   These reveal timelines are prebuilt once the fonts load, so nothing measures layout mid-scroll.
 - Progress: a red thread with four knots along the bottom. The line scales with progress, and each knot fills gold as its chapter arrives.
+- **Snapping (step 4b):** when scrolling stops, the pin settles on the nearest chapter (`snap: 1/(n−1)`, not directional, no inertia, 0.25–0.6 s). It never rests between two half-visible polaroids. Verified at 375×812 (stopping at 1.4 / 1.65 / 2.3 / 0.45 chapters settles on 1 / 2 / 2 / 0) and on desktop with Lenis.
+- Captions are exactly as wide as their polaroid, so text never runs off-screen mid-travel. Save the Date starts near the top, so there's no dead half-screen under the dots.
 - Webview safety: `ignoreMobileResize`, `svh`, `anticipatePin`. Moving parts get `will-change` only while the story is pinned. **Still needs your phone and WhatsApp test.**
 - *Reduced:* no pin. Polaroids stack vertically with all text visible.
 
 ### 6 · Save the Date (built)
-- A letterpress card under gold foil (gradient, sparkle, embossed monogram, hairline border), drawn on canvas once the fonts are in. Under the foil are the weekday, the date and the city, all from the main event.
+- A letterpress card under gold foil (gradient, sparkle, hairline border), drawn on canvas once the fonts are in. Under the foil are the weekday, the date and the city, all from the main event.
+- The embossed monogram is a separate layer over the foil and fades out on the first scratch stroke, so it never sits over the revealed date.
 - Pointer scratching (mouse, touch, pen), 28px brush, `touch-action: none` on the card only.
   Coverage is marked on a 24×24 grid straight from the brush path, which is cheaper than reading pixels back.
-- **At 60%:** confetti bursts at the card. canvas-confetti (4KB) is imported only now; 80 particles, 40 on low tier, none under reduced motion. Then `vibrate(30)`; the foil fades (400 ms); the date settles (1.04 → 1, `play`); the hint and Reveal fade; the buttons rise in with an 80 ms stagger.
-  - **Add to Google Calendar** links the main event.
-  - **Download .ics** includes every event this guest is invited to, in UTC (`…Z`), with RFC 5545 escaping and 75-octet folding (tested with Hindi text).
-- The **Reveal the date** text button runs the same sequence, and moves focus to the first button when triggered from the keyboard.
+- **At 60%:** confetti bursts at the card. canvas-confetti (4KB) is imported only now; 80 particles, 40 on low tier, none under reduced motion. Then `vibrate(30)`; the foil fades (400 ms); the date settles (1.04 → 1, `play`); the hint and Reveal fade.
+- No calendar buttons (removed in the card design pass, with the .ics code): the scene is the scratch reveal and the confetti.
+- The **Reveal the date** text button runs the same sequence, and moves focus to the revealed date when triggered from the keyboard.
 - *Reduced:* the foil fades, no settle, no confetti.
 
 ### 7 · Countdown (built)
@@ -180,23 +183,30 @@ The first build swapped tokens on the root, which restyled all ~700 elements on 
 | Countdown (scroll in + 2.5 s of flips) | 60 fps, worst 18 ms | 60 fps, worst 28 ms | 60 fps |
 | Scratch → foil gone / buttons in | 311 / 744 ms after the 60% mark | 203 / 636 ms | 313 / 746 ms |
 
-### 8 · The Celebrations
-- One card per event, in date order. Each card shows its glyph, name, date, time and venue at a glance, so 0 taps are needed for the basics.
-- Entrance, once per card: it lands like a card placed on a table (y 40 → 0, rotate −1.5° → 0, opacity, 700 ms `settle`). Its accent foil rule draws.
-- The local tint blends into the golden-hour sky. Within the stop, the sky warms slightly with each card.
-- **Tap a card (tap 1)** and it expands (GSAP Flip) into a sheet: full venue, dress code (3 swatches + one line), notes, **Open in Google Maps** (tap 2), and "Add this event" (single-event .ics).
-  Close with Esc, the close button or a scrim tap. Focus is trapped and returns to the card.
-- *Reduced:* cards are static and the sheet crossfades.
+### 8 · The Celebrations (built in the card design pass: direction A "Jharokha letterpress" + chosen B elements)
+- One printed card per event the guest is invited to, in date order, everything readable with 0 taps: foil date seal, name, time range, venue + address, dress code as fabric swatches + one line.
+- The card: an ogee jharokha arch with a kalash finial, a double gold rule, paisley corners, the event's paper, motif pattern (14%), emblem (10%) and a border band inside each side rule. Posies spill over three edges, mirrored on alternate cards.
+  - Mehendi: henna green; bandhani + mandala motif, henna-vine band, shisha mirrors that glint.
+  - Haldi: warm yellow paper, suns and marigold rosettes, a turmeric splash, a marigold-chain band.
+  - Sangeet: magenta; bandhani + paisley, a band of shisha mirrors, glints.
+  - Wedding: regal red with gold zari brocade, a mandap emblem, a temple (kangura) border.
+  - Reception: midnight and champagne, stars and a lantern, a fine gold star-line, twinkling stars.
+- Reveal, once per card at 80% of the viewport: the frame draws down from the apex (clip-path, 1.3 s), the motif prints in, the posies bloom (`back.out`, staggered), a foil sheen crosses the paper. Glints run only while the card is on screen (CSS opacity/scale).
+- The tap-to-expand sheet is dropped: with everything on the card it would only repeat it. Maps live in scene 9.
+- *Reduced:* drawn and still; no glints.
 
 ### 9 · Venue
 - An illustrated map card (SVG: lake, old city, roads, three landmarks, all placeholder art). The route from the airport to the venue draws as the scene scrolls (DrawSVG, scrub), with a small marker riding it (MotionPath).
 - **Open in Google Maps** uses `https://www.google.com/maps/search/?api=1&query={lat},{lng}`. **Show live map** swaps the illustration for the iframe on tap only.
 - *Reduced:* the route is fully drawn and the marker sits at the venue.
 
-### 10 · Travel, Stay & FAQ
-- Three calm rows (Stay, Getting there with shuttle times, Parking), each with a line icon, two lines of text and an optional link.
-- FAQ: native `<details>/<summary>` (kids? plus-ones? photography? what to wear? weather?). Content fades in over 200 ms. Height is never animated.
-- No hero motion here on purpose. This is the breather scene. Light: dusk.
+### 10 · Travel, Stay & FAQ (built)
+- **Getting there:** the shuttle as an ivory boarding pass: gold rule, *Boarding pass* in the names' script face, from → to on a dotted route, dates, hours, pickup point, and a perforated stub (notches, dashed tear line, faint jaali) with who it admits and a barcode. The Udaipur postage stamp is pinned to the corner. Fields come from `travel.shuttle`.
+- **Stay:** a brass key tag (engraved hotel name, booking code, "rooms held until…") on a ring with an old lotus-bow key; then the stay note and parking.
+- Paisley dividers between the blocks.
+- **FAQ:** a printed panel with a double gold rule; rows divided by a garland cord; a lotus bud blooms open on the open row. Buttons with `aria-expanded`, at least 64px tall. The answer unfolds with `grid-template-rows` (0.45 s, on tap only); closed answers are `inert`; ScrollTrigger re-measures once the unfold settles.
+- Reveal, once: the stamp lands, the key tag swings (elastic), the posies bloom. Light: dusk; text outside the paper keeps its flip halo.
+- *Reduced:* still; the FAQ snaps open.
 
 ### 11 · Blessings
 - Two or three gracious lines ("Your presence is the gift…"), an optional registry or UPI slot (hidden if empty in content), and 3 seed blessings in script-free italic.
@@ -235,9 +245,10 @@ The first build swapped tokens on the root, which restyled all ~700 elements on 
 | Skip intro | Visible on the gate, jumps to Scene 3 in its end state |
 
 ## Per-guest pages (approved, built in step 2)
-- `content/guests.csv` has the columns `slug,name,share_title,events,lang`.
-  - `name` is used in the greeting.
-  - `share_title` is the link-preview title, written out in full ("For the Sharma Family"). An empty value falls back to `name`; there are no heuristics.
+- `content/guests.csv` has the columns `slug,display_name,display_name_local,share_title,events,lang`.
+  - `display_name` is used in the greeting when the page isn't in the guest's language.
+  - `display_name_local` is the name in the guest's own script ("शर्मा परिवार"), used in localised text (the welcome and its underline) when the page is in their `lang`. The build fails if it isn't written in that language's script. The names are listed in TRANSLATIONS.md for review.
+  - `share_title` is the link-preview title, written out in full ("For the Sharma Family"). An empty value falls back to `display_name`; there are no heuristics.
   - `events` is `all` or keys joined with `|`.
   - `lang` is optional and sets the page's starting language.
 - The build generates `/to/{slug}/` for every row, each with its own OG title (`{share_title} · Aarav & Meera · February 2027`). The OG image is `/og/{slug}.jpg` once `teaser/` has rendered it (step 5), and until then the generic `/og/default.jpg` (monogram on parchment, 1200×630, 66KB).

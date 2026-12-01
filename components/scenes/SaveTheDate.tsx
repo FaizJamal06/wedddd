@@ -1,21 +1,19 @@
 'use client';
 /**
  * Scene 6 · Save the Date (STORYBOARD.md). A letterpress card sealed under gold foil. Scratch 60% of it (or press
- * Reveal) and the foil dissolves, the date settles, confetti bursts, and the calendar buttons rise in.
+ * Reveal) and the foil dissolves, the date settles and confetti bursts.
  * canvas-confetti is imported only at that moment, and never under reduced motion.
  */
 import { useEffect, useRef, useState } from 'react';
 import { wedding } from '@/content/wedding';
-import type { WeddingEvent } from '@/content/types';
-import { buildIcs, googleCalendarUrl, type CalEvent } from '@/lib/calendar';
 import { ease, getTier, gsap, prefersReducedMotion, useGSAP } from '@/lib/motion';
 import { scratchable } from '@/lib/scratch';
 import { useLang } from '../lang';
 import type { SceneProps } from './placeholders';
 
-const { partner1, partner2, initials } = wedding.couple;
+const { initials } = wedding.couple;
 
-/** Gold foil with sparkle, an embossed monogram and a hairline border, in CSS px. */
+/** Gold foil with sparkle and a hairline border, in CSS px. The monogram is a separate element (.std-mono). */
 function paintFoil(canvas: HTMLCanvasElement) {
   const { width: w, height: h } = canvas.getBoundingClientRect();
   const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -40,49 +38,18 @@ function paintFoil(canvas: HTMLCanvasElement) {
     ctx.fillStyle = `rgba(255,248,220,${(Math.random() * 0.4).toFixed(2)})`;
     ctx.fillRect(Math.random() * w, Math.random() * h, 1, 1);
   }
-  const family = getComputedStyle(document.documentElement).getPropertyValue('--ff-fraunces').trim() || 'serif';
-  ctx.font = `400 ${Math.round(h * 0.24)}px ${family}`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  const mono = `${initials[0]} · ${initials[1]}`;
-  ctx.fillStyle = 'rgba(255,250,230,0.6)';
-  ctx.fillText(mono, w / 2 - 1, h / 2 - 1);
-  ctx.fillStyle = 'rgba(90,64,20,0.45)';
-  ctx.fillText(mono, w / 2 + 1, h / 2 + 1);
-  ctx.fillStyle = '#b89b5e';
-  ctx.fillText(mono, w / 2, h / 2);
   ctx.strokeStyle = 'rgba(255,246,214,0.65)';
   ctx.lineWidth = 1;
   ctx.strokeRect(10.5, 10.5, w - 21, h - 21);
 }
 
-export default function SaveTheDate({ events, main }: SceneProps) {
+export default function SaveTheDate({ main }: SceneProps) {
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const done = useRef(false);
   const [revealed, setRevealed] = useState(false);
   const { t, s, date } = useLang();
   const { contextSafe } = useGSAP({ scope: root });
-
-  const names = `${t(partner1.name)} & ${t(partner2.name)}`;
-  const cal = (e: WeddingEvent, url?: string): CalEvent => ({
-    uid: `${e.key}-${e.start.slice(0, 10)}@kept-for-two`,
-    start: e.start,
-    end: e.end,
-    title: `${names} · ${t(e.name)}`,
-    location: `${t(e.venue.name)}, ${t(e.venue.address)}`,
-    description: `${s('dressCode')}: ${t(e.dressCode.note)}`,
-    lat: e.venue.lat,
-    lng: e.venue.lng,
-    url,
-  });
-
-  const downloadIcs = () => {
-    const blob = new Blob([buildIcs(events.map((e) => cal(e, location.href)))], { type: 'text/calendar;charset=utf-8' });
-    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'wedding.ics' });
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  };
 
   const reveal = contextSafe((viaKeyboard = false) => {
     if (done.current) return;
@@ -91,9 +58,8 @@ export default function SaveTheDate({ events, main }: SceneProps) {
     const reduce = prefersReducedMotion();
     const el = root.current!;
     const tl = gsap.timeline();
-    tl.to(canvas.current, { autoAlpha: 0, duration: 0.4, ease: 'power1.out' }, 0)
-      .to('.std-help', { autoAlpha: 0, duration: 0.3 }, 0)
-      .fromTo('.std-actions > *', { autoAlpha: 0, y: reduce ? 0 : 12 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.08, ease: ease.settle }, 0.35);
+    tl.to([canvas.current, '.std-mono'], { autoAlpha: 0, duration: 0.4, ease: 'power1.out' }, 0)
+      .to('.std-help', { autoAlpha: 0, duration: 0.3 }, 0);
     if (!reduce) {
       tl.fromTo('.std-under', { scale: 1.04 }, { scale: 1, duration: 0.5, ease: ease.play }, 0.1);
       navigator.vibrate?.(30);
@@ -111,7 +77,7 @@ export default function SaveTheDate({ events, main }: SceneProps) {
         });
       });
     }
-    if (viaKeyboard) tl.call(() => el.querySelector<HTMLElement>('.std-actions a')?.focus(), undefined, 0.6);
+    if (viaKeyboard) tl.call(() => el.querySelector<HTMLElement>('.std-under')?.focus(), undefined, 0.45); // the date is announced
   });
 
   // Paint the foil once its font is in; repaint on resize until the guest starts scratching.
@@ -122,7 +88,13 @@ export default function SaveTheDate({ events, main }: SceneProps) {
     document.fonts.ready.then(() => {
       if (done.current) return;
       paintFoil(c);
-      stop = scratchable(c, { onStart: () => (started = true), onDone: () => reveal() });
+      stop = scratchable(c, {
+        onStart: () => {
+          started = true;
+          gsap.to(root.current!.querySelector('.std-mono'), { autoAlpha: 0, duration: 0.3, ease: 'power1.out' });
+        },
+        onDone: () => reveal(),
+      });
     });
     const ro = new ResizeObserver(() => !started && !done.current && paintFoil(c));
     ro.observe(c);
@@ -135,9 +107,9 @@ export default function SaveTheDate({ events, main }: SceneProps) {
 
   return (
     <div ref={root} className="std">
-      <h2 className="t-label">{s('saveTheDate')}</h2>
+      <h2 className="sh t-label">{s('saveTheDate')}</h2>
       <div className="std-card">
-        <div className="std-under">
+        <div className="std-under" tabIndex={-1}>
           <p className="std-day t-label" suppressHydrationWarning>
             {date(main.start, { weekday: 'long' })}
           </p>
@@ -147,19 +119,14 @@ export default function SaveTheDate({ events, main }: SceneProps) {
           <p className="std-city t-body">{t(wedding.saveTheDate.city)}</p>
         </div>
         <canvas ref={canvas} className="std-foil" aria-hidden />
+        <p className="std-mono" aria-hidden>
+          {initials[0]} · {initials[1]}
+        </p>
       </div>
       <div className="std-help">
         <p className="t-body t-muted">{s('scratchHint')}</p>
         <button type="button" className="std-reveal" onClick={(e) => reveal(e.detail === 0)} disabled={revealed}>
           {s('reveal')}
-        </button>
-      </div>
-      <div className="std-actions" aria-hidden={!revealed}>
-        <a className="btn" href={googleCalendarUrl(cal(main))} target="_blank" rel="noopener noreferrer" tabIndex={revealed ? 0 : -1}>
-          {s('addGoogle')}
-        </a>
-        <button type="button" className="btn btn-quiet" onClick={downloadIcs} tabIndex={revealed ? 0 : -1}>
-          {s('downloadIcs')}
         </button>
       </div>
     </div>

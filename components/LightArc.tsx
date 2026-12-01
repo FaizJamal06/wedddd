@@ -1,7 +1,7 @@
 'use client';
 import { useRef } from 'react';
 import { ScrollTrigger, useGSAP } from '@/lib/motion';
-import { isDark, stops, type StopName } from '@/lib/theme';
+import { stops, type StopName } from '@/lib/theme';
 
 /** The paper grain is baked into each sky layer (a transparent noise tile), so there's no full-screen blend layer to recomposite on every scroll frame. */
 const grad = (s: StopName) => {
@@ -31,9 +31,8 @@ export default function LightArc() {
       // restyle every element on every frame of its transition (measured: 45–80 ms frames at 4× CPU).
       const prev = scenes[i - 1]?.dataset.stop as StopName | undefined;
       if (prev && prev !== stop) {
-        // A polarity flip (dark text ↔ light text) completes inside the scene's horizon spacer, before its text arrives.
-        const end = isDark(prev) !== isDark(stop) ? 'top 70%' : 'top 40%';
-        segs.push({ from: prev, to: stop, st: ScrollTrigger.create({ trigger: el, start: 'top bottom', end }) });
+        // Every boundary, a light/dark flip included, crossfades the same way; text next to a flip carries a halo.
+        segs.push({ from: prev, to: stop, st: ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'top 40%' }) });
       }
     });
 

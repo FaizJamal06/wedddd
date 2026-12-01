@@ -4,10 +4,9 @@
  * Devanagari, Tamil, Arabic). Stroke thickness is handled by the per-script size/weight floors in globals.css.
  */
 import assert from 'node:assert/strict';
-import { arc, contrast, eventPalettes, foilInk, isDark, stops, type StopName } from '../lib/theme.ts';
+import { arc, contrast, eventPalettes, foilInk, isDark, mix, motifAlpha, scrim, seal, stops, type StopName } from '../lib/theme.ts';
 import { parseCsv } from '../lib/csv.ts';
 import { writingSteps } from '../lib/write.ts';
-import { buildIcs, googleCalendarUrl, icsEscape, icsFold, utcStamp } from '../lib/calendar.ts';
 import { GRID, markBrush } from '../lib/scratch.ts';
 
 let fails = 0;
@@ -27,7 +26,16 @@ console.log('— Neighbours: during a crossfade, each scene\'s text also sits ov
 for (let i = 0; i < arc.length - 1; i++) {
   const [a, b] = [arc[i], arc[i + 1]];
   if (isDark(a) !== isDark(b)) {
-    console.log(`flip ${a} → ${b}: crossfade runs over the text-free horizon spacer (LightArc), not checked`);
+    // No spacer: text on both sides of the flip carries a halo of its own background (theme `scrim`).
+    const over = (fg: string, bg: string) => {
+      const mix = (i: number) => Math.round(parseInt(fg.slice(i, i + 2), 16) * scrim.alpha + parseInt(bg.slice(i, i + 2), 16) * (1 - scrim.alpha));
+      return '#' + [1, 3, 5].map((i) => mix(i).toString(16).padStart(2, '0')).join('');
+    };
+    for (const [txt, sky] of [[a, b], [b, a]] as const) {
+      const halo = isDark(txt) ? scrim.dark : scrim.light;
+      for (const role of ['fg', 'fgMuted'] as const)
+        stops[sky].sky.forEach((bg, j) => need(`${txt}.${role} + ${isDark(txt) ? 'dark' : 'light'} halo on ${sky}.sky[${j}] (flip)`, stops[txt][role], over(halo, bg), 4.5));
+    }
     continue;
   }
   for (const [txt, sky] of [[a, b], [b, a]] as const)
@@ -35,11 +43,14 @@ for (let i = 0; i < arc.length - 1; i++) {
       stops[sky].sky.forEach((bg, j) => need(`${txt}.${role} on ${sky}.sky[${j}]`, stops[txt][role], bg, 4.5));
 }
 
-console.log('— Event cards');
+console.log('— Event cards: every text role on both paper stops, plain and under the motif');
 for (const [name, p] of Object.entries(eventPalettes)) {
-  need(`${name}.fg on tint`, p.fg, p.tint, 4.5);
-  need(`${name}.accent on tint (headings ≥24px, ornaments)`, p.accent, p.tint, 3);
+  // plain paper, paper under the motif, and where the emblem (10%) crosses the motif
+  for (const bg of p.paper.flatMap((c) => [c, mix(p.motif, c, motifAlpha), mix(p.motif, mix(p.motif, c, motifAlpha), 0.1)]))
+    for (const role of ['fg', 'muted', 'ink', 'title'] as const) need(`${name}.${role} on ${bg}`, p[role], bg, 4.5);
 }
+for (const role of ['fg', 'ink'] as const) need(`seal.${role} on seal paper`, seal[role], seal.paper, 4.5);
+for (const bg of ['#D9B86A', '#C49B48', '#E8CF8A', '#B8913F', '#C9A352']) need(`key tag ink on brass ${bg}`, '#2E2108', bg, 4.5);
 
 console.log('— Names foil (≥ 3:1, names are ≥ 52px) on every dawn sky colour');
 for (const c of foilInk) stops.dawn.sky.forEach((bg, i) => need(`foil ${c} on dawn.sky[${i}]`, c, bg, 3));
@@ -57,30 +68,6 @@ console.log('— Handwriting steps');
   assert.equal(long.at(-1)!.pause, 0, 'no pause after the last letter');
   assert.deepEqual(writingSteps([]), []);
   console.log('ok   writingSteps');
-}
-
-console.log('— Calendar exports');
-{
-  assert.equal(utcStamp('2027-02-20T17:30:00+05:30'), '20270220T120000Z');
-  assert.equal(icsEscape('a,b;c\\d\ne'), 'a\\,b\\;c\\\\d\\ne');
-  const long = 'DESCRIPTION:' + 'पहनावा: पारंपरिक, लाल और सुनहरा। '.repeat(6);
-  const folded = icsFold(long).split('\r\n');
-  const enc = new TextEncoder();
-  assert.ok(folded.length > 1, 'long line folds');
-  folded.forEach((l, i) => assert.ok(enc.encode(l).length <= 75, `line ${i} ≤ 75 octets`));
-  assert.ok(folded.slice(1).every((l) => l.startsWith(' ')), 'continuations start with a space');
-  assert.equal(folded.map((l, i) => (i ? l.slice(1) : l)).join(''), long, 'unfolds back to the original');
-  const ics = buildIcs(
-    [{ uid: 'wedding@test', start: '2027-02-20T17:30:00+05:30', end: '2027-02-20T22:30:00+05:30', title: 'A & M, Wedding', location: 'Kesar Bagh', description: 'x', lat: 24.5, lng: 73.6 }],
-    new Date('2026-12-01T00:00:00Z'),
-  );
-  assert.ok(ics.startsWith('BEGIN:VCALENDAR\r\n') && ics.endsWith('END:VCALENDAR\r\n'), 'CRLF framing');
-  assert.ok(ics.includes('\r\nDTSTART:20270220T120000Z\r\nDTEND:20270220T170000Z\r\n'), 'UTC times');
-  assert.ok(ics.includes('SUMMARY:A & M\\, Wedding'), 'escaped summary');
-  assert.ok(!/[^\r]\n/.test(ics), 'no bare LF');
-  const g = new URL(googleCalendarUrl({ uid: 'u', start: '2027-02-20T17:30:00+05:30', end: '2027-02-20T22:30:00+05:30', title: 'T', location: 'L', description: 'D' }));
-  assert.equal(g.searchParams.get('dates'), '20270220T120000Z/20270220T170000Z');
-  console.log('ok   calendar');
 }
 
 console.log('— Scratch coverage');

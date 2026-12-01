@@ -65,22 +65,23 @@ Each stop declares its own `--fg`/`--fg-muted`/`--accent` (plus a decorative `--
 | `night` | 13 | midnight | champagne |
 
 **How it's guaranteed (`npm run check`):** every stop's `fg`, `fgMuted` and `accent` reach ≥ 4.5:1 against **all three** of its sky colours (text can sit anywhere in the viewport). Each scene's text is also checked against its neighbour's sky, since text is on screen during a crossfade. The tightest pair is 4.67:1.
-The one polarity flip (dusk → twilight, dark text → light text) can't pass both ways, so: the last dusk screen keeps its text on cards, the twilight scene opens with a 40svh text-free **horizon** spacer, and the crossfade finishes inside it (LightArc ends flips at `top 70%`).
+The one polarity flip (dusk → twilight, dark text → light text) can't pass both ways, so **text in the sections either side of it carries a soft halo of its own background** (`scrim` in lib/theme.ts, applied by `data-scrim`).
+`npm run check` verifies the haloed text against the other side's sky (lowest 4.84:1). There's no blank spacer: the earlier 40svh "horizon" was removed in the spacing pass.
 These ratios depend only on colour, so they hold for every script. Stroke weight per script is handled in §4.
 
 The first draft had a dark dusk (`#8C4A4A`). It failed with either text colour, so dusk is now a light rose and the flip moved to twilight. No violet or lavender anywhere.
 
 ### Event sub-palettes (`paletteKey` in content)
 
-| Key | Accent | Card tint | Feels like |
+| Key | Paper (top → bottom) | Name / labels | Feels like |
 |---|---|---|---|
-| `mehendi` | henna `#4F5E2A` | `#E4E6CF` | crushed leaves, afternoon shade |
-| `haldi` | turmeric `#B07A0E` (deepened from `#D99A1E` to reach 3:1 on its tint) | `#F7E7B8` | morning sun, marigold |
-| `sangeet` | magenta `#A3285F` | `#F2D9E2` | dancing at dusk |
-| `wedding` | sindoor `#8E1C1C` + gold | `#F1DCCB` | red-gold, the vows |
-| `reception` | midnight `#1B2340` + champagne | dark card `#1B2340` | champagne under lanterns |
+| `mehendi` | `#F2F3DF → #E2E7C4` | henna `#3F4D1E` / `#3B4A1A` | crushed leaves, afternoon shade |
+| `haldi` | `#FCF2D4 → #F6E2A6` | `#5E3A06` / `#6E4306` | morning sun, marigold |
+| `sangeet` | `#FBE9EF → #F2D3DF` | magenta `#7C1C4B` / `#7E1E4A` | dancing at dusk |
+| `wedding` | `#841D1D → #661313` | gold `#F3D892` / `#F0D596`, text `#F8EBD0` | red-gold zari, the vows |
+| `reception` | `#1D2645 → #131A30` | champagne `#EFE3C4` / `#D9C089` | champagne under lanterns |
 
-Accents are for foil, swatches, ornaments and a heading underline. Text on event cards stays `--ink` (or `--champagne` on the reception card).
+Every text role (body, muted, labels, name) is checked at ≥ 4.5:1 on both paper stops, plain and under the motif pattern at its 14% (`npm run check`). Accent, rule and motif colours are decorative only. The date seal is always ivory with dark ink.
 
 ## 4. Type
 
@@ -89,8 +90,8 @@ Accents are for foil, swatches, ornaments and a heading underline. Text on event
 | Display (headings) | Fraunces, opsz 96–144, wght 360–420, SOFT 50 | Sentence case. Tight leading 1.05. Optical italic for the guest's name. |
 | Body | Fraunces, opsz 14, wght 400 | **17px / 1.6** on phone, max 34ch on cards, `--ink` |
 | Labels, dates, eyebrows | Fraunces, opsz 9, wght 560, uppercase, tracking 0.16em | 12–13px. The "small-caps" style without loading a third family. |
-| Names only | **Pinyon Script** | Copperplate-engraving script with gold foil fill. Never used for body text, labels or buttons. |
-| Hindi / Tamil / Arabic | Noto Serif Devanagari / Noto Serif Tamil / **Amiri** | Loaded only when that language is on screen, `font-display: swap`. Names in those scripts use the language face at script size. |
+| Names only | **Pinyon Script** (Latin) · **Amita** (Devanagari) · **Kavivanar** (Tamil) · **Aref Ruqaa** (Arabic) | A calligraphic face per script, chosen side by side from Google Fonts (`shots/step4b-name-fonts.png`), with gold foil fill. Each script's face loads only with its language. Never used for body text, labels or buttons. |
+| Hindi / Tamil / Arabic body | Noto Serif Devanagari / Noto Serif Tamil / **Amiri** | Loaded only when that language is on screen, `font-display: swap`. |
 
 Scale on phone: 13 / 15 / 17 / 21 / 28 / 40 / 56 (names up to 64). Desktop keeps the phone scale inside the stage column, so nothing balloons.
 
@@ -124,13 +125,28 @@ Language stacks are therefore `bare Fraunces → language font → Fraunces fall
 - **Monogram:** initials in Fraunces inside a hand-drawn ring of mango-leaf (*toran*) motifs. The ring is the stroke-drawn part.
 - **Divider:** a hairline with a small marigold bud at the centre. It's the only repeating ornament, used once per scene at most.
 - **Vines:** a sage stroke with leaf clusters. Blooms (marigold, jasmine, rose) are separate groups that scale open from 0.6 → 1 with a slight rotation.
-- **Event glyphs:** a henna cone (mehendi), a turmeric bowl (haldi), a dholak (sangeet), the sacred fire (wedding), a lantern (reception). Line art, 1.5px stroke, in the event accent.
+- **Event emblems:** a sun mandala (haldi), a henna mandala (mehendi), a shisha medallion (sangeet), the mandap (wedding), a lantern among stars (reception). Line art behind the event name at 10%.
+
+### 6b. The card system (design pass: direction A "Jharokha letterpress" with B elements)
+Every card is a piece of a printed Indian wedding card, all in code (`components/art/ornaments.tsx`, `components/scenes/cards.css`). Tiles reach CSS as custom properties from `ornamentCss()` in the root layout.
+- **Event card:** ogee jharokha arch (CSS mask in `cqw`, so it scales with the card) and kalash finial; double gold rule (SVG arch joined to CSS side rules below the springline); paisley corners; paper grain; per-event paper, motif, emblem and border band; foil date seal; fabric chips with pinked edges (silk sheen, cotton weave, brocade buti); posies spilling over three edges.
+- **Shisha glints** (Mehendi, Sangeet) and **twinkling stars** (Reception), from direction B: CSS opacity/scale, only while on screen.
+- **Section headers** (from B): a toran of mango leaves and marigolds hangs from the top of every section after the welcome; each heading has the rangoli rosette above it and a faint gold rangoli behind.
+- **Dividers:** paisley rules (two kalkas round a diamond) between blocks; the marigold hairline in the plain cards; a three-mirror rule on the shisha cards; garland cords between FAQ rows.
+- **Travel:** an ivory boarding pass with a perforated stub and the Udaipur stamp; a brass key tag with the booking code; the FAQ panel with the lotus bloom.
+- Reveals animate only transform, opacity and clip-path. Reduced motion shows everything drawn and still.
 
 ## 7. Layout
 
-- **Mobile first at 390×844.** A single content column, inline padding `max(20px, env(safe-area-inset-left))`, vines in an 18px gutter on each edge.
-- Heights use `100svh` for scenes (stable when the URL bar moves) and `100dvh` only for the fixed gate overlay.
-- **Desktop (≥ 1024px):** the **stage column stays 430px wide**, centred, so the phone composition holds. Each side margin becomes atmosphere: the continuous sky, larger vines, parallax blooms and lanterns drifting at the far edges. There's no phone bezel and the layout is never stretched to full width.
+- **Mobile first at 390×844.** A single 430px content column with inline padding `max(20px, env(safe-area-inset-left))`.
+- **Sections are sized to their content** plus the spacing scale (`space` in lib/theme.ts → `--space-section`: 96px on a phone, ~150px at 1440, capped at 160). Only the opening fills a screen (`100svh`), and the pinned story is as tall as its horizontal travel. A small marigold garland bridges each gap, so no stretch longer than one gap is empty.
+- `100dvh` is used only for the fixed gate overlay.
+- **Desktop (≥ 1024px):** a centred **600px text column**. The side margins hold the garden (components/Margins.tsx):
+  - a vine on each side grows downward with scroll, its tip always on screen, and drifts at half the content's speed;
+  - blooms open as the vine reaches them, with flower beds at the foot;
+  - it fades in after the opening.
+
+  The story's chapter panels are 520px, so the active chapter rests centred with its neighbours in view. There's no phone bezel and the layout is never stretched to full width.
 - Touch targets ≥ 44px. Fixed UI respects `env(safe-area-inset-*)`.
 - RTL: logical properties only (`margin-inline`, `inset-inline-start`). The horizontal story pin reverses direction under `dir="rtl"`.
 

@@ -45,13 +45,42 @@ export const stops: Record<StopName, Stop> = {
 /** Sky order through the scroll. Monotonic: each stop appears once, later stops fade in on top of earlier ones. */
 export const arc: readonly StopName[] = ['dawn', 'day', 'afternoon', 'golden', 'dusk', 'twilight', 'night'];
 
+/**
+ * Event cards (scene 8): each is a printed card on its own paper. Text roles are checked by npm run check against
+ * both paper stops, and against the paper with its motif pattern laid over it at `motifAlpha`.
+ * fg/muted: body text (≥ 4.5) · ink: small labels (≥ 4.5) · title: the event name, ≥ 40px (≥ 4.5 anyway)
+ * accent: ornaments and fabric (decorative) · rule: the gold frame · motif: the pattern's ink.
+ */
+export interface EventPalette {
+  paper: readonly [string, string];
+  fg: string;
+  muted: string;
+  ink: string;
+  title: string;
+  accent: string;
+  rule: string;
+  motif: string;
+}
+
 export const eventPalettes = {
-  mehendi: { accent: '#4F5E2A', tint: '#E4E6CF', fg: '#2A2F25' },
-  haldi: { accent: '#B07A0E', tint: '#F7E7B8', fg: '#2A2F25' },
-  sangeet: { accent: '#A3285F', tint: '#F2D9E2', fg: '#2A2F25' },
-  wedding: { accent: '#8E1C1C', tint: '#F1DCCB', fg: '#2A2F25' },
-  reception: { accent: '#C9AE72', tint: '#1B2340', fg: '#E8D9B5' },
-} as const;
+  mehendi: { paper: ['#F2F3DF', '#E2E7C4'], fg: '#2A2F25', muted: '#44462E', ink: '#3B4A1A', title: '#3F4D1E', accent: '#6B7A34', rule: '#9C8240', motif: '#4F5E2A' },
+  haldi: { paper: ['#FCF2D4', '#F6E2A6'], fg: '#2A2F25', muted: '#55462A', ink: '#6E4306', title: '#5E3A06', accent: '#B07A0E', rule: '#A8843F', motif: '#6A4208' },
+  sangeet: { paper: ['#FBE9EF', '#F2D3DF'], fg: '#2A2F25', muted: '#53384A', ink: '#7E1E4A', title: '#7C1C4B', accent: '#A3285F', rule: '#A8843F', motif: '#A3285F' },
+  wedding: { paper: ['#841D1D', '#661313'], fg: '#F8EBD0', muted: '#EAD6B0', ink: '#F0D596', title: '#F3D892', accent: '#D9B25E', rule: '#D2AE62', motif: '#E3BF6E' },
+  reception: { paper: ['#1D2645', '#131A30'], fg: '#EFE3C4', muted: '#D6C9A6', ink: '#D9C089', title: '#EFE3C4', accent: '#C9AE72', rule: '#C9AE72', motif: '#E8D9B5' },
+} as const satisfies Record<string, EventPalette>;
+
+/** How strongly the motif pattern prints on the paper (cards.css reads --ev-motif-alpha). */
+export const motifAlpha = 0.14;
+
+/** The date seal is ivory with dark ink on every card, light or dark. */
+export const seal = { paper: '#FCF5E3', fg: '#2A2F25', ink: '#6E4306' } as const;
+
+/** Colour a over b at alpha, as hex (for contrast checks of patterned paper). */
+export function mix(a: string, b: string, alpha: number): string {
+  const ch = (h: string, i: number) => parseInt(h.slice(i, i + 2), 16);
+  return '#' + [1, 3, 5].map((i) => Math.round(ch(a, i) * alpha + ch(b, i) * (1 - alpha)).toString(16).padStart(2, '0')).join('');
+}
 
 export type PaletteKey = keyof typeof eventPalettes;
 
@@ -60,6 +89,24 @@ export type PaletteKey = keyof typeof eventPalettes;
  * foil is an inked gold that holds ≥ 3:1 (large text) at every stop. The moving specular band is transient.
  */
 export const foilInk = ['#5E4718', '#7E6128', '#6A5021', '#8A6A2E'] as const;
+
+/**
+ * Spacing scale. Sections are sized to their content; `section` is the gap between one section's content and the
+ * next (96px on a 390px phone, ~150px at 1440, capped at 160). Only the opening and the pinned story fill a screen.
+ */
+export const space = {
+  section: 'clamp(6rem, 3.5rem + 6.5vw, 10rem)',
+  block: 'clamp(1.25rem, 1rem + 1vw, 2rem)',
+  column: '430px', // phone composition
+  columnWide: '600px', // text column from 1024px up; the margins become garden
+} as const;
+
+/**
+ * Text halos for the sections either side of a polarity flip (dusk → twilight), where the fixed sky changes from
+ * light to dark under their text. Each text block carries a soft halo of its own background (globals.css).
+ * The check models the halo as this colour at `alpha` over the other side's sky.
+ */
+export const scrim = { light: '#F3EBDD', dark: '#0E1424', alpha: 0.7 } as const;
 
 /** Relative luminance (WCAG 2.x). */
 export function luminance(hex: string): number {
@@ -89,12 +136,25 @@ export function themeCss(): string {
       ...Object.fromEntries(Object.entries(palette).map(([k, v]) => [`c-${kebab(k)}`, v])),
       ...Object.fromEntries(stops.predawn.sky.map((v, i) => [`pd${i}`, v])), // gate + preloader ground
       ...Object.fromEntries(foilInk.map((v, i) => [`foil-${i}`, v])),
+      ...Object.fromEntries(Object.entries(space).map(([k, v]) => [`space-${kebab(k)}`, v])),
+      'scrim-light': `color-mix(in srgb, ${scrim.light} ${scrim.alpha * 100 + 15}%, transparent)`,
+      'scrim-dark': `color-mix(in srgb, ${scrim.dark} ${scrim.alpha * 100 + 15}%, transparent)`,
     }),
     ...Object.entries(stops).map(([n, s]) =>
       rule(`[data-light="${n}"],[data-stop="${n}"]`, { fg: s.fg, 'fg-muted': s.fgMuted, accent: s.accent, shadow: s.shadow, glow: s.glow }),
     ),
     ...Object.entries(eventPalettes).map(([n, p]) =>
-      rule(`[data-palette="${n}"]`, { 'ev-accent': p.accent, 'ev-tint': p.tint, 'ev-fg': p.fg }),
+      rule(`[data-palette="${n}"]`, {
+        'ev-paper0': p.paper[0],
+        'ev-paper1': p.paper[1],
+        'ev-fg': p.fg,
+        'ev-muted': p.muted,
+        'ev-ink': p.ink,
+        'ev-title': p.title,
+        'ev-accent': p.accent,
+        'ev-rule': p.rule,
+        'ev-motif-alpha': String(motifAlpha),
+      }),
     ),
   ].join('\n');
 }
