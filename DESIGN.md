@@ -124,16 +124,26 @@ Language stacks are therefore `bare Fraunces → language font → Fraunces fall
 - **Seal:** vermilion wax with an irregular rim and an embossed monogram. It splits along a jagged path into two halves.
 - **Monogram:** initials in Fraunces inside a hand-drawn ring of mango-leaf (*toran*) motifs. The ring is the stroke-drawn part.
 - **Divider:** a hairline with a small marigold bud at the centre. It's the only repeating ornament, used once per scene at most.
+- **Jharokha (names):** a carved sandstone window in the gate's stone lit by dawn: chhatri dome, chhajja eave with dentils, cusped ogee opening, carved pilasters (a lozenge chain tile), a corbelled sill, marigold strands from the eave. Under it a small embossed ivory plaque with brass rivets for the parents. Around the "&" a paisley flourish, under the names a filigree divider with a lotus bud; both draw themselves.
+- **Birds:** a pair of rose-ringed parakeets (green, long tail, red beak). Doves were tried first and disappeared against the pale dawn sky.
 - **Vines:** a sage stroke with leaf clusters. Blooms (marigold, jasmine, rose) are separate groups that scale open from 0.6 → 1 with a slight rotation.
 - **Event emblems:** a sun mandala (haldi), a henna mandala (mehendi), a shisha medallion (sangeet), the mandap (wedding), a lantern among stars (reception). Line art behind the event name at 10%.
 
 ### 6b. The card system (design pass: direction A "Jharokha letterpress" with B elements)
-Every card is a piece of a printed Indian wedding card, all in code (`components/art/ornaments.tsx`, `components/scenes/cards.css`). Tiles reach CSS as custom properties from `ornamentCss()` in the root layout.
+Every card is a piece of a printed Indian wedding card, all in code (`components/art/ornaments.tsx` and `keepsakes.tsx`; `components/scenes/cards.css`, `scenes.css`, `closing.css`). Tiles reach CSS as custom properties from `ornamentCss()` in the root layout.
 - **Event card:** ogee jharokha arch (CSS mask in `cqw`, so it scales with the card) and kalash finial; double gold rule (SVG arch joined to CSS side rules below the springline); paisley corners; paper grain; per-event paper, motif, emblem and border band; foil date seal; fabric chips with pinked edges (silk sheen, cotton weave, brocade buti); posies spilling over three edges.
 - **Shisha glints** (Mehendi, Sangeet) and **twinkling stars** (Reception), from direction B: CSS opacity/scale, only while on screen.
 - **Section headers** (from B): a toran of mango leaves and marigolds hangs from the top of every section after the welcome; each heading has the rangoli rosette above it and a faint gold rangoli behind.
 - **Dividers:** paisley rules (two kalkas round a diamond) between blocks; the marigold hairline in the plain cards; a three-mirror rule on the shisha cards; garland cords between FAQ rows.
 - **Travel:** an ivory boarding pass with a perforated stub and the Udaipur stamp; a brass key tag with the booking code; the FAQ panel with the lotus bloom.
+- **Headings** also carry A's paisley rule below the title (`--prule`).
+- **Welcome:** the greeting sits in a jharokha window: the card arch, double rule and paisley corners over a pale paper wash, no paper edge.
+- **Save the Date:** a heavy ivory card in a carved sandstone frame like the gate (jaali relief, gold-inlaid bevel, carved rosettes), a marigold swag across the top. The foil is painted on canvas: brushed metallic gradient, an embossed jaali of eight-point stars, a highlight, a double hairline, the embossed medallion and monogram, and a CSS sheen that sweeps while on screen. Under it a letterpress date (deep maroon ink, light edge below). Confetti is marigold and rose petals (`confetti.shapeFromPath`).
+- **Countdown:** a carved wooden departure board under the card arch: brass destination plate, brass-bezelled ivory split-flap tiles with hinge pins, brass label plates, a sill with two flickering diyas, and a gold progress arc along the arch from `saveTheDate.sentOn` to the day. A line under it changes with the days left (`cdFar` ≥ 60, `cdMonths` ≥ 30, `cdWeeks` ≥ 8, `cdSleeps` ≥ 2, `cdSoon`).
+- **Venue:** an ivory map card (double rule, paisley corners) with an illustrated placeholder map; the route draws with scroll and the chhatri pin lands.
+- **Shagun envelope** (`components/art/keepsakes.tsx`): red with gota-patti trim (gold ribbon with pale leaf capsules), a lattice lining, the gate's wax seal. Blessings opens it and the card rises out, framed by a jasmine strand (`--jasmine` border-image); a brass kalash between two diyas below. RSVP seals it.
+- **RSVP:** the ivory panel with jaali corners; fields are letterpress lines (a dark rule with a light edge), chips with a marigold-bud tick, brass − / + buttons, a ruled note, a wax-red "Seal & send".
+- **Finale:** sky lanterns on one canvas across the section; the closing line under a toran with a marigold ladi down each side; the monogram in foil.
 - Reveals animate only transform, opacity and clip-path. Reduced motion shows everything drawn and still.
 
 ## 7. Layout

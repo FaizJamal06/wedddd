@@ -50,7 +50,19 @@ for (const [name, p] of Object.entries(eventPalettes)) {
     for (const role of ['fg', 'muted', 'ink', 'title'] as const) need(`${name}.${role} on ${bg}`, p[role], bg, 4.5);
 }
 for (const role of ['fg', 'ink'] as const) need(`seal.${role} on seal paper`, seal[role], seal.paper, 4.5);
-for (const bg of ['#D9B86A', '#C49B48', '#E8CF8A', '#B8913F', '#C9A352']) need(`key tag ink on brass ${bg}`, '#2E2108', bg, 4.5);
+for (const bg of ['#D9B86A', '#C49B48', '#E8CF8A', '#B8913F', '#C9A352', '#F0D58E', '#E2C47A']) need(`brass ink (key tag, countdown plates, share) on ${bg}`, '#2E2108', bg, 4.5);
+
+console.log('— Scenes 6–13: letterpress date, countdown board, ivory panels (map, RSVP, blessing card), red buttons');
+for (const [label, fg] of [['date ink', '#6B1F17'], ['label ink', '#6E4306']] as const)
+  for (const bg of ['#FDF7EA', '#F3E8D0']) need(`save-the-date ${label} on ${bg}`, fg, bg, 4.5);
+need('countdown flip digit on ivory', '#24180C', '#EFE2C2', 4.5);
+for (const bg of ['#FDF8EC', '#EFE3C6']) need(`names plaque ink on ${bg}`, '#4A3D26', bg, 4.5);
+// the window's opening is dawn seen through a 50% ivory wash, lighter than the bare sky the foil is checked on
+for (const c of foilInk) stops.dawn.sky.forEach((bg, i) => need(`foil ${c} in the jharokha (wash over dawn.sky[${i}])`, c, mix('#FFF9EA', bg, 0.5), 3));
+need('countdown "today" on the board', '#F3E6C2', '#1B120B', 4.5);
+for (const [label, fg] of [['text', '#2A2F25'], ['label', '#6E4306'], ['muted', '#55462A'], ['error', '#9A2A1F'], ['venue name', '#5E3A06'], ['thank-you', '#6B1F17']] as const)
+  for (const bg of ['#FCF5E2', '#FFFAF0', '#F6E3B4', '#F6ECD4']) need(`ivory panel ${label} on ${bg}`, fg, bg, 4.5);
+for (const bg of ['#9C3324', '#6E1C14', '#7A2A1F']) need(`button / chosen reply text on red ${bg}`, '#FDF6E4', bg, 4.5);
 
 console.log('— Names foil (≥ 3:1, names are ≥ 52px) on every dawn sky colour');
 for (const c of foilInk) stops.dawn.sky.forEach((bg, i) => need(`foil ${c} on dawn.sky[${i}]`, c, bg, 3));

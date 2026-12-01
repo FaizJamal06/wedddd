@@ -21,6 +21,7 @@
 .sun {
   position: absolute;
   inset: 0;
+  opacity: 0.8; /* the payoff lifts it to 1 */
   background: radial-gradient(
     ellipse 70% 45% at 50% 24%,
     color-mix(in srgb, var(--glow) 95%, transparent),
@@ -74,8 +75,8 @@
 }
 .bloom {
   position: absolute;
-  bottom: -2%;
-  width: min(54%, 380px);
+  bottom: -4%;
+  width: min(44%, 340px); /* leaves the mandap's diyas visible between the corners */
   aspect-ratio: 1;
 }
 .bloom-l {
@@ -107,6 +108,112 @@ img.fill-img {
   z-index: 3;
 }
 
+/* the payoff's light lift: a warm wash that fades up when the second name lands */
+.light-lift {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(ellipse 80% 55% at 50% 30%, rgb(255 246 222 / 0.55), transparent 70%);
+}
+
+/* dust motes drifting up through the dawn shafts (transform/opacity, only while the stage is on screen) */
+.dust {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6dc 30%, rgb(255 236 190 / 0));
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .op-stage.live .dust {
+    animation: dust var(--t) linear var(--d) infinite;
+  }
+}
+@keyframes dust {
+  0% { opacity: 0; transform: translate(0, 0); }
+  25% { opacity: 0.9; }
+  75% { opacity: 0.55; }
+  100% { opacity: 0; transform: translate(var(--dx), -60px); }
+}
+.op.low .dust:nth-of-type(odd) {
+  display: none;
+}
+.op.low .md-diyas .diya-glow {
+  animation: none; /* low tier: the flames still flicker, the halos hold still */
+}
+
+/* depth drift from tilt / mouse (lib/tilt.ts); the back layer bleeds sideways so its edges never show */
+.tilt {
+  position: absolute;
+  inset: 0;
+}
+.tilt-back {
+  inset: 0 -24px;
+}
+.op-stage.live .tilt {
+  will-change: transform;
+}
+
+/* the mandap's diyas, drawn over the art so they flicker (globals.css .diya-flame) */
+.md-diyas {
+  position: absolute;
+  left: 24%;
+  right: 24%;
+  bottom: 12.9%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.md-diyas .diya {
+  position: relative; /* not the .mandap-box svg fill rule, which is for the art */
+  inset: auto;
+  width: 11%;
+  height: auto;
+}
+
+/* one pair of parakeets, crossing once after the names (GSAP moves .doves, CSS flaps the wings) */
+.doves {
+  position: absolute;
+  z-index: 2;
+  top: 15%;
+  left: 0;
+  width: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.dove {
+  position: absolute;
+  width: 46px;
+}
+.dove-2 {
+  width: 38px;
+  left: -56px;
+  top: 26px;
+}
+.inv[dir='rtl'] .dove {
+  scale: -1 1;
+}
+.dove-wing {
+  transform-box: fill-box;
+  transform-origin: 40% 100%;
+}
+.dove-wing-b {
+  transform-origin: 80% 100%;
+}
+.doves.flying .dove-wing {
+  animation: flap 0.42s ease-in-out infinite alternate;
+}
+.doves.flying .dove-2 .dove-wing {
+  animation-delay: -0.21s;
+}
+@keyframes flap {
+  to { transform: scaleY(-0.5); }
+}
+
 /* ---------- Names ---------- */
 
 .n-block {
@@ -116,21 +223,191 @@ img.fill-img {
   display: grid;
   align-content: center;
   justify-items: center;
-  gap: 12px;
-  padding: 0 24px 22svh;
+  gap: 8px;
+  padding: 40px 20px 3svh;
   text-align: center;
-}
-.n-divider {
-  width: 150px;
-  color: var(--accent);
-  transform: scaleX(0);
 }
 .n-label,
 .n-join,
-.n-parents > *,
+.n-plaque,
 .scroll-cue {
   opacity: 0;
   visibility: hidden;
+}
+
+/* ---------- The jharokha window (components/art/names.tsx) ----------
+   Fixed-aspect top and sill, CSS pilasters between, all in cqw (100cqw = window width). The stone face spans
+   5–95, the opening 16–84, the sill 0–100. No filter on the window: the names animate inside it. */
+.jw {
+  position: relative;
+  container-type: inline-size;
+  width: min(86vw, 400px, 50svh);
+}
+.jw-top,
+.jw-sill {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.jw-top {
+  margin-bottom: -0.5px;
+}
+.jw-sill {
+  margin-top: -0.5px;
+}
+.jw-mid {
+  display: grid;
+  grid-template-columns: 11cqw 1fr 11cqw;
+  margin: 0 5cqw;
+}
+.jw-pil {
+  background:
+    var(--jw-pil) center top / 100% auto repeat-y,
+    linear-gradient(90deg, #b48c5e, #d9b688 45%, #c49c6c 70%, #a07a50);
+  box-shadow:
+    inset 1px 0 0 #ecd5a9,
+    inset -1px 0 0 #7a5838;
+}
+.jw-open {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 2px;
+  padding: 4px 2px 14px;
+  background: rgb(255 249 234 / 0.5); /* the dawn seen through the window; matches the arch opening's wash */
+  box-shadow:
+    inset 7px 0 9px -7px rgb(90 60 30 / 0.45),
+    inset -7px 0 9px -7px rgb(90 60 30 / 0.45);
+}
+.inv .jw .n-names .t-names {
+  font-size: clamp(2.5rem, 16.5cqw, 4rem);
+}
+.inv:lang(hi) .jw .n-names .t-names {
+  font-size: clamp(2.2rem, 13cqw, 3.2rem);
+}
+.inv:lang(ta) .jw .n-names .t-names {
+  font-size: clamp(1.9rem, 11cqw, 2.8rem);
+}
+.inv:lang(ar) .jw .n-names .t-names {
+  font-size: clamp(2.4rem, 14.5cqw, 3.5rem);
+}
+/* marigold strands from the eave (its underside is at 29cqw), swaying a little while on screen */
+.jw-strand {
+  position: absolute;
+  top: 29cqw;
+  width: 22px;
+  height: var(--len);
+  background: var(--strand) repeat-y 50% 0 / 22px 27.5px;
+  transform-origin: 50% 0;
+}
+.jw-strand::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -11px;
+  width: 22px;
+  height: 22px;
+  background: var(--tassel) center / contain no-repeat;
+}
+.jw-strand-l {
+  left: calc(var(--sx) - 11px);
+}
+.jw-strand-r {
+  right: calc(var(--sx) - 11px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .op-stage.live .jw-strand {
+    animation: strand-sway 4.6s var(--d) ease-in-out infinite alternate;
+  }
+}
+@keyframes strand-sway {
+  from { rotate: -1.6deg; }
+  to { rotate: 1.6deg; }
+}
+
+/* the paisley flourish round the "&" and the filigree under the names draw themselves (strokeDashoffset) */
+.n-amp {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.n-flourish {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150px;
+  height: 50px;
+  translate: -50% -44%;
+  color: #8a6a2e;
+  overflow: visible;
+  pointer-events: none;
+}
+.n-join {
+  position: relative;
+}
+.n-filigree {
+  width: min(200px, 58cqw);
+  height: auto;
+  margin-top: 8px;
+  color: #8a6a2e;
+}
+.fl-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.fl-dots {
+  opacity: 0;
+}
+
+/* the parents on a small embossed ivory plaque, two brass rivets */
+.n-plaque {
+  position: relative;
+  max-width: min(88vw, 400px);
+  padding: 9px 28px 10px;
+  border-radius: 5px;
+  background: url('/assets/grain-a.png'), linear-gradient(#fdf8ec, #efe3c6);
+  box-shadow:
+    inset 0 0 0 1px #c4a86f,
+    inset 0 0 0 4px #fbf3e0,
+    inset 0 0 0 5px rgb(168 132 63 / 0.6),
+    0 8px 14px -8px rgb(90 60 20 / 0.55);
+}
+.n-plaque::before,
+.n-plaque::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f6e3a4, #a07a32);
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.3);
+}
+.n-plaque::before {
+  left: 10px;
+}
+.n-plaque::after {
+  right: 10px;
+}
+.n-plaque p {
+  margin: 0;
+  max-width: none;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #4a3d26;
+  text-shadow:
+    0 1px 0 rgb(255 255 255 / 0.85),
+    0 -0.5px 0 rgb(120 90 40 / 0.25);
+}
+.inv:is(:lang(hi), :lang(ta)) .n-plaque p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+.inv:lang(ar) .n-plaque p {
+  font-size: 17px;
+  line-height: 1.7;
 }
 .n-names {
   display: grid;
@@ -149,9 +426,6 @@ img.fill-img {
   font-family: var(--stack-names); /* "و" is a letter, not a symbol: set it in the names' Ruqaa so it isn't a dot */
   font-size: 2.6rem;
   line-height: 1.2;
-}
-.n-parents p {
-  margin: 0;
 }
 
 /* The handwriting mask (lib/write.ts): opaque up to --w, clear 18px later, in writing direction. */
@@ -206,7 +480,7 @@ img.fill-img {
 }
 
 .scroll-cue {
-  margin: 2.5svh 0 0;
+  margin: 1svh 0 0;
   text-align: center;
   color: var(--accent);
 }
@@ -707,7 +981,9 @@ img.fill-img {
 @media (prefers-reduced-motion: reduce) {
   .strands,
   .petals,
-  .mote {
+  .mote,
+  .dust,
+  .doves {
     display: none;
   }
   .rays {

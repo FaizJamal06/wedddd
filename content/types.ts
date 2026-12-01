@@ -64,8 +64,9 @@ export interface Wedding {
   };
   /** Event key the countdown and the save-the-date point at. */
   mainEventKey: string;
-  /** The date itself comes from the main event, formatted per language. */
-  saveTheDate: { city: L };
+  /** The date itself comes from the main event, formatted per language. `sentOn` (ISO date) is when the invitations
+   *  went out: the countdown's progress arc runs from it to the main event. */
+  saveTheDate: { city: L; sentOn: string };
   story: StoryChapter[];
   events: WeddingEvent[];
   travel: {
@@ -85,6 +86,10 @@ export interface Wedding {
     endpoint?: string;
     /** ISO date. */
     deadline: string;
+    /** Largest party one reply can bring, including the guest. */
+    maxParty: number;
+    /** Dietary chips offered on the form; free text covers the rest. */
+    diets: L[];
   };
   music: { src: string };
   /** UI copy. `{name}`-style placeholders are filled at render time. */
@@ -96,10 +101,13 @@ export type UiKey =
   | 'dear' | 'dearFallback' | 'welcomeBody'
   | 'storyTitle' | 'saveTheDate' | 'scratchHint' | 'reveal'
   | 'countdownTitle' | 'days' | 'hours' | 'minutes' | 'seconds' | 'countdownAria' | 'todayWeCelebrate' | 'thankYou'
+  | 'cdFar' | 'cdMonths' | 'cdWeeks' | 'cdSleeps' | 'cdSoon'
   | 'celebrationsTitle' | 'dressCode' | 'venueTitle' | 'openMaps' | 'showLiveMap'
   | 'travelTitle' | 'stay' | 'parking' | 'faqTitle'
   | 'boardingPass' | 'from' | 'to' | 'dates' | 'runs' | 'pickup' | 'admit' | 'bookingCode'
   | 'blessingsTitle' | 'rsvpTitle' | 'finaleLine' | 'share'
+  | 'rsvpBy' | 'yourName' | 'yourReply' | 'accept' | 'decline' | 'whichEvents' | 'party' | 'fewer' | 'more'
+  | 'dietary' | 'dietOther' | 'note' | 'send' | 'errName' | 'errReply' | 'errEvents' | 'sending' | 'received' | 'sendFailed'
   | 'musicOn' | 'musicOff' | 'language';
 
 /** One row of content/guests.csv after validation. */

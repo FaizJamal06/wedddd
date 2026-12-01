@@ -47,7 +47,9 @@ export function unlockScroll(): void {
   document.querySelector('.inv')?.setAttribute('data-opening', 'open');
   document.querySelectorAll<HTMLElement>('[data-stop][inert]').forEach((el) => (el.inert = false));
   lenis?.start();
-  ScrollTrigger.refresh();
+  // Only a mouse/trackpad page gains a scrollbar here, which changes the width and so every trigger. On a phone the
+  // full refresh (several hundred ms at 4× CPU) bought nothing; Invitation.tsx re-measures if the page ever resizes.
+  if (matchMedia('(pointer: fine)').matches) ScrollTrigger.refresh();
 }
 
 /** Lenis on desktop wheel only, loaded lazily so phones never download it. Touch keeps native scrolling. */

@@ -1,7 +1,7 @@
 # Translations
 
 Generated from `content/wedding.ts` by `npm run translations`. Don't edit the tables by hand: fix the content, then regenerate.
-110 localised strings.
+138 localised strings.
 
 | Language | Status |
 |---|---|
@@ -89,50 +89,78 @@ Used in localised text (the welcome greeting and its underline) whenever the pag
 | 64 | `blessings.seeds[0]` | May your home always smell of jasmine and fresh rotis. — Nani | عسى أن يفوح بيتكما دائمًا بالياسمين والخبز الطازج. — الجدّة | |
 | 65 | `blessings.seeds[1]` | Argue about small things, agree on the big ones. — Rao uncle | اختلفا في الصغائر، واتفقا في الكبائر. — العمّ راو | |
 | 66 | `blessings.seeds[2]` | Finally! — the whole library | أخيرًا! — المكتبة بأكملها | |
-| 67 | `strings.tapToOpen` | Tap to open | اضغط للفتح | |
-| 68 | `strings.skipIntro` | Skip intro | تخطَّ المقدمة | |
-| 69 | `strings.gettingMarried` | We're getting married | سنتزوّج | |
-| 70 | `strings.scroll` | Scroll | مرّر للأسفل | |
-| 71 | `strings.nameJoin` | & | و | |
-| 72 | `strings.dear` | Dear {name}, | أعزّاءنا {name}، | |
-| 73 | `strings.dearFallback` | friends and family | الأهل والأصدقاء | |
-| 74 | `strings.welcomeBody` | you're part of our story. Come walk through the day with us. | أنتم جزء من قصتنا. تعالوا نمشِ معًا في هذا اليوم. | |
-| 75 | `strings.storyTitle` | Our story | قصتنا | |
-| 76 | `strings.saveTheDate` | Save the date | احفظوا التاريخ | |
-| 77 | `strings.scratchHint` | Scratch the foil to reveal | اكشط الورق الذهبي لتكتشف | |
-| 78 | `strings.reveal` | Reveal the date | اكشف التاريخ | |
-| 79 | `strings.countdownTitle` | Counting down to the vows | العدّ التنازلي حتى الزفاف | |
-| 80 | `strings.days` | Days | أيام | |
-| 81 | `strings.hours` | Hours | ساعات | |
-| 82 | `strings.minutes` | Minutes | دقائق | |
-| 83 | `strings.seconds` | Seconds | ثوانٍ | |
-| 84 | `strings.countdownAria` | {d} days, {h} hours and {m} minutes to go | تبقّى {d} يومًا و{h} ساعة و{m} دقيقة | |
-| 85 | `strings.todayWeCelebrate` | Today we celebrate | اليوم نحتفل | |
-| 86 | `strings.thankYou` | Thank you for celebrating with us | شكرًا لاحتفالكم معنا | |
-| 87 | `strings.celebrationsTitle` | The celebrations | الاحتفالات | |
-| 88 | `strings.dressCode` | Dress code | قواعد اللباس | |
-| 89 | `strings.venueTitle` | The venue | المكان | |
-| 90 | `strings.openMaps` | Open in Google Maps | افتح في خرائط Google | |
-| 91 | `strings.showLiveMap` | Show live map | اعرض الخريطة | |
-| 92 | `strings.travelTitle` | Travel & stay | السفر والإقامة | |
-| 93 | `strings.stay` | Where to stay | أين تقيمون | |
-| 94 | `strings.parking` | Parking | المواقف | |
-| 95 | `strings.faqTitle` | Good to know | معلومات مفيدة | |
-| 96 | `strings.boardingPass` | Boarding pass | بطاقة الصعود | |
-| 97 | `strings.from` | From | من | |
-| 98 | `strings.to` | To | إلى | |
-| 99 | `strings.dates` | Dates | التواريخ | |
-| 100 | `strings.runs` | Runs | المواعيد | |
-| 101 | `strings.pickup` | Pickup | نقطة الانطلاق | |
-| 102 | `strings.admit` | Admit | الركّاب | |
-| 103 | `strings.bookingCode` | Booking code | رمز الحجز | |
-| 104 | `strings.blessingsTitle` | Gifts & blessings | الهدايا والدعوات | |
-| 105 | `strings.rsvpTitle` | Will you join us? | هل ستنضمون إلينا؟ | |
-| 106 | `strings.finaleLine` | We can't wait to celebrate with you. | لا نطيق الانتظار للاحتفال معكم. | |
-| 107 | `strings.share` | Share the invitation | شارك الدعوة | |
-| 108 | `strings.musicOn` | Play music | شغّل الموسيقى | |
-| 109 | `strings.musicOff` | Pause music | أوقف الموسيقى | |
-| 110 | `strings.language` | Language | اللغة | |
+| 67 | `rsvp.diets[0]` | Vegetarian | نباتي | |
+| 68 | `rsvp.diets[1]` | Vegan | نباتي صرف | |
+| 69 | `rsvp.diets[2]` | Jain | جاين | |
+| 70 | `rsvp.diets[3]` | Gluten-free | خالٍ من الغلوتين | |
+| 71 | `strings.tapToOpen` | Tap to open | اضغط للفتح | |
+| 72 | `strings.skipIntro` | Skip intro | تخطَّ المقدمة | |
+| 73 | `strings.gettingMarried` | We're getting married | سنتزوّج | |
+| 74 | `strings.scroll` | Scroll | مرّر للأسفل | |
+| 75 | `strings.nameJoin` | & | و | |
+| 76 | `strings.dear` | Dear {name}, | أعزّاءنا {name}، | |
+| 77 | `strings.dearFallback` | friends and family | الأهل والأصدقاء | |
+| 78 | `strings.welcomeBody` | you're part of our story. Come walk through the day with us. | أنتم جزء من قصتنا. تعالوا نمشِ معًا في هذا اليوم. | |
+| 79 | `strings.storyTitle` | Our story | قصتنا | |
+| 80 | `strings.saveTheDate` | Save the date | احفظوا التاريخ | |
+| 81 | `strings.scratchHint` | Scratch the foil to reveal | اكشط الورق الذهبي لتكتشف | |
+| 82 | `strings.reveal` | Reveal the date | اكشف التاريخ | |
+| 83 | `strings.countdownTitle` | Counting down to the vows | العدّ التنازلي حتى الزفاف | |
+| 84 | `strings.days` | Days | أيام | |
+| 85 | `strings.hours` | Hours | ساعات | |
+| 86 | `strings.minutes` | Minutes | دقائق | |
+| 87 | `strings.seconds` | Seconds | ثوانٍ | |
+| 88 | `strings.countdownAria` | {d} days, {h} hours and {m} minutes to go | تبقّى {d} يومًا و{h} ساعة و{m} دقيقة | |
+| 89 | `strings.todayWeCelebrate` | Today we celebrate | اليوم نحتفل | |
+| 90 | `strings.thankYou` | Thank you for celebrating with us | شكرًا لاحتفالكم معنا | |
+| 91 | `strings.cdFar` | Plenty of time to plan your outfits. | ما زال أمامكم متّسع من الوقت لاختيار أزيائكم. | |
+| 92 | `strings.cdMonths` | The marigolds are on order. | أزهار القطيفة في الطريق. | |
+| 93 | `strings.cdWeeks` | Only a few weeks now. Time to pack! | بضعة أسابيع فقط. حان وقت حزم الحقائب! | |
+| 94 | `strings.cdSleeps` | Just a few sleeps to go. | لم يتبقَّ سوى بضع ليالٍ. | |
+| 95 | `strings.cdSoon` | Almost time. See you very soon! | اقترب الموعد. نلقاكم قريبًا جدًا! | |
+| 96 | `strings.celebrationsTitle` | The celebrations | الاحتفالات | |
+| 97 | `strings.dressCode` | Dress code | قواعد اللباس | |
+| 98 | `strings.venueTitle` | The venue | المكان | |
+| 99 | `strings.openMaps` | Open in Google Maps | افتح في خرائط Google | |
+| 100 | `strings.showLiveMap` | Show live map | اعرض الخريطة | |
+| 101 | `strings.travelTitle` | Travel & stay | السفر والإقامة | |
+| 102 | `strings.stay` | Where to stay | أين تقيمون | |
+| 103 | `strings.parking` | Parking | المواقف | |
+| 104 | `strings.faqTitle` | Good to know | معلومات مفيدة | |
+| 105 | `strings.boardingPass` | Boarding pass | بطاقة الصعود | |
+| 106 | `strings.from` | From | من | |
+| 107 | `strings.to` | To | إلى | |
+| 108 | `strings.dates` | Dates | التواريخ | |
+| 109 | `strings.runs` | Runs | المواعيد | |
+| 110 | `strings.pickup` | Pickup | نقطة الانطلاق | |
+| 111 | `strings.admit` | Admit | الركّاب | |
+| 112 | `strings.bookingCode` | Booking code | رمز الحجز | |
+| 113 | `strings.blessingsTitle` | Gifts & blessings | الهدايا والدعوات | |
+| 114 | `strings.rsvpTitle` | Will you join us? | هل ستنضمون إلينا؟ | |
+| 115 | `strings.finaleLine` | We can't wait to celebrate with you. | لا نطيق الانتظار للاحتفال معكم. | |
+| 116 | `strings.share` | Share the invitation | شارك الدعوة | |
+| 117 | `strings.rsvpBy` | Kindly reply by {date} | نرجو الردّ قبل {date} | |
+| 118 | `strings.yourName` | Your name | اسمكم | |
+| 119 | `strings.yourReply` | Your reply | ردّكم | |
+| 120 | `strings.accept` | Joyfully accepts | نقبل بكل سرور | |
+| 121 | `strings.decline` | Regretfully declines | نعتذر بكل أسف | |
+| 122 | `strings.whichEvents` | Which celebrations? | أيّ الاحتفالات؟ | |
+| 123 | `strings.party` | Guests, including you | عدد الضيوف، معكم | |
+| 124 | `strings.fewer` | One guest fewer | ضيف أقل | |
+| 125 | `strings.more` | One guest more | ضيف إضافي | |
+| 126 | `strings.dietary` | Dietary needs | احتياجات غذائية | |
+| 127 | `strings.dietOther` | Anything else we should know? | هل هناك ما يجب أن نعرفه أيضًا؟ | |
+| 128 | `strings.note` | A note for the couple | كلمة للعروسين | |
+| 129 | `strings.send` | Seal & send | اختم وأرسل | |
+| 130 | `strings.errName` | Please tell us your name. | يُرجى كتابة اسمكم. | |
+| 131 | `strings.errReply` | Please let us know if you can come. | يُرجى إخبارنا إن كنتم ستحضرون. | |
+| 132 | `strings.errEvents` | Choose at least one celebration. | اختاروا احتفالًا واحدًا على الأقل. | |
+| 133 | `strings.sending` | Sealing your reply… | جارٍ ختم ردّكم… | |
+| 134 | `strings.received` | Received with love, {name}. | وصلنا ردّكم بكل محبة، {name}. | |
+| 135 | `strings.sendFailed` | Couldn't send. Try again. | تعذّر الإرسال. حاولوا مرة أخرى. | |
+| 136 | `strings.musicOn` | Play music | شغّل الموسيقى | |
+| 137 | `strings.musicOff` | Pause music | أوقف الموسيقى | |
+| 138 | `strings.language` | Language | اللغة | |
 
 ## Hindi
 
@@ -204,50 +232,78 @@ Used in localised text (the welcome greeting and its underline) whenever the pag
 | 64 | `blessings.seeds[0]` | May your home always smell of jasmine and fresh rotis. — Nani | तुम्हारा घर हमेशा चमेली और ताज़ी रोटियों की ख़ुशबू से महकता रहे। — नानी | |
 | 65 | `blessings.seeds[1]` | Argue about small things, agree on the big ones. — Rao uncle | छोटी बातों पर बहस करना, बड़ी बातों पर एक रहना। — राव अंकल | |
 | 66 | `blessings.seeds[2]` | Finally! — the whole library | आख़िरकार! — पूरी लाइब्रेरी | |
-| 67 | `strings.tapToOpen` | Tap to open | खोलने के लिए छुएँ | |
-| 68 | `strings.skipIntro` | Skip intro | परिचय छोड़ें | |
-| 69 | `strings.gettingMarried` | We're getting married | हम शादी कर रहे हैं | |
-| 70 | `strings.scroll` | Scroll | नीचे देखें | |
-| 71 | `strings.nameJoin` | & | — (falls back to English) | |
-| 72 | `strings.dear` | Dear {name}, | प्रिय {name}, | |
-| 73 | `strings.dearFallback` | friends and family | परिवारजन और मित्रगण | |
-| 74 | `strings.welcomeBody` | you're part of our story. Come walk through the day with us. | आप हमारी कहानी का हिस्सा हैं। आइए, इस दिन को हमारे साथ जिएँ। | |
-| 75 | `strings.storyTitle` | Our story | हमारी कहानी | |
-| 76 | `strings.saveTheDate` | Save the date | तारीख़ याद रखें | |
-| 77 | `strings.scratchHint` | Scratch the foil to reveal | पन्नी खुरचकर देखें | |
-| 78 | `strings.reveal` | Reveal the date | तारीख़ देखें | |
-| 79 | `strings.countdownTitle` | Counting down to the vows | फेरों तक की उल्टी गिनती | |
-| 80 | `strings.days` | Days | दिन | |
-| 81 | `strings.hours` | Hours | घंटे | |
-| 82 | `strings.minutes` | Minutes | मिनट | |
-| 83 | `strings.seconds` | Seconds | सेकंड | |
-| 84 | `strings.countdownAria` | {d} days, {h} hours and {m} minutes to go | {d} दिन, {h} घंटे और {m} मिनट बाकी | |
-| 85 | `strings.todayWeCelebrate` | Today we celebrate | आज हमारा उत्सव है | |
-| 86 | `strings.thankYou` | Thank you for celebrating with us | हमारे साथ जश्न मनाने के लिए धन्यवाद | |
-| 87 | `strings.celebrationsTitle` | The celebrations | उत्सव | |
-| 88 | `strings.dressCode` | Dress code | पहनावा | |
-| 89 | `strings.venueTitle` | The venue | स्थान | |
-| 90 | `strings.openMaps` | Open in Google Maps | Google Maps में खोलें | |
-| 91 | `strings.showLiveMap` | Show live map | लाइव नक्शा दिखाएँ | |
-| 92 | `strings.travelTitle` | Travel & stay | यात्रा और ठहरना | |
-| 93 | `strings.stay` | Where to stay | कहाँ ठहरें | |
-| 94 | `strings.parking` | Parking | पार्किंग | |
-| 95 | `strings.faqTitle` | Good to know | जानने योग्य बातें | |
-| 96 | `strings.boardingPass` | Boarding pass | बोर्डिंग पास | |
-| 97 | `strings.from` | From | कहाँ से | |
-| 98 | `strings.to` | To | कहाँ तक | |
-| 99 | `strings.dates` | Dates | तारीख़ें | |
-| 100 | `strings.runs` | Runs | समय | |
-| 101 | `strings.pickup` | Pickup | पिकअप | |
-| 102 | `strings.admit` | Admit | प्रवेश | |
-| 103 | `strings.bookingCode` | Booking code | बुकिंग कोड | |
-| 104 | `strings.blessingsTitle` | Gifts & blessings | उपहार और आशीर्वाद | |
-| 105 | `strings.rsvpTitle` | Will you join us? | क्या आप आएँगे? | |
-| 106 | `strings.finaleLine` | We can't wait to celebrate with you. | आपके साथ जश्न मनाने का हमें बेसब्री से इंतज़ार है। | |
-| 107 | `strings.share` | Share the invitation | निमंत्रण साझा करें | |
-| 108 | `strings.musicOn` | Play music | संगीत चलाएँ | |
-| 109 | `strings.musicOff` | Pause music | संगीत रोकें | |
-| 110 | `strings.language` | Language | भाषा | |
+| 67 | `rsvp.diets[0]` | Vegetarian | शाकाहारी | |
+| 68 | `rsvp.diets[1]` | Vegan | वीगन | |
+| 69 | `rsvp.diets[2]` | Jain | जैन | |
+| 70 | `rsvp.diets[3]` | Gluten-free | ग्लूटेन-मुक्त | |
+| 71 | `strings.tapToOpen` | Tap to open | खोलने के लिए छुएँ | |
+| 72 | `strings.skipIntro` | Skip intro | परिचय छोड़ें | |
+| 73 | `strings.gettingMarried` | We're getting married | हम शादी कर रहे हैं | |
+| 74 | `strings.scroll` | Scroll | नीचे देखें | |
+| 75 | `strings.nameJoin` | & | — (falls back to English) | |
+| 76 | `strings.dear` | Dear {name}, | प्रिय {name}, | |
+| 77 | `strings.dearFallback` | friends and family | परिवारजन और मित्रगण | |
+| 78 | `strings.welcomeBody` | you're part of our story. Come walk through the day with us. | आप हमारी कहानी का हिस्सा हैं। आइए, इस दिन को हमारे साथ जिएँ। | |
+| 79 | `strings.storyTitle` | Our story | हमारी कहानी | |
+| 80 | `strings.saveTheDate` | Save the date | तारीख़ याद रखें | |
+| 81 | `strings.scratchHint` | Scratch the foil to reveal | पन्नी खुरचकर देखें | |
+| 82 | `strings.reveal` | Reveal the date | तारीख़ देखें | |
+| 83 | `strings.countdownTitle` | Counting down to the vows | फेरों तक की उल्टी गिनती | |
+| 84 | `strings.days` | Days | दिन | |
+| 85 | `strings.hours` | Hours | घंटे | |
+| 86 | `strings.minutes` | Minutes | मिनट | |
+| 87 | `strings.seconds` | Seconds | सेकंड | |
+| 88 | `strings.countdownAria` | {d} days, {h} hours and {m} minutes to go | {d} दिन, {h} घंटे और {m} मिनट बाकी | |
+| 89 | `strings.todayWeCelebrate` | Today we celebrate | आज हमारा उत्सव है | |
+| 90 | `strings.thankYou` | Thank you for celebrating with us | हमारे साथ जश्न मनाने के लिए धन्यवाद | |
+| 91 | `strings.cdFar` | Plenty of time to plan your outfits. | पोशाकें तय करने के लिए अभी काफ़ी समय है। | |
+| 92 | `strings.cdMonths` | The marigolds are on order. | गेंदे के फूलों का ऑर्डर जा चुका है। | |
+| 93 | `strings.cdWeeks` | Only a few weeks now. Time to pack! | बस कुछ ही हफ़्ते बाकी हैं। अब सामान बाँधिए! | |
+| 94 | `strings.cdSleeps` | Just a few sleeps to go. | बस कुछ ही रातें और। | |
+| 95 | `strings.cdSoon` | Almost time. See you very soon! | अब बस थोड़ा सा इंतज़ार। जल्द मिलते हैं! | |
+| 96 | `strings.celebrationsTitle` | The celebrations | उत्सव | |
+| 97 | `strings.dressCode` | Dress code | पहनावा | |
+| 98 | `strings.venueTitle` | The venue | स्थान | |
+| 99 | `strings.openMaps` | Open in Google Maps | Google Maps में खोलें | |
+| 100 | `strings.showLiveMap` | Show live map | लाइव नक्शा दिखाएँ | |
+| 101 | `strings.travelTitle` | Travel & stay | यात्रा और ठहरना | |
+| 102 | `strings.stay` | Where to stay | कहाँ ठहरें | |
+| 103 | `strings.parking` | Parking | पार्किंग | |
+| 104 | `strings.faqTitle` | Good to know | जानने योग्य बातें | |
+| 105 | `strings.boardingPass` | Boarding pass | बोर्डिंग पास | |
+| 106 | `strings.from` | From | कहाँ से | |
+| 107 | `strings.to` | To | कहाँ तक | |
+| 108 | `strings.dates` | Dates | तारीख़ें | |
+| 109 | `strings.runs` | Runs | समय | |
+| 110 | `strings.pickup` | Pickup | पिकअप | |
+| 111 | `strings.admit` | Admit | प्रवेश | |
+| 112 | `strings.bookingCode` | Booking code | बुकिंग कोड | |
+| 113 | `strings.blessingsTitle` | Gifts & blessings | उपहार और आशीर्वाद | |
+| 114 | `strings.rsvpTitle` | Will you join us? | क्या आप आएँगे? | |
+| 115 | `strings.finaleLine` | We can't wait to celebrate with you. | आपके साथ जश्न मनाने का हमें बेसब्री से इंतज़ार है। | |
+| 116 | `strings.share` | Share the invitation | निमंत्रण साझा करें | |
+| 117 | `strings.rsvpBy` | Kindly reply by {date} | कृपया {date} तक उत्तर दें | |
+| 118 | `strings.yourName` | Your name | आपका नाम | |
+| 119 | `strings.yourReply` | Your reply | आपका उत्तर | |
+| 120 | `strings.accept` | Joyfully accepts | सहर्ष स्वीकार | |
+| 121 | `strings.decline` | Regretfully declines | खेद सहित असमर्थ | |
+| 122 | `strings.whichEvents` | Which celebrations? | किन समारोहों में? | |
+| 123 | `strings.party` | Guests, including you | अतिथि, आपको मिलाकर | |
+| 124 | `strings.fewer` | One guest fewer | एक अतिथि कम | |
+| 125 | `strings.more` | One guest more | एक अतिथि और | |
+| 126 | `strings.dietary` | Dietary needs | खान-पान की ज़रूरतें | |
+| 127 | `strings.dietOther` | Anything else we should know? | कुछ और जो हमें जानना चाहिए? | |
+| 128 | `strings.note` | A note for the couple | नवदंपति के लिए संदेश | |
+| 129 | `strings.send` | Seal & send | मुहर लगाकर भेजें | |
+| 130 | `strings.errName` | Please tell us your name. | कृपया अपना नाम बताएँ। | |
+| 131 | `strings.errReply` | Please let us know if you can come. | कृपया बताएँ कि आप आ पाएँगे या नहीं। | |
+| 132 | `strings.errEvents` | Choose at least one celebration. | कम से कम एक समारोह चुनें। | |
+| 133 | `strings.sending` | Sealing your reply… | आपका उत्तर मुहरबंद हो रहा है… | |
+| 134 | `strings.received` | Received with love, {name}. | प्यार सहित प्राप्त हुआ, {name}। | |
+| 135 | `strings.sendFailed` | Couldn't send. Try again. | भेजा नहीं जा सका। फिर से कोशिश करें। | |
+| 136 | `strings.musicOn` | Play music | संगीत चलाएँ | |
+| 137 | `strings.musicOff` | Pause music | संगीत रोकें | |
+| 138 | `strings.language` | Language | भाषा | |
 
 ## Tamil
 
@@ -319,47 +375,75 @@ Used in localised text (the welcome greeting and its underline) whenever the pag
 | 64 | `blessings.seeds[0]` | May your home always smell of jasmine and fresh rotis. — Nani | உங்கள் வீடு எப்போதும் மல்லிகையும் சூடான ரொட்டியும் மணக்கட்டும். — பாட்டி | |
 | 65 | `blessings.seeds[1]` | Argue about small things, agree on the big ones. — Rao uncle | சிறியவற்றில் வாதிடுங்கள், பெரியவற்றில் ஒன்றுபடுங்கள். — ராவ் மாமா | |
 | 66 | `blessings.seeds[2]` | Finally! — the whole library | ஒருவழியாக! — முழு நூலகமும் | |
-| 67 | `strings.tapToOpen` | Tap to open | திறக்க தொடவும் | |
-| 68 | `strings.skipIntro` | Skip intro | அறிமுகத்தைத் தவிர் | |
-| 69 | `strings.gettingMarried` | We're getting married | நாங்கள் திருமணம் செய்துகொள்கிறோம் | |
-| 70 | `strings.scroll` | Scroll | கீழே உருட்டவும் | |
-| 71 | `strings.nameJoin` | & | — (falls back to English) | |
-| 72 | `strings.dear` | Dear {name}, | அன்புள்ள {name}, | |
-| 73 | `strings.dearFallback` | friends and family | குடும்பத்தினரே, நண்பர்களே | |
-| 74 | `strings.welcomeBody` | you're part of our story. Come walk through the day with us. | நீங்கள் எங்கள் கதையின் ஒரு பகுதி. இந்த நாளை எங்களுடன் கடந்து செல்ல வாருங்கள். | |
-| 75 | `strings.storyTitle` | Our story | எங்கள் கதை | |
-| 76 | `strings.saveTheDate` | Save the date | தேதியைக் குறித்துக்கொள்ளுங்கள் | |
-| 77 | `strings.scratchHint` | Scratch the foil to reveal | தகட்டைச் சுரண்டிப் பாருங்கள் | |
-| 78 | `strings.reveal` | Reveal the date | தேதியைக் காட்டு | |
-| 79 | `strings.countdownTitle` | Counting down to the vows | திருமண நாள் வரை | |
-| 80 | `strings.days` | Days | நாட்கள் | |
-| 81 | `strings.hours` | Hours | மணி | |
-| 82 | `strings.minutes` | Minutes | நிமிடம் | |
-| 83 | `strings.seconds` | Seconds | வினாடி | |
-| 84 | `strings.countdownAria` | {d} days, {h} hours and {m} minutes to go | இன்னும் {d} நாட்கள், {h} மணி, {m} நிமிடங்கள் | |
-| 85 | `strings.todayWeCelebrate` | Today we celebrate | இன்று நம் கொண்டாட்டம் | |
-| 86 | `strings.thankYou` | Thank you for celebrating with us | எங்களுடன் கொண்டாடியதற்கு நன்றி | |
-| 87 | `strings.celebrationsTitle` | The celebrations | கொண்டாட்டங்கள் | |
-| 88 | `strings.dressCode` | Dress code | உடை நெறி | |
-| 89 | `strings.venueTitle` | The venue | இடம் | |
-| 90 | `strings.openMaps` | Open in Google Maps | Google Maps-இல் திற | |
-| 91 | `strings.showLiveMap` | Show live map | நேரடி வரைபடம் காட்டு | |
-| 92 | `strings.travelTitle` | Travel & stay | பயணம் & தங்குமிடம் | |
-| 93 | `strings.stay` | Where to stay | எங்கே தங்குவது | |
-| 94 | `strings.parking` | Parking | வாகன நிறுத்தம் | |
-| 95 | `strings.faqTitle` | Good to know | தெரிந்துகொள்ள வேண்டியவை | |
-| 96 | `strings.boardingPass` | Boarding pass | போர்டிங் பாஸ் | |
-| 97 | `strings.from` | From | புறப்படும் இடம் | |
-| 98 | `strings.to` | To | சேருமிடம் | |
-| 99 | `strings.dates` | Dates | தேதிகள் | |
-| 100 | `strings.runs` | Runs | நேரம் | |
-| 101 | `strings.pickup` | Pickup | ஏறும் இடம் | |
-| 102 | `strings.admit` | Admit | அனுமதி | |
-| 103 | `strings.bookingCode` | Booking code | முன்பதிவுக் குறியீடு | |
-| 104 | `strings.blessingsTitle` | Gifts & blessings | பரிசுகள் & ஆசீர்வாதங்கள் | |
-| 105 | `strings.rsvpTitle` | Will you join us? | நீங்கள் வருவீர்களா? | |
-| 106 | `strings.finaleLine` | We can't wait to celebrate with you. | உங்களுடன் கொண்டாட ஆவலுடன் காத்திருக்கிறோம். | |
-| 107 | `strings.share` | Share the invitation | அழைப்பைப் பகிர் | |
-| 108 | `strings.musicOn` | Play music | இசையை இயக்கு | |
-| 109 | `strings.musicOff` | Pause music | இசையை நிறுத்து | |
-| 110 | `strings.language` | Language | மொழி | |
+| 67 | `rsvp.diets[0]` | Vegetarian | சைவம் | |
+| 68 | `rsvp.diets[1]` | Vegan | வீகன் | |
+| 69 | `rsvp.diets[2]` | Jain | ஜைன உணவு | |
+| 70 | `rsvp.diets[3]` | Gluten-free | குளூட்டன் இல்லாதது | |
+| 71 | `strings.tapToOpen` | Tap to open | திறக்க தொடவும் | |
+| 72 | `strings.skipIntro` | Skip intro | அறிமுகத்தைத் தவிர் | |
+| 73 | `strings.gettingMarried` | We're getting married | நாங்கள் திருமணம் செய்துகொள்கிறோம் | |
+| 74 | `strings.scroll` | Scroll | கீழே உருட்டவும் | |
+| 75 | `strings.nameJoin` | & | — (falls back to English) | |
+| 76 | `strings.dear` | Dear {name}, | அன்புள்ள {name}, | |
+| 77 | `strings.dearFallback` | friends and family | குடும்பத்தினரே, நண்பர்களே | |
+| 78 | `strings.welcomeBody` | you're part of our story. Come walk through the day with us. | நீங்கள் எங்கள் கதையின் ஒரு பகுதி. இந்த நாளை எங்களுடன் கடந்து செல்ல வாருங்கள். | |
+| 79 | `strings.storyTitle` | Our story | எங்கள் கதை | |
+| 80 | `strings.saveTheDate` | Save the date | தேதியைக் குறித்துக்கொள்ளுங்கள் | |
+| 81 | `strings.scratchHint` | Scratch the foil to reveal | தகட்டைச் சுரண்டிப் பாருங்கள் | |
+| 82 | `strings.reveal` | Reveal the date | தேதியைக் காட்டு | |
+| 83 | `strings.countdownTitle` | Counting down to the vows | திருமண நாள் வரை | |
+| 84 | `strings.days` | Days | நாட்கள் | |
+| 85 | `strings.hours` | Hours | மணி | |
+| 86 | `strings.minutes` | Minutes | நிமிடம் | |
+| 87 | `strings.seconds` | Seconds | வினாடி | |
+| 88 | `strings.countdownAria` | {d} days, {h} hours and {m} minutes to go | இன்னும் {d} நாட்கள், {h} மணி, {m} நிமிடங்கள் | |
+| 89 | `strings.todayWeCelebrate` | Today we celebrate | இன்று நம் கொண்டாட்டம் | |
+| 90 | `strings.thankYou` | Thank you for celebrating with us | எங்களுடன் கொண்டாடியதற்கு நன்றி | |
+| 91 | `strings.cdFar` | Plenty of time to plan your outfits. | உடைகளைத் திட்டமிட இன்னும் நிறைய நேரம் இருக்கிறது. | |
+| 92 | `strings.cdMonths` | The marigolds are on order. | சாமந்திப் பூக்களுக்கு ஆர்டர் கொடுத்தாயிற்று. | |
+| 93 | `strings.cdWeeks` | Only a few weeks now. Time to pack! | இன்னும் சில வாரங்களே. பெட்டியைக் கட்டுங்கள்! | |
+| 94 | `strings.cdSleeps` | Just a few sleeps to go. | இன்னும் சில இரவுகளே. | |
+| 95 | `strings.cdSoon` | Almost time. See you very soon! | இன்னும் கொஞ்ச நேரம்தான். விரைவில் சந்திப்போம்! | |
+| 96 | `strings.celebrationsTitle` | The celebrations | கொண்டாட்டங்கள் | |
+| 97 | `strings.dressCode` | Dress code | உடை நெறி | |
+| 98 | `strings.venueTitle` | The venue | இடம் | |
+| 99 | `strings.openMaps` | Open in Google Maps | Google Maps-இல் திற | |
+| 100 | `strings.showLiveMap` | Show live map | நேரடி வரைபடம் காட்டு | |
+| 101 | `strings.travelTitle` | Travel & stay | பயணம் & தங்குமிடம் | |
+| 102 | `strings.stay` | Where to stay | எங்கே தங்குவது | |
+| 103 | `strings.parking` | Parking | வாகன நிறுத்தம் | |
+| 104 | `strings.faqTitle` | Good to know | தெரிந்துகொள்ள வேண்டியவை | |
+| 105 | `strings.boardingPass` | Boarding pass | போர்டிங் பாஸ் | |
+| 106 | `strings.from` | From | புறப்படும் இடம் | |
+| 107 | `strings.to` | To | சேருமிடம் | |
+| 108 | `strings.dates` | Dates | தேதிகள் | |
+| 109 | `strings.runs` | Runs | நேரம் | |
+| 110 | `strings.pickup` | Pickup | ஏறும் இடம் | |
+| 111 | `strings.admit` | Admit | அனுமதி | |
+| 112 | `strings.bookingCode` | Booking code | முன்பதிவுக் குறியீடு | |
+| 113 | `strings.blessingsTitle` | Gifts & blessings | பரிசுகள் & ஆசீர்வாதங்கள் | |
+| 114 | `strings.rsvpTitle` | Will you join us? | நீங்கள் வருவீர்களா? | |
+| 115 | `strings.finaleLine` | We can't wait to celebrate with you. | உங்களுடன் கொண்டாட ஆவலுடன் காத்திருக்கிறோம். | |
+| 116 | `strings.share` | Share the invitation | அழைப்பைப் பகிர் | |
+| 117 | `strings.rsvpBy` | Kindly reply by {date} | {date}க்குள் பதில் அளியுங்கள் | |
+| 118 | `strings.yourName` | Your name | உங்கள் பெயர் | |
+| 119 | `strings.yourReply` | Your reply | உங்கள் பதில் | |
+| 120 | `strings.accept` | Joyfully accepts | மகிழ்வுடன் வருகிறோம் | |
+| 121 | `strings.decline` | Regretfully declines | வருந்துகிறோம், வர இயலாது | |
+| 122 | `strings.whichEvents` | Which celebrations? | எந்தக் கொண்டாட்டங்களுக்கு? | |
+| 123 | `strings.party` | Guests, including you | உங்களையும் சேர்த்து விருந்தினர் | |
+| 124 | `strings.fewer` | One guest fewer | ஒரு விருந்தினர் குறைவு | |
+| 125 | `strings.more` | One guest more | ஒரு விருந்தினர் கூடுதல் | |
+| 126 | `strings.dietary` | Dietary needs | உணவுத் தேவைகள் | |
+| 127 | `strings.dietOther` | Anything else we should know? | நாங்கள் அறிய வேண்டியது வேறு ஏதேனும்? | |
+| 128 | `strings.note` | A note for the couple | மணமக்களுக்கு ஒரு குறிப்பு | |
+| 129 | `strings.send` | Seal & send | முத்திரையிட்டு அனுப்பு | |
+| 130 | `strings.errName` | Please tell us your name. | உங்கள் பெயரைச் சொல்லுங்கள். | |
+| 131 | `strings.errReply` | Please let us know if you can come. | நீங்கள் வருவீர்களா என்று சொல்லுங்கள். | |
+| 132 | `strings.errEvents` | Choose at least one celebration. | குறைந்தது ஒரு கொண்டாட்டத்தைத் தேர்ந்தெடுங்கள். | |
+| 133 | `strings.sending` | Sealing your reply… | உங்கள் பதில் முத்திரையிடப்படுகிறது… | |
+| 134 | `strings.received` | Received with love, {name}. | அன்புடன் பெற்றுக்கொண்டோம், {name}. | |
+| 135 | `strings.sendFailed` | Couldn't send. Try again. | அனுப்ப முடியவில்லை. மீண்டும் முயலுங்கள். | |
+| 136 | `strings.musicOn` | Play music | இசையை இயக்கு | |
+| 137 | `strings.musicOff` | Pause music | இசையை நிறுத்து | |
+| 138 | `strings.language` | Language | மொழி | |

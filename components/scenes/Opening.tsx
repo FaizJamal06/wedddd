@@ -1,18 +1,24 @@
 'use client';
 /**
  * Scenes 0–3 (STORYBOARD.md): preloader → gate → strand curtain + stage → names.
- * One master timeline, built at tap time so the names are measured in their final font and language.
+ * The names sit in a carved sandstone jharokha with marigold strands, over three depth layers (chhatris, mandap,
+ * flowers) that drift with device tilt or the mouse. Petals, dust motes and the mandap's diyas keep it alive;
+ * when the second name lands, a shimmer crosses both names, the strands throw petals, the light lifts, and a pair
+ * of parakeets crosses once.
+ * One master timeline, built ahead of the tap so the names are measured in their final font and language.
  * The gate is never dead: the inline script in app/layout.tsx remembers taps made before hydration, and the
  * seal shows a loading shimmer until this component marks it ready.
  */
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { wedding } from '@/content/wedding';
 import { ease, getTier, gsap, prefersReducedMotion, ScrollTrigger, unlockScroll, useGSAP } from '@/lib/motion';
-import { startPetals } from '@/lib/petals';
+import { startPetals, type Petals } from '@/lib/petals';
+import { requestTilt, startTilt } from '@/lib/tilt';
 import { writeOn } from '@/lib/write';
 import { Slot, useEnv } from '../env';
 import { useLang } from '../lang';
 import * as A from '../art/opening';
+import * as N from '../art/names';
 import './opening.css';
 
 interface Kft {
@@ -37,6 +43,21 @@ const motes = Array.from({ length: 10 }, (_, i) => ({
   '--dx': `${((i % 3) - 1) * 6}px`,
   '--d': `${(i * 0.53) % 5}s`,
 })) as CSSProperties[];
+/** Dust motes in the dawn shafts (half of them on the low tier, see .op.low). */
+const dust = Array.from({ length: 10 }, (_, i) => ({
+  '--x': `${24 + ((i * 37) % 52)}%`,
+  '--y': `${14 + ((i * 23) % 44)}%`,
+  '--dx': `${((i % 3) - 1) * 14}px`,
+  '--d': `${(-i * 1.37) % 9}s`,
+  '--t': `${8 + (i % 4) * 1.5}s`,
+})) as CSSProperties[];
+/** The marigold strands hanging from the window's eave: [side, left in cqw, length in % of the window]. */
+const winStrands = [
+  ['l', 5, 58],
+  ['l', 15.5, 34],
+  ['r', 5, 58],
+  ['r', 15.5, 34],
+] as const;
 
 /** Fades the unlocked track in. No-op without a track; the full music system (toggle, pause when hidden) is step 4. */
 function fadeInMusic(delay: number) {
@@ -54,7 +75,7 @@ export default function Opening() {
   const { music } = useEnv();
   const phase = useRef<'closed' | 'opening' | 'open'>('closed');
   const master = useRef<gsap.core.Timeline | null>(null);
-  const done = useRef<{ unlocked?: boolean; scroll?: boolean; stopPetals?: () => void }>({});
+  const done = useRef<{ unlocked?: boolean; scroll?: boolean; petals?: Petals; stopTilt?: () => void }>({});
   const { contextSafe } = useGSAP({ scope: root });
 
   const $ = (sel: string) => root.current!.querySelector<HTMLElement>(sel)!;
@@ -69,8 +90,38 @@ export default function Opening() {
   };
 
   const petals = () => {
-    if (done.current.stopPetals || prefersReducedMotion()) return;
-    done.current.stopPetals = startPetals($('.petals') as unknown as HTMLCanvasElement, getTier() === 'low' ? 6 : 14);
+    if (done.current.petals || prefersReducedMotion()) return;
+    done.current.petals = startPetals($('.petals') as unknown as HTMLCanvasElement, getTier() === 'low' ? 6 : 14);
+  };
+
+  /** The payoff's petal burst, thrown from the bottom of each window strand. */
+  const burst = () => {
+    const c = $('.petals').getBoundingClientRect();
+    const from = $$('.jw-strand').map((el) => {
+      const r = el.getBoundingClientRect();
+      return [r.left + r.width / 2 - c.left, r.bottom - c.top] as [number, number];
+    });
+    done.current.petals?.burst(from, getTier() === 'low' ? 2 : 5);
+  };
+
+  /** Depth drift from tilt or the mouse: the back moves least, the flowers most; the names never move. */
+  const tilt = () => {
+    if (done.current.stopTilt || prefersReducedMotion()) return;
+    const stage = $('.op-stage');
+    const movers = (
+      [
+        ['.tilt-back', 8, 4],
+        ['.tilt-mid', 14, 6],
+        ['.tilt-front', 26, 10],
+      ] as const
+    ).map(([sel, dx, dy]) => {
+      const el = $(sel);
+      return { x: gsap.quickTo(el, 'x', { duration: 0.9, ease: 'power3' }), y: gsap.quickTo(el, 'y', { duration: 0.9, ease: 'power3' }), dx, dy };
+    });
+    done.current.stopTilt = startTilt((x, y) => {
+      if (!stage.classList.contains('live')) return; // off screen: let it rest
+      for (const m of movers) m.x(-x * m.dx), m.y(-y * m.dy);
+    });
   };
 
   const scrollOut = () => {
@@ -99,6 +150,7 @@ export default function Opening() {
     unlock();
     petals();
     scrollOut();
+    tilt();
     // Keyboard users were on the seal, which is gone: hand focus to the names.
     if (!document.activeElement || document.activeElement === document.body || $('.gate').contains(document.activeElement))
       $('.n-names').focus({ preventScroll: true });
@@ -161,7 +213,8 @@ export default function Opening() {
         at,
       );
     });
-    tl.fromTo('.layer-front', { scale: 1.15 }, { scale: 1, duration: 1.9, ease: ease.settle }, 1.5)
+    tl.call(() => $('.op-stage').classList.add('live'), undefined, 1.4) // diyas, motes and rays wake as the stage shows
+      .fromTo('.layer-front', { scale: 1.15 }, { scale: 1, duration: 1.9, ease: ease.settle }, 1.5)
       .fromTo('.layer-mid', { scale: 1.08 }, { scale: 1, duration: 1.9, ease: ease.settle }, 1.5)
       .fromTo('.layer-back', { scale: 1.04 }, { scale: 1, duration: 1.9, ease: ease.settle }, 1.5)
       .call(petals, undefined, 2.6);
@@ -174,17 +227,33 @@ export default function Opening() {
     const t1 = 3.3;
     const t2 = t1 + write1.duration() - 0.15;
     const t3 = t2 + write2.duration();
-    tl.call(unlock, undefined, 2.9)
-      .fromTo('.n-divider', { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: ease.ink }, 2.9)
+    const W = () => $('.op-stage').clientWidth;
+    const rtl = lang === 'ar';
+    // scroll-out triggers are built with the unlock's refresh, not at the end, where the work cost a 350 ms frame at 4×
+    tl.call(() => (unlock(), scrollOut()), undefined, 2.9)
       .fromTo('.n-label', { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: ease.settle }, 3.0)
       .add(write1, t1)
+      .fromTo('.n-amp .fl-draw', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, ease: ease.ink }, t2 - 0.3)
       .fromTo('.n-join', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: ease.settle }, t2 - 0.15)
+      .fromTo('.n-amp .fl-dots', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, t2 + 0.45)
       .add(write2, t2)
-      .fromTo('.n-parents > *', { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.12, ease: ease.settle }, t2 + 0.5)
-      .fromTo('.n-name', { backgroundPosition: '100% 0, 0 0' }, { backgroundPosition: '0% 0, 0 0', duration: 0.6, ease: 'power2.inOut' }, t3 + 0.1)
+      .fromTo('.n-plaque', { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: ease.settle }, t2 + 0.5)
+      .fromTo('.n-filigree .fl-draw', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.8, ease: ease.ink }, t3 - 0.35)
+      .fromTo('.n-filigree .fl-dots', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, t3 + 0.1)
+      // the payoff: one shimmer across both names, petals from the strands, the light lifts
+      .fromTo('.n-name', { backgroundPosition: '100% 0, 0 0' }, { backgroundPosition: '0% 0, 0 0', duration: 0.9, stagger: 0.12, ease: 'power2.inOut' }, t3 + 0.05)
+      .call(burst, undefined, t3 + 0.1)
+      .to('.sun', { opacity: 1, scale: 1.06, duration: 1.4, ease: 'power2.out' }, t3)
+      .to('.light-lift', { opacity: 1, duration: 1.4, ease: 'power2.out' }, t3)
       .fromTo('.scroll-cue', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, ease: ease.settle }, t3 + 0.5)
-      .call(() => $('.scroll-cue').classList.add('on'))
-      .call(finish);
+      .call(() => $('.scroll-cue').classList.add('on'), undefined, t3 + 1.1)
+      .call(finish, undefined, t3 + 1.1)
+      // one pair of parakeets crosses the sky, once
+      .call(() => $('.doves').classList.add('flying'), undefined, t3 + 0.9)
+      .fromTo('.doves', { x: () => (rtl ? W() + 70 : -70), autoAlpha: 1 }, { x: () => (rtl ? -70 : W() + 70), duration: 7, ease: 'none' }, t3 + 0.9)
+      .fromTo('.doves', { y: 0 }, { keyframes: { y: [0, -26, -8, -34] }, duration: 7, ease: 'none' }, t3 + 0.9)
+      .set('.doves', { autoAlpha: 0 }, t3 + 7.9)
+      .call(() => $('.doves').classList.remove('flying'), undefined, t3 + 7.9);
     return tl;
   };
 
@@ -195,8 +264,8 @@ export default function Opening() {
       .to('.gate', { autoAlpha: 0, duration: 0.4, ease: 'power1.out' }, 0)
       .set('.gate', { display: 'none' }, 0.4)
       .set('.n-name', { maskImage: 'none', webkitMaskImage: 'none' }, 0)
-      .set('.n-divider', { scaleX: 1 }, 0)
-      .fromTo(['.n-label', '.n-join', '.n-parents > *', '.scroll-cue'], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, ease: 'power1.out' }, 0.2)
+      .set('.fl-draw', { strokeDashoffset: 0 }, 0)
+      .fromTo(['.n-label', '.n-join', '.fl-dots', '.n-plaque', '.scroll-cue'], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, ease: 'power1.out' }, 0.2)
       .call(finish, undefined, 0.4);
 
   /* ----- entry points ----- */
@@ -213,6 +282,7 @@ export default function Opening() {
   const open = contextSafe(() => {
     if (phase.current !== 'closed') return;
     phase.current = 'opening';
+    requestTilt(); // iOS asks for motion access only inside this tap
     window.__kft?.unlock(music);
     fadeInMusic(0.6);
     if (!master.current) prepare();
@@ -221,6 +291,7 @@ export default function Opening() {
 
   const skip = contextSafe(() => {
     if (phase.current === 'open') return;
+    requestTilt();
     window.__kft?.unlock(music);
     if (phase.current === 'closed') fadeInMusic(0);
     phase.current = 'opening';
@@ -258,7 +329,13 @@ export default function Opening() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang]);
 
-  useEffect(() => () => done.current.stopPetals?.(), []);
+  useEffect(() => {
+    root.current!.classList.toggle('low', getTier() === 'low');
+    return () => {
+      done.current.petals?.stop();
+      done.current.stopTilt?.();
+    };
+  }, []);
 
   return (
     <div ref={root} className="op">
@@ -268,37 +345,73 @@ export default function Opening() {
         <div className="layer layer-sky" aria-hidden>
           <div className="sun" />
           <A.Rays className="rays" />
+          <div className="light-lift" />
+          {dust.map((d, i) => (
+            <i key={i} className="dust" style={d} />
+          ))}
         </div>
         <div className="layer layer-back">
-          <div className="arches-band">
-            <Slot id="stage.arches" className="fill-img" eager>
-              <A.Arches />
-            </Slot>
+          <div className="tilt tilt-back">
+            <div className="arches-band">
+              <Slot id="stage.arches" className="fill-img" eager>
+                <A.Arches />
+              </Slot>
+            </div>
           </div>
         </div>
         <div className="layer layer-mid">
-          <div className="mandap-box">
-            <Slot id="stage.mandap" className="fill-img" eager>
-              <A.Mandap />
-            </Slot>
+          <div className="tilt tilt-mid">
+            <div className="mandap-box">
+              <Slot id="stage.mandap" className="fill-img" eager>
+                <A.Mandap />
+              </Slot>
+              {/* drawn over the art (generated or not), so they can flicker */}
+              <div className="md-diyas" aria-hidden>
+                {[0, 1, 2, 3, 4, 5].map((i) => (
+                  <A.Diya key={i} />
+                ))}
+              </div>
+            </div>
           </div>
+        </div>
+        <div className="doves" aria-hidden>
+          <N.Dove className="dove" />
+          <N.Dove className="dove dove-2" />
         </div>
         <canvas className="layer petals" aria-hidden />
         <div className="n-block">
-          <A.Divider className="n-divider" />
-          <p className="n-label t-label">{s('gettingMarried')}</p>
-          <h1 className="n-names" tabIndex={-1}>
-            <span className="n-wrap t-names">
-              <span className="n-name">{t(partner1.name)}</span>
-              <span className="n-nib" aria-hidden />
-            </span>
-            <span className="n-join t-display">{s('nameJoin')}</span>
-            <span className="n-wrap t-names">
-              <span className="n-name">{t(partner2.name)}</span>
-              <span className="n-nib" aria-hidden />
-            </span>
-          </h1>
-          <div className="n-parents t-body t-muted">
+          <div className="jw" style={N.jharokhaVars}>
+            <N.JharokhaTop className="jw-top" />
+            <div className="jw-mid">
+              <span className="jw-pil" aria-hidden />
+              <div className="jw-open">
+                <p className="n-label t-label">{s('gettingMarried')}</p>
+                <h1 className="n-names" tabIndex={-1}>
+                  <span className="n-wrap t-names">
+                    <span className="n-name">{t(partner1.name)}</span>
+                    <span className="n-nib" aria-hidden />
+                  </span>
+                  <span className="n-amp">
+                    <N.AmpFlourish className="n-flourish" />
+                    <span className="n-join t-display">{s('nameJoin')}</span>
+                  </span>
+                  <span className="n-wrap t-names">
+                    <span className="n-name">{t(partner2.name)}</span>
+                    <span className="n-nib" aria-hidden />
+                  </span>
+                </h1>
+                <N.Filigree className="n-filigree" />
+              </div>
+              <span className="jw-pil jw-pil-r" aria-hidden />
+            </div>
+            <N.JharokhaSill className="jw-sill" />
+            <div style={A.strandVars} aria-hidden>
+              {winStrands.map(([side, x, len], i) => (
+                <span key={i} className={`jw-strand jw-strand-${side}`} style={{ '--sx': `${x}cqw`, '--len': `${len}%`, '--d': `${-i * 0.9}s` } as CSSProperties} />
+              ))}
+            </div>
+          </div>
+          <div className="n-plaque t-body">
             <p>{t(partner1.parents)}</p>
             <p>{t(partner2.parents)}</p>
           </div>
@@ -313,14 +426,16 @@ export default function Opening() {
           </p>
         </div>
         <div className="layer layer-front">
-          {/* One bloom cluster, mirrored for the right corner */}
-          {(['l', 'r'] as const).map((side) => (
-            <div key={side} className={`bloom bloom-${side}`}>
-              <Slot id="stage.blooms" className="fill-img" eager>
-                <A.Blooms />
-              </Slot>
-            </div>
-          ))}
+          <div className="tilt tilt-front">
+            {/* One bloom cluster, mirrored for the right corner */}
+            {(['l', 'r'] as const).map((side) => (
+              <div key={side} className={`bloom bloom-${side}`}>
+                <Slot id="stage.blooms" className="fill-img" eager>
+                  <A.Blooms />
+                </Slot>
+              </div>
+            ))}
+          </div>
         </div>
         <div className="strands" style={A.strandVars} aria-hidden>
           <div className="toran" />

@@ -207,6 +207,14 @@
   50% { opacity: 1; scale: 1.05; }
 }
 
+/* One generated posy (deco.posy) serves every card: the evening cards recolour it here. Orange marigolds turn
+   magenta for Sangeet; Reception washes it to jasmine-white. The drawn placeholder is coloured per card in code. */
+.jh[data-palette='sangeet'] img.posy {
+  filter: hue-rotate(-38deg) saturate(1.15);
+}
+.jh[data-palette='reception'] img.posy {
+  filter: saturate(0.2) brightness(1.14) sepia(0.12);
+}
 /* posies spill over three edges; [data-flip] mirrors the arrangement on alternate cards */
 .posy {
   position: absolute;

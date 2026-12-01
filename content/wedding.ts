@@ -46,7 +46,7 @@ export const wedding: Wedding = {
   },
 
   mainEventKey: 'wedding',
-  saveTheDate: { city: { en: 'Udaipur', hi: 'उदयपुर', ta: 'உதய்பூர்', ar: 'أودايبور' } },
+  saveTheDate: { city: { en: 'Udaipur', hi: 'उदयपुर', ta: 'உதய்பூர்', ar: 'أودايبور' }, sentOn: '2026-11-01' },
 
   story: [
     {
@@ -286,7 +286,17 @@ export const wedding: Wedding = {
     ],
   },
 
-  rsvp: { kind: 'mock', deadline: '2027-01-15' },
+  rsvp: {
+    kind: 'mock',
+    deadline: '2027-01-15',
+    maxParty: 8,
+    diets: [
+      { en: 'Vegetarian', hi: 'शाकाहारी', ta: 'சைவம்', ar: 'نباتي' },
+      { en: 'Vegan', hi: 'वीगन', ta: 'வீகன்', ar: 'نباتي صرف' },
+      { en: 'Jain', hi: 'जैन', ta: 'ஜைன உணவு', ar: 'جاين' },
+      { en: 'Gluten-free', hi: 'ग्लूटेन-मुक्त', ta: 'குளூட்டன் இல்லாதது', ar: 'خالٍ من الغلوتين' },
+    ],
+  },
   music: { src: '/assets/audio/theme.mp3' },
 
   strings: {
@@ -325,6 +335,16 @@ export const wedding: Wedding = {
       ta: 'எங்களுடன் கொண்டாடியதற்கு நன்றி',
       ar: 'شكرًا لاحتفالكم معنا',
     },
+    cdFar: {
+      en: 'Plenty of time to plan your outfits.',
+      hi: 'पोशाकें तय करने के लिए अभी काफ़ी समय है।',
+      ta: 'உடைகளைத் திட்டமிட இன்னும் நிறைய நேரம் இருக்கிறது.',
+      ar: 'ما زال أمامكم متّسع من الوقت لاختيار أزيائكم.',
+    },
+    cdMonths: { en: 'The marigolds are on order.', hi: 'गेंदे के फूलों का ऑर्डर जा चुका है।', ta: 'சாமந்திப் பூக்களுக்கு ஆர்டர் கொடுத்தாயிற்று.', ar: 'أزهار القطيفة في الطريق.' },
+    cdWeeks: { en: 'Only a few weeks now. Time to pack!', hi: 'बस कुछ ही हफ़्ते बाकी हैं। अब सामान बाँधिए!', ta: 'இன்னும் சில வாரங்களே. பெட்டியைக் கட்டுங்கள்!', ar: 'بضعة أسابيع فقط. حان وقت حزم الحقائب!' },
+    cdSleeps: { en: 'Just a few sleeps to go.', hi: 'बस कुछ ही रातें और।', ta: 'இன்னும் சில இரவுகளே.', ar: 'لم يتبقَّ سوى بضع ليالٍ.' },
+    cdSoon: { en: 'Almost time. See you very soon!', hi: 'अब बस थोड़ा सा इंतज़ार। जल्द मिलते हैं!', ta: 'இன்னும் கொஞ்ச நேரம்தான். விரைவில் சந்திப்போம்!', ar: 'اقترب الموعد. نلقاكم قريبًا جدًا!' },
     celebrationsTitle: { en: 'The celebrations', hi: 'उत्सव', ta: 'கொண்டாட்டங்கள்', ar: 'الاحتفالات' },
     dressCode: { en: 'Dress code', hi: 'पहनावा', ta: 'உடை நெறி', ar: 'قواعد اللباس' },
     venueTitle: { en: 'The venue', hi: 'स्थान', ta: 'இடம்', ar: 'المكان' },
@@ -351,6 +371,25 @@ export const wedding: Wedding = {
       ar: 'لا نطيق الانتظار للاحتفال معكم.',
     },
     share: { en: 'Share the invitation', hi: 'निमंत्रण साझा करें', ta: 'அழைப்பைப் பகிர்', ar: 'شارك الدعوة' },
+    rsvpBy: { en: 'Kindly reply by {date}', hi: 'कृपया {date} तक उत्तर दें', ta: '{date}க்குள் பதில் அளியுங்கள்', ar: 'نرجو الردّ قبل {date}' },
+    yourName: { en: 'Your name', hi: 'आपका नाम', ta: 'உங்கள் பெயர்', ar: 'اسمكم' },
+    yourReply: { en: 'Your reply', hi: 'आपका उत्तर', ta: 'உங்கள் பதில்', ar: 'ردّكم' },
+    accept: { en: 'Joyfully accepts', hi: 'सहर्ष स्वीकार', ta: 'மகிழ்வுடன் வருகிறோம்', ar: 'نقبل بكل سرور' },
+    decline: { en: 'Regretfully declines', hi: 'खेद सहित असमर्थ', ta: 'வருந்துகிறோம், வர இயலாது', ar: 'نعتذر بكل أسف' },
+    whichEvents: { en: 'Which celebrations?', hi: 'किन समारोहों में?', ta: 'எந்தக் கொண்டாட்டங்களுக்கு?', ar: 'أيّ الاحتفالات؟' },
+    party: { en: 'Guests, including you', hi: 'अतिथि, आपको मिलाकर', ta: 'உங்களையும் சேர்த்து விருந்தினர்', ar: 'عدد الضيوف، معكم' },
+    fewer: { en: 'One guest fewer', hi: 'एक अतिथि कम', ta: 'ஒரு விருந்தினர் குறைவு', ar: 'ضيف أقل' },
+    more: { en: 'One guest more', hi: 'एक अतिथि और', ta: 'ஒரு விருந்தினர் கூடுதல்', ar: 'ضيف إضافي' },
+    dietary: { en: 'Dietary needs', hi: 'खान-पान की ज़रूरतें', ta: 'உணவுத் தேவைகள்', ar: 'احتياجات غذائية' },
+    dietOther: { en: 'Anything else we should know?', hi: 'कुछ और जो हमें जानना चाहिए?', ta: 'நாங்கள் அறிய வேண்டியது வேறு ஏதேனும்?', ar: 'هل هناك ما يجب أن نعرفه أيضًا؟' },
+    note: { en: 'A note for the couple', hi: 'नवदंपति के लिए संदेश', ta: 'மணமக்களுக்கு ஒரு குறிப்பு', ar: 'كلمة للعروسين' },
+    send: { en: 'Seal & send', hi: 'मुहर लगाकर भेजें', ta: 'முத்திரையிட்டு அனுப்பு', ar: 'اختم وأرسل' },
+    errName: { en: 'Please tell us your name.', hi: 'कृपया अपना नाम बताएँ।', ta: 'உங்கள் பெயரைச் சொல்லுங்கள்.', ar: 'يُرجى كتابة اسمكم.' },
+    errReply: { en: 'Please let us know if you can come.', hi: 'कृपया बताएँ कि आप आ पाएँगे या नहीं।', ta: 'நீங்கள் வருவீர்களா என்று சொல்லுங்கள்.', ar: 'يُرجى إخبارنا إن كنتم ستحضرون.' },
+    errEvents: { en: 'Choose at least one celebration.', hi: 'कम से कम एक समारोह चुनें।', ta: 'குறைந்தது ஒரு கொண்டாட்டத்தைத் தேர்ந்தெடுங்கள்.', ar: 'اختاروا احتفالًا واحدًا على الأقل.' },
+    sending: { en: 'Sealing your reply…', hi: 'आपका उत्तर मुहरबंद हो रहा है…', ta: 'உங்கள் பதில் முத்திரையிடப்படுகிறது…', ar: 'جارٍ ختم ردّكم…' },
+    received: { en: 'Received with love, {name}.', hi: 'प्यार सहित प्राप्त हुआ, {name}।', ta: 'அன்புடன் பெற்றுக்கொண்டோம், {name}.', ar: 'وصلنا ردّكم بكل محبة، {name}.' },
+    sendFailed: { en: "Couldn't send. Try again.", hi: 'भेजा नहीं जा सका। फिर से कोशिश करें।', ta: 'அனுப்ப முடியவில்லை. மீண்டும் முயலுங்கள்.', ar: 'تعذّر الإرسال. حاولوا مرة أخرى.' },
     musicOn: { en: 'Play music', hi: 'संगीत चलाएँ', ta: 'இசையை இயக்கு', ar: 'شغّل الموسيقى' },
     musicOff: { en: 'Pause music', hi: 'संगीत रोकें', ta: 'இசையை நிறுத்து', ar: 'أوقف الموسيقى' },
     language: { en: 'Language', hi: 'भाषा', ta: 'மொழி', ar: 'اللغة' },

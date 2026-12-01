@@ -174,6 +174,14 @@ main {
   display: block;
   padding: 0;
 }
+/* Sections off screen skip painting once .cv is on (Invitation.tsx). Not the opening or the pinned story: paint
+   containment would trap the pin's position: fixed. `auto` remembers each section's real size, so nothing moves. */
+.scene {
+  contain-intrinsic-size: auto 900px;
+}
+.inv.cv .scene:not(#names, #story) {
+  content-visibility: auto;
+}
 @media (min-width: 1024px) {
   .stage {
     width: min(100%, var(--space-column-wide));
@@ -206,17 +214,20 @@ main {
 .scene[data-scrim='dark'] {
   --halo: var(--scrim-dark);
 }
-.scene[data-scrim] :is(h1, h2, h3, p, li, summary, label):not(.card *, .paper *) {
+.scene[data-scrim] :is(h1, h2, h3, p, li, summary, label):not(.paper *) {
   text-shadow:
     0 0 0.45em var(--halo),
     0 0 0.12em var(--halo);
 }
 
-/* Section headings: B's rangoli rosette as an accent above, a faint gold rangoli behind (--rosette, --rangoli). */
+/* Section headings: B's rangoli rosette as an accent above, a faint gold rangoli behind, A's paisley rule below
+   (--rosette, --rangoli, --prule). */
 .sh {
   position: relative;
   isolation: isolate;
   text-align: center;
+  padding-bottom: 26px;
+  background: var(--prule) center bottom / 150px 19px no-repeat;
 }
 .sh::before {
   content: '';
@@ -245,6 +256,38 @@ main {
 }
 .sh-sub::after {
   width: 150px;
+}
+.sh-sub {
+  padding-bottom: 20px;
+  background-size: 116px 15px;
+}
+
+/* Diyas (components/art/keepsakes.tsx): the flame flickers and the glow breathes only inside a .live scene (on
+   screen), never under reduced motion. Transform and opacity only. */
+.diya-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .live .diya-flame {
+    animation: flame-flicker 1.7s infinite ease-in-out alternate;
+  }
+  .live .diya-glow {
+    animation: flame-glow 2.3s infinite ease-in-out alternate;
+  }
+  .live .diya:nth-of-type(even) :is(.diya-flame, .diya-glow) {
+    animation-delay: -0.8s;
+  }
+}
+@keyframes flame-flicker {
+  0% { transform: scale(1, 1) rotate(0deg); }
+  30% { transform: scale(0.93, 1.07) rotate(-2.5deg); }
+  60% { transform: scale(1.05, 0.94) rotate(2deg); }
+  100% { transform: scale(0.97, 1.04) rotate(-1deg); }
+}
+@keyframes flame-glow {
+  from { opacity: 0.7; }
+  to { opacity: 1; }
 }
 
 /* The page can't scroll behind the gate, even before hydration (unlockScroll flips the attribute). */
@@ -331,18 +374,6 @@ html:has(.inv[data-opening='closed']) {
 }
 
 /* ---------- Surfaces ---------- */
-
-.card {
-  background: var(--c-parchment);
-  color: var(--c-ink);
-  --accent: var(--c-gold-ink);
-  --fg-muted: var(--c-sage-ink);
-  border-radius: 6px;
-  padding: 20px;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.55),
-    0 14px 32px -20px var(--shadow);
-}
 
 summary {
   min-height: 44px;

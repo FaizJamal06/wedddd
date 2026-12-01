@@ -7,6 +7,21 @@ import { useId, type CSSProperties } from 'react';
 
 const f = (n: number) => n.toFixed(2);
 export const svgUrl = (svg: string) => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+const pt = (x: number, y: number) => `${f(x)} ${f(y)}`;
+
+/** Ogee arch segments from (l, s) up to the pointed apex (centre, t) and down to (r, s). Follows a moveTo at (l, s). */
+export function ogee(l: number, r: number, t: number, s: number) {
+  const w = r - l;
+  const h = s - t;
+  const cx = (l + r) / 2;
+  return (
+    `C${pt(l, s - h * 0.55)} ${pt(l + w * 0.18, t + h * 0.4)} ${pt(l + w * 0.34, t + h * 0.3)}` +
+    `C${pt(l + w * 0.43, t + h * 0.24)} ${pt(cx - w * 0.03, t + h * 0.12)} ${pt(cx, t)}` +
+    `C${pt(cx + w * 0.03, t + h * 0.12)} ${pt(r - w * 0.43, t + h * 0.24)} ${pt(r - w * 0.34, t + h * 0.3)}` +
+    `C${pt(r - w * 0.18, t + h * 0.4)} ${pt(r, s - h * 0.55)} ${pt(r, s)}`
+  );
+}
+
 
 /* ---------- Monogram (preloader) ---------- */
 
@@ -298,11 +313,19 @@ export function Arches() {
     <svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax meet" aria-hidden>
       <rect y="128" width="1200" height="372" fill="#ecd9b6" />
       <rect y="112" width="1200" height="20" fill="#dcc39a" />
-      {[240, 960].map((x) => (
-        <g key={x} fill="#e3cca3">
-          <path d={`M${x - 46} 114Q${x} 34 ${x + 46} 114Z`} />
-          <rect x={x - 50} y="108" width="100" height="8" fill="#d2b78b" />
-          <path d={`M${x} 52V30`} stroke="#b89b5e" strokeWidth="3" />
+      {[
+        [220, 1],
+        [600, 1.25],
+        [980, 1],
+      ].map(([x, k]) => (
+        <g key={x} fill="#e3cca3" transform={`translate(${x} 112) scale(${k}) translate(${-x} -112)`}>
+          {[-34, -12, 12, 34].map((dx) => (
+            <rect key={dx} x={x + dx - 3} y="70" width="6" height="42" fill="#dcc39a" />
+          ))}
+          <rect x={x - 44} y="62" width="88" height="9" fill="#d2b78b" />
+          <path d={`M${x - 38} 63Q${x} -6 ${x + 38} 63Z`} />
+          <path d={`M${x} 18V2`} stroke="#b89b5e" strokeWidth="3" />
+          <circle cx={x} cy="0" r="4" fill="#c9ad72" />
         </g>
       ))}
       {xs.map((x) => (
@@ -324,12 +347,6 @@ export function Mandap() {
   ];
   return (
     <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMax meet" aria-hidden>
-      <defs>
-        <radialGradient id="diya" r=".5">
-          <stop offset="0" stopColor="#ffe3a3" />
-          <stop offset="1" stopColor="#ffd27a" stopOpacity="0" />
-        </radialGradient>
-      </defs>
       <rect x="60" y="384" width="480" height="36" fill="#e6d0a8" />
       <rect x="92" y="362" width="416" height="24" fill="#f0dfbf" />
       <path d="M108 178Q300 44 492 178Z" fill="#f3e4c6" />
@@ -348,13 +365,6 @@ export function Mandap() {
       ))}
       {[110, 490].map((x) => (
         <path key={x} d={`M${x} 184V300`} stroke="#e8961e" strokeWidth="7" strokeDasharray="0.1 9" strokeLinecap="round" />
-      ))}
-      {[160, 220, 280, 320, 380, 440].map((x) => (
-        <g key={x}>
-          <ellipse cx={x} cy="352" rx="22" ry="16" fill="url(#diya)" />
-          <path d={`M${x - 7} 360Q${x} 368 ${x + 7} 360Z`} fill="#a8642a" />
-          <path d={`M${x} 360C${x - 2.5} 355 ${x - 1} 351 ${x} 348C${x + 1} 351 ${x + 2.5} 355 ${x} 360Z`} fill="#ffcf6b" />
-        </g>
       ))}
     </svg>
   );
@@ -395,6 +405,36 @@ export function Divider({ className }: { className?: string }) {
     <svg className={className} viewBox="0 0 160 16" aria-hidden>
       <path d="M4 8H68M92 8H156" stroke="currentColor" strokeWidth="1" />
       <g dangerouslySetInnerHTML={{ __html: marigold(80, 8, 6.5) }} />
+    </svg>
+  );
+}
+
+/* ---------- Diya ---------- */
+
+/** A clay diya with its flame and glow. The flame flickers in CSS (.diya-flame), only on screen and never under
+ *  reduced motion. 40×48. */
+export function Diya({ className }: { className?: string }) {
+  const id = useId();
+  return (
+    <svg className={`diya ${className ?? ''}`} viewBox="0 0 40 48" overflow="visible" aria-hidden>
+      <defs>
+        <radialGradient id={`${id}g`} r=".5">
+          <stop offset="0" stopColor="#ffd88a" stopOpacity=".75" />
+          <stop offset=".45" stopColor="#ffb55a" stopOpacity=".28" />
+          <stop offset="1" stopColor="#ff9650" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={`${id}f`} x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stopColor="#ff8a2a" />
+          <stop offset=".45" stopColor="#ffd27a" />
+          <stop offset="1" stopColor="#fff6dc" />
+        </linearGradient>
+      </defs>
+      <circle className="diya-glow" cx="20" cy="22" r="22" fill={`url(#${id}g)`} />
+      <path className="diya-flame" d="M20 31C15.6 25 17.4 16 20 8C22.6 16 24.4 25 20 31Z" fill={`url(#${id}f)`} />
+      <path d="M20 30.5c-1.4-2-1-4.4 0-6.6c1 2.2 1.4 4.6 0 6.6z" fill="#fff8e6" />
+      <path d="M3 32Q20 29 37 32Q34 45 20 45Q6 45 3 32Z" fill="#9a4f26" />
+      <path d="M3 32Q20 35.5 37 32" fill="none" stroke="#e7a568" strokeWidth="1.2" />
+      <path d="M8 37.5q12 4 24 0" fill="none" stroke="#f0c48a" strokeWidth="1.1" strokeDasharray=".1 3.2" strokeLinecap="round" />
     </svg>
   );
 }

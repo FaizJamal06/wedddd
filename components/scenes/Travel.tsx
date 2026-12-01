@@ -84,9 +84,7 @@ function Ticket() {
         </div>
       </div>
       </div>
-      <Slot id="deco.stamp" className="tk-stamp">
-        <UdaipurStamp className="tk-stamp" />
-      </Slot>
+      <UdaipurStamp className="tk-stamp" />
       <Slot id="deco.posy" className="posy p-c">
         <Posy kind="travel" className="posy p-c" />
       </Slot>

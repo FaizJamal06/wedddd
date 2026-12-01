@@ -7,7 +7,9 @@
  */
 import { useId } from 'react';
 import type { PaletteKey } from '@/lib/theme';
-import { LATTICE, marigold, svgUrl, TORAN } from './opening';
+import { LATTICE, marigold, ogee, svgUrl, TORAN } from './opening';
+
+export { ogee };
 
 const f = (n: number) => n.toFixed(2);
 const p = (x: number, y: number) => `${f(x)} ${f(y)}`;
@@ -15,19 +17,6 @@ const rad = (deg: number) => (deg * Math.PI) / 180;
 const svg = (attrs: string, body: string) => svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' ${attrs}>${body}</svg>`);
 
 /* ---------- Jharokha arch ---------- */
-
-/** Ogee arch segments from (l, s) up to the pointed apex (centre, t) and down to (r, s). Follows a moveTo at (l, s). */
-export function ogee(l: number, r: number, t: number, s: number) {
-  const w = r - l;
-  const h = s - t;
-  const cx = (l + r) / 2;
-  return (
-    `C${p(l, s - h * 0.55)} ${p(l + w * 0.18, t + h * 0.4)} ${p(l + w * 0.34, t + h * 0.3)}` +
-    `C${p(l + w * 0.43, t + h * 0.24)} ${p(cx - w * 0.03, t + h * 0.12)} ${p(cx, t)}` +
-    `C${p(cx + w * 0.03, t + h * 0.12)} ${p(r - w * 0.43, t + h * 0.24)} ${p(r - w * 0.34, t + h * 0.3)}` +
-    `C${p(r - w * 0.18, t + h * 0.4)} ${p(r, s - h * 0.55)} ${p(r, s)}`
-  );
-}
 
 /** Arch box: 100 wide, ARCH_H tall, springing at ARCH_S. cards.css uses the same numbers in cqw (100cqw = card width). */
 const ARCH_H = 30;
@@ -513,6 +502,49 @@ const PINKED = (() => {
   return `polygon(${[...side([0, 0], [100, 0], [0, 1]), ...side([100, 0], [100, 100], [-1, 0]), ...side([100, 100], [0, 100], [0, -1]), ...side([0, 100], [0, 0], [1, 0])].join(',')})`;
 })();
 
+/** The paisley rule under every section heading (the PaisleyRule drawing, in decorative gold). */
+const PRULE = (() => {
+  const k = (tf: string) => `<g transform='${tf}'><path d='${KALKA}' fill='none' stroke='#A8843F' stroke-width='1.5'/><circle cx='15' cy='26' r='2.4' fill='#A8843F'/></g>`;
+  return svg(
+    "viewBox='0 0 220 28'",
+    `<path d='M8 16H78M142 16H212' stroke='#A8843F' stroke-width='1.1' stroke-linecap='round'/><circle cx='6' cy='16' r='1.5' fill='#A8843F'/><circle cx='214' cy='16' r='1.5' fill='#A8843F'/>${k('translate(83 0) scale(.66)')}${k('translate(137 0) scale(-.66 .66)')}<path d='M110 10l3.4 6-3.4 6-3.4-6z' fill='#A8843F'/>`,
+  );
+})();
+
+/** Gota-patti ribbon as a border-image source (slice 12): gold ribbon, leaf appliqué on the edges, flowers in the corners. */
+const GOTA = (() => {
+  const leaf = (x: number, y: number, a: number) =>
+    `<g transform='translate(${x} ${y}) rotate(${a})'><ellipse rx='4.6' ry='2.2' fill='#f7e6a8' stroke='#9c762a' stroke-width='.5'/><path d='M-3.6 0H3.6' stroke='#b8913f' stroke-width='.5'/></g>`;
+  const flower = (x: number, y: number) =>
+    [45, 135].map((a) => `<ellipse cx='${x}' cy='${y}' rx='4.4' ry='1.9' fill='#f7e6a8' transform='rotate(${a} ${x} ${y})'/>`).join('') + `<circle cx='${x}' cy='${y}' r='1.6' fill='#b3262b'/>`;
+  return svg(
+    "width='36' height='36'",
+    `<path d='M0 0H36V36H0ZM12 12V24H24V12Z' fill-rule='evenodd' fill='#d6b15a'/><path d='M1 1H35V35H1ZM11 11H25V25H11Z' fill='none' stroke='#7a5a1c' stroke-width='.8'/>` +
+      leaf(18, 6, 0) + leaf(18, 30, 0) + leaf(6, 18, 90) + leaf(30, 18, 90) + flower(6, 6) + flower(30, 6) + flower(6, 30) + flower(30, 30),
+  );
+})();
+
+/** A jasmine strand as a border-image source (slice 10): buds strung along each edge, a flower at each corner. */
+const JASMINE = (() => {
+  const bud = (x: number, y: number, a: number) =>
+    `<ellipse cx='${x}' cy='${y}' rx='1.9' ry='3.7' fill='#fbf6ea' stroke='#c9b994' stroke-width='.5' transform='rotate(${a} ${x} ${y})'/>`;
+  const flower = (x: number, y: number) =>
+    [0, 72, 144, 216, 288].map((a) => `<ellipse cx='${x}' cy='${y - 2.4}' rx='1.5' ry='2.6' fill='#fffaf0' stroke='#c9b994' stroke-width='.4' transform='rotate(${a} ${x} ${y})'/>`).join('') +
+    `<circle cx='${x}' cy='${y}' r='1' fill='#e3b765'/>`;
+  return svg(
+    "width='30' height='30'",
+    `<path d='M5 5H25V25H5Z' fill='none' stroke='#6f7f5c' stroke-width='.8'/>` +
+      bud(12.5, 5, -14) + bud(17.5, 5, 14) + bud(12.5, 25, 14) + bud(17.5, 25, -14) + bud(5, 12.5, 76) + bud(5, 17.5, 104) + bud(25, 12.5, 104) + bud(25, 17.5, 76) +
+      flower(5, 5) + flower(25, 5) + flower(5, 25) + flower(25, 25),
+  );
+})();
+
+/** A carved stone rosette in gold line, like the gate's (Save the Date frame corners). */
+const CARVED = svg(
+  "viewBox='-12 -12 24 24'",
+  `<g fill='none' stroke='#d8b778' stroke-width='1'><circle r='10.5'/>${Array.from({ length: 8 }, (_, i) => `<ellipse cy='-6' rx='2' ry='4.2' transform='rotate(${i * 45})'/>`).join('')}</g><circle r='1.8' fill='#d8b778'/>`,
+);
+
 /**
  * Every tile as CSS custom properties: page-wide ones on :root, per-event ones on [data-palette]. Injected once by
  * the root layout. `slots` are the asset files present at build (ASSETS.md); a generated toran replaces the drawn one.
@@ -531,6 +563,10 @@ export function ornamentCss(slots: string[]): string {
       splash: SPLASH,
       lattice: LATTICE,
       pinked: PINKED,
+      prule: PRULE,
+      gota: GOTA,
+      jasmine: JASMINE,
+      carved: CARVED,
     }),
     ...(Object.keys(MOTIF) as PaletteKey[]).map((k) =>
       vars(`[data-palette="${k}"]`, {

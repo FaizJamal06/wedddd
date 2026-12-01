@@ -74,24 +74,44 @@ See ASSETS.md for the details.
 The gate's last 400 ms overlaps the strands' first 400 ms, so they read as one continuous reveal, not two separate ones.
 *Reduced:* strands are absent, the stage is shown at rest, no petals.
 
-### 3 · Names · *joy* · light `dawn`
+### 3 · Names · *joy* · light `dawn` (the richest screen; rebuilt in the names pass)
+**The frame:** the names sit in a carved sandstone jharokha in the gate's stone, lit by dawn (`components/art/names.tsx`): a small chhatri dome, a chhajja eave with dentils, a cusped ogee opening with a beaded moulding and spandrel rosettes, carved pilasters, a sill on five corbels. The opening holds a pale wash of dawn, so the foil names read (checked ≥ 3:1). Four marigold strands hang from the eave and sway a little. Below the sill, the parents' lines sit on a small embossed ivory plaque with two brass rivets.
+**Depth:** distant chhatris on the arches (back), the mandap (mid), the flower corners (front). They drift with device tilt on phones (`deviceorientation`; iOS permission is asked inside the gate tap) and with the mouse on desktop: back ±8px, mid ±14px, front ±26px, eased (quickTo, 0.9 s). The names never move. Where tilt is refused or missing, the scroll parallax (back 0.4×, front −0.3×) is the depth.
+**Ambient life:** marigold and rose petals drift (14, 6 on the low tier); dust motes rise through the dawn shafts (10, 5 low); six diyas flicker on the mandap steps (halos still on the low tier). All of it runs only while the stage is on screen.
+
 | t (ms) | What | Ease |
 |---|---|---|
-| 2900 | Scroll unlocks | — |
-| 2900 → 3300 | Marigold divider draws from its centre | `ink` |
+| 1400 | The stage wakes: diyas, motes, rays and the strands' sway start | — |
+| 2900 | Scroll unlocks; the scroll-out triggers are built in the same beat | — |
 | 3000 → 3600 | "We're getting married" (label style) rises 8px and fades in | `settle` |
 | 3300 → 4150 | **Aarav** writes: a soft mask travels along the baseline in writing direction, ~110 ms per letter (scaled by letter width) plus a 40 ms pause at each join. A gold nib glint rides the mask edge and the foil fill is already in place. | `ink` per letter |
+| 4000 → 4900 | A gold paisley flourish draws itself around the joiner; its dots appear at 4600 | `ink` |
 | 4100 → 4400 | The joiner (`&`, or `و` in Arabic) fades in | `settle` |
 | 4200 → 5100 | **Meera** writes | `ink` per letter |
-| 4700 → 5300 | Parents' lines settle (y 6 → 0), 120 ms stagger | `settle` |
-| 5200 → 5800 | Foil specular sweep across both names, once | `power2.inOut` |
-| 5600 → | "Scroll" cue breathes on a 2400 ms loop (opacity 0.5 → 1, y 0 → 6), hidden after the first scroll | `fabric` |
+| 4700 → 5300 | The parents' plaque rises 8px and fades in | `settle` |
+| 4750 → 5550 | The filigree divider under the names draws from both ends; its lotus bud appears at 5200 | `ink` |
+| **5100 → 6500** | **Payoff:** one shimmer sweeps across both names (900 ms, 120 ms apart), the window strands throw a small petal burst (5 each, 2 low), the light lifts (sun glow 0.8 → 1 and scale 1.06, a warm wash fades up) | `power2` |
+| 5600 → | "Scroll" cue breathes on a 2400 ms loop, hidden after the first scroll | `fabric` |
+| 6000 → 13000 | One pair of rose-ringed parakeets crosses the sky above the window, once (mirrored in RTL), wings flapping | linear |
 
 **How the writing works for any name:** the name is never split into spans, since splitting breaks Pinyon's joins, Arabic joining, Devanagari conjuncts and Tamil clusters.
 Grapheme boundaries come from `Intl.Segmenter` and their x-positions from `Range.getClientRects`. Those positions become keyframes for a `mask-image` gradient's position, so the per-letter rhythm comes from the measured letters, whatever the name is.
 Direction follows `dir`, so Arabic names write right → left. The total duration scales with the letter count, clamped to 850–1300 ms per name (first build: 600–1100 ms, which made a five-letter name rush). Positions are re-measured after `document.fonts.ready` and on language change.
 
 **Tap to names done: about 5.1 s** (reference: about 7.0 s).
+*Reduced:* everything is drawn and visible at once: the flourish, filigree and plaque are there, no petals, motes, birds, sway, flicker or tilt.
+
+### Measured, names pass (390×844 mobile emulation, headless Chromium on this machine, fps / worst frame)
+| Segment | Normal | CPU 4× (high tier) | CPU 4× (low tier) | Previous build, CPU 4× |
+|---|---|---|---|---|
+| Gate (tap → 2.1 s) | 60 / 33 ms | 39 / 150 ms | 42 / 83 ms | 32–34 / 200 ms |
+| Curtain (2.1 → 3.3 s) | 60 / 17 ms | 34–35 / 67 ms | 39 / 84 ms | 34–36 / 83 ms |
+| Names writing (3.3 → 6.5 s) | 60 / 17 ms | 30–36 / 100–167 ms | 38 / 133 ms | 23 / 617 ms |
+| Payoff + birds (6.5 → 9.5 s) | 60 / 17 ms | 38–40 / 67–83 ms | 46 / 50 ms | 37–38 / 83 ms |
+| Idle on the names | 60 / 17 ms | 41–43 / 50 ms | 44 / 50 ms | 28–36 / 67 ms |
+| First scroll (700px in 1.6 s) | 60 / 17 ms | 24–27 / 83 ms | 32 / 67 ms | 17–19 / 100 ms |
+
+The 4× target of 60 fps is not met on this machine: the previous, plainer names screen also measures 23–38 fps here today (it measured 55 in step 4, when this machine was faster). The new scene is level or better in every segment. Two fixes made the difference: off-screen sections no longer paint (`content-visibility: auto`), and the scroll unlock no longer runs a full ScrollTrigger refresh on touch devices (that was the 617 ms frame).
 
 ### Measured (step 4 build, 390×844 mobile emulation, headless Chromium, ms from tap)
 | Beat | Planned | Normal | CPU 4× |
@@ -158,22 +178,22 @@ The first build swapped tokens on the root, which restyled all ~700 elements on 
 - Webview safety: `ignoreMobileResize`, `svh`, `anticipatePin`. Moving parts get `will-change` only while the story is pinned. **Still needs your phone and WhatsApp test.**
 - *Reduced:* no pin. Polaroids stack vertically with all text visible.
 
-### 6 · Save the Date (built)
-- A letterpress card under gold foil (gradient, sparkle, hairline border), drawn on canvas once the fonts are in. Under the foil are the weekday, the date and the city, all from the main event.
-- The embossed monogram is a separate layer over the foil and fades out on the first scratch stroke, so it never sits over the revealed date.
-- Pointer scratching (mouse, touch, pen), 28px brush, `touch-action: none` on the card only.
-  Coverage is marked on a 24×24 grid straight from the brush path, which is cheaper than reading pixels back.
-- **At 60%:** confetti bursts at the card. canvas-confetti (4KB) is imported only now; 80 particles, 40 on low tier, none under reduced motion. Then `vibrate(30)`; the foil fades (400 ms); the date settles (1.04 → 1, `play`); the hint and Reveal fade.
-- No calendar buttons (removed in the card design pass, with the .ics code): the scene is the scratch reveal and the confetti.
-- The **Reveal the date** text button runs the same sequence, and moves focus to the revealed date when triggered from the keyboard.
-- *Reduced:* the foil fades, no settle, no confetti.
+### 6 · Save the Date (built; redesigned in the closing design pass)
+- A heavy ivory card in a carved sandstone frame like the gate (jaali relief, gold-inlaid bevel, carved rosettes), a marigold swag with end tassels across the top.
+- The foil is painted on canvas once the fonts are in: a brushed metallic gradient, an embossed jaali (light edge up-left, shadow down-right), a highlight and a double hairline. The embossed medallion + "A · M" and a sheen that sweeps every 4.6 s (only while on screen) are separate layers; both fade on the first stroke.
+- Under it, a letterpress date: weekday label, the day in large display, the month in italic display, year · city small. All from the main event.
+- Pointer scratching (mouse, touch, pen), 28px brush, `touch-action: none` on the card only; coverage on a 24×24 grid from the brush path.
+- **At 60%:** marigold and rose petals burst from the card (canvas-confetti with `shapeFromPath` petals, imported only now; 80 petals, 40 on low tier, none under reduced motion), `vibrate(30)`, the foil fades (400 ms), the date settles (1.04 → 1, `play`).
+- **Reveal the date** runs the same sequence and moves keyboard focus to the date.
+- *Reduced:* the foil fades, no settle, no petals, no sheen.
 
-### 7 · Countdown (built)
-- Days, hours, minutes and seconds to the main event (ISO time with offset, so no timezone maths). Split-flap cards: the old top half folds down (280 ms, `power2.in`), then the new bottom half folds in (280 ms, `power2.out`). A card flips **only when its own digit changes**.
-- The clock ticks only while the scene is on screen and the tab is visible, landing just after each second. The first sync from the server's 00s doesn't flip every card.
-- Days grow to 3 digits when needed, and card width adapts so 9 digits still fit 390px. Numbers read left to right in every language.
-- Screen readers get a polite summary that changes once a minute ("81 days, 20 hours and 16 minutes to go"). After the date: "Today we celebrate", then "Thank you for celebrating with us".
-- *Reduced:* digits change in place.
+### 7 · Countdown (built; redesigned in the closing design pass)
+- A carved wooden departure board under the card arch, sized in `cqw` (panel 100 × 74): a carved jaali in the arch, a brass destination plate (main event · city), brass-bezelled ivory split-flap tiles with hinge pins and brass label plates on a dark board, a sill with two diyas.
+- Flips as before: the old top half folds down (280 ms, `power2.in`), the new bottom half folds in (280 ms, `power2.out`); a card flips only when its own digit changes; the clock ticks only while on screen and the tab is visible.
+- **Progress arc:** a gold line up the left side, over the arch, down the right, filled from `saveTheDate.sentOn` to the day (2 s ease the first time the panel is seen).
+- **The line under it** changes with the days left: ≥ 60 "Plenty of time to plan your outfits." · ≥ 30 "The marigolds are on order." · ≥ 8 "Only a few weeks now. Time to pack!" · ≥ 2 "Just a few sleeps to go." · else "Almost time. See you very soon!" (all four languages, TRANSLATIONS.md).
+- Diyas flicker (CSS transform/opacity) only while on screen. Screen readers get the once-a-minute summary. After the date: "Today we celebrate", then "Thank you for celebrating with us", on the board.
+- *Reduced:* digits change in place, diyas still, the arc is drawn without easing.
 
 ### Measured, scenes 4–7 (390×844 mobile emulation, scripted scroll; frame rate per segment)
 | Segment | Normal | CPU 4× | Reduced motion |
@@ -195,10 +215,11 @@ The first build swapped tokens on the root, which restyled all ~700 elements on 
 - The tap-to-expand sheet is dropped: with everything on the card it would only repeat it. Maps live in scene 9.
 - *Reduced:* drawn and still; no glints.
 
-### 9 · Venue
-- An illustrated map card (SVG: lake, old city, roads, three landmarks, all placeholder art). The route from the airport to the venue draws as the scene scrolls (DrawSVG, scrub), with a small marker riding it (MotionPath).
-- **Open in Google Maps** uses `https://www.google.com/maps/search/?api=1&query={lat},{lng}`. **Show live map** swaps the illustration for the iframe on tap only.
-- *Reduced:* the route is fully drawn and the marker sits at the venue.
+### 9 · Venue (built in the closing design pass)
+- An ivory map card (double gold rule, paisley corners) with an illustrated placeholder map: hills, the lake with its island palace, the old city, roads, a compass and the airport.
+- The route from the airport draws as the map scrolls through (strokeDashoffset, scrub 0.6) and the venue's chhatri pin lands at its end (`back.out`).
+- Venue name and address, then **Open in Google Maps** (`https://www.google.com/maps/search/?api=1&query={lat},{lng}`, 50px tall). The live-map iframe is left out: the link does the job without a third-party embed.
+- *Reduced:* the route is drawn and the pin is in place.
 
 ### 10 · Travel, Stay & FAQ (built)
 - **Getting there:** the shuttle as an ivory boarding pass: gold rule, *Boarding pass* in the names' script face, from → to on a dotted route, dates, hours, pickup point, and a perforated stub (notches, dashed tear line, faint jaali) with who it admits and a barcode. The Udaipur postage stamp is pinned to the corner. Fields come from `travel.shuttle`.
@@ -208,31 +229,35 @@ The first build swapped tokens on the root, which restyled all ~700 elements on 
 - Reveal, once: the stamp lands, the key tag swings (elastic), the posies bloom. Light: dusk; text outside the paper keeps its flip halo.
 - *Reduced:* still; the FAQ snaps open.
 
-### 11 · Blessings
-- Two or three gracious lines ("Your presence is the gift…"), an optional registry or UPI slot (hidden if empty in content), and 3 seed blessings in script-free italic.
-- Hero motion: a single diya flame flickers (CSS, paused off-screen).
+### 11 · Blessings (built in the closing design pass)
+- A red-and-gold shagun envelope with gota-patti trim and the gate's wax seal. Once, at 72% of the viewport: the seal lifts (350 ms), the flap opens (rotateX 0 → 180°, 800 ms, behind the card past 90°), the card rises out (yPercent 88 → 0, 1.1 s).
+- The card: the intro message framed by a jasmine strand, the monogram. Below: a brass kalash between two flickering diyas, then the three seed blessings in italic.
+- The registry slot stays hidden while `registryUrl` is empty.
+- *Reduced:* the envelope is open and the card out; diyas still.
 
-### 12 · RSVP
-- Fields: name, attending (a checkbox chip per event, from content), guest count (number input with − and + buttons), dietary needs (chips + text), message. Errors appear inline under each field.
-- **On submit**, after validation passes and while the request is in flight:
+### 12 · RSVP (built in the closing design pass)
+- An ivory card with jaali corners. Fields: name (prefilled from the guest page or `?to=`), reply (Joyfully accepts / Regretfully declines), then if accepting: a chip per invited event (all on by default), guests including you (− / + brass buttons, 1–`rsvp.maxParty`), dietary chips (`rsvp.diets`) + free text; a note on ruled lines; **Seal & send**. Letterpress lines, never default boxes; every target ≥ 44px.
+- Errors appear inline under each field (`aria-invalid`, `aria-describedby`), focus moves to the first one, and each clears as soon as its field is edited.
+- **On submit**, while the request is in flight (lib/rsvp.ts):
 
 | t (ms) | What |
 |---|---|
-| 0 → 300 | The long form crossfades into a compact **letter card** (name + chosen events). Folding a tall form would look wrong. |
-| 300 → 1000 | The letter folds in thirds: bottom panel rotateX −180° then top panel +180° (`heavy`) |
-| 1000 → 1400 | It slides down into an envelope. The flap closes (rotateX, 300 ms). |
-| 1400 → 1650 | **Wax seal stamps**: scale 1.6 → 1, `power4.in`, with a 2px shake and SFX `stamp` |
-| — | **Only after a 2xx response:** the envelope flies off (x 120vw, y −40vh, rotate 12°, 900 ms `power2.in`). Then: "Received with love, {name}." |
-| error | The envelope unfolds back to the form with the values kept and an error message ("Couldn't send. Try again."). Success is never faked. |
+| 0 → 300 | The form fades; a compact letter card (name, reply, events × party) appears in a stage that sticks in view over it |
+| 300 → 1000 | The letter folds in thirds: bottom panel up, then top panel down (3D, paper backs) |
+| 1000 → 1400 | It drops into the envelope |
+| 1400 → 1700 | The flap closes (over the pocket past 90°) |
+| 1620 → 1870 | The wax seal stamps (scale 1.6 → 1, `power4.in`), then a 2px shake |
+| after a confirmed send | The envelope flies off (x 120vw, y −40vh, rotate 12°, 900 ms `power2.in`; mirrored in RTL), then "Received with love, {name}." gets focus |
+| on failure | The fold reverses back to the form, values kept; "Couldn't send. Try again." gets focus |
 
-- Adapter: `rsvp.kind = 'sheets' | 'formspree' | 'mock'` in content. `mock` saves to localStorage so the demo works offline.
-- *Reduced:* the form crossfades into the confirmation.
+- Adapter: `rsvp.kind = 'mock' | 'sheets' | 'formspree'`; `mock` saves to localStorage, so the demo works offline. Success is never faked: a blocked localStorage or a non-2xx reply is a failure.
+- *Reduced:* no fold; the form stays put (inert, "Sealing your reply…" announced) and is replaced by the confirmation, or comes back with the error.
 
-### 13 · Finale · night
-- 10–18 lanterns rise on canvas (8–14 s each, slight sway, warm glow sprites; half on the low tier). A soft firework blooms at most every 3 s with 40 sparks. All of it pauses off-screen or when the tab is hidden.
-- "We can't wait to celebrate with you." in display type, the monogram in foil (one sweep), and **Share** (`navigator.share` with title, text and URL; fallback `https://wa.me/?text=…`).
-- The vines here are fully grown and every bloom is open. This is the payoff of the garden arc.
-- *Reduced:* a static night sky with a few lanterns at rest.
+### 13 · Finale (built in the closing design pass)
+- Sky lanterns rise on one canvas across the whole section: 14 (7 on the low tier), each with its own depth (size, speed 8–12 s, brightness) and sway, a fixed scatter so every load looks composed. The canvas runs only while on screen and the tab is visible.
+- The closing line hangs under a toran with a marigold ladi down each side, the monogram in foil below, then **Share the invitation** (`navigator.share` with the main page URL, never the guest's own link; fallback `https://wa.me/?text=…`).
+- The fireworks from the first plan are left out: the lanterns carry the ending.
+- *Reduced:* one still frame of lanterns.
 
 ---
 

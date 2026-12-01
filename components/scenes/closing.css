@@ -1,0 +1,728 @@
+/* Scenes 9 and 11–13: venue map card, shagun envelope, RSVP card + fold, finale (STORYBOARD.md, DESIGN.md §6b).
+   Tiles (--jasmine, --gota, --lattice, --toran, --strand …) come from ornamentCss() / strandVars.
+   Animated properties: transform, opacity, clip-path only. */
+
+/* the printed ivory panel with a double gold rule, shared by the map card, the RSVP card and its thank-you */
+.vn-card,
+.rs-form,
+.rs-thanks {
+  --accent: #6e4306;
+  --gold: #a8843f;
+  position: relative;
+  color: #2a2f25;
+  background: url('/assets/grain-a.png'), #fcf5e2;
+  box-shadow:
+    inset 0 0 0 6px #fcf5e2,
+    inset 0 0 0 7px var(--gold),
+    inset 0 0 0 10px #fcf5e2,
+    inset 0 0 0 11px var(--gold),
+    0 12px 22px rgb(60 30 5 / 0.22);
+}
+:is(.vn-card, .rs-form, .rs-thanks) :focus-visible {
+  outline: 2px solid #6e4306;
+  outline-offset: 3px;
+}
+
+/* ================= Scene 9 · venue ================= */
+
+.vn {
+  display: grid;
+  gap: 22px;
+}
+.vn h2 {
+  margin: 0;
+}
+.vn-card {
+  padding: 20px 20px 30px;
+  text-align: center;
+}
+.vn-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  background: #f5ead0;
+  box-shadow: inset 0 0 0 1px rgb(168 132 63 / 0.5);
+}
+.vn-route-bed {
+  fill: none;
+  stroke: rgb(158 34 25 / 0.2);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 3 4;
+}
+.vn-route {
+  fill: none;
+  stroke: #9e2219;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1; /* drawn: GSAP scrubs the offset 1 → 0 as the map scrolls through */
+}
+.vn-corner {
+  position: absolute;
+  bottom: 3px;
+  width: 58px;
+  color: var(--gold);
+  pointer-events: none;
+}
+.vn-corner-l {
+  left: 3px;
+}
+.vn-corner-r {
+  right: 3px;
+  scale: -1 1;
+}
+.vn-name {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  margin: 18px 0 2px;
+  font-size: 1.45rem;
+  font-weight: 430;
+  line-height: 1.2;
+  color: #5e3a06;
+}
+.vn-name svg {
+  width: 26px;
+  height: 26px;
+}
+.vn-addr {
+  max-width: 30ch;
+  margin: 0 auto 16px;
+  color: #55462a;
+}
+.vn-open,
+.rs-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 25px;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  color: #fdf6e4;
+  background: radial-gradient(120% 160% at 30% 15%, #9c3324, #6e1c14 70%);
+  box-shadow:
+    inset 0 0 0 1px #4e120c,
+    inset 0 0 0 3px rgb(217 180 92 / 0.55),
+    0 6px 14px -6px rgb(90 20 10 / 0.6);
+  cursor: pointer;
+}
+:is(.vn-open, .rs-send):active {
+  transform: scale(0.98);
+}
+
+/* ================= Shagun envelope (Blessings opens it, RSVP seals it) ================= */
+
+.env {
+  position: relative;
+  isolation: isolate; /* back (0) · the card (1) · pocket front (2) · flap (3) · seal (4) all stack in here */
+  display: grid;
+  width: min(100%, 360px);
+  margin-inline: auto;
+  clip-path: inset(-80% -40px 0 -40px); /* a card tucked into the envelope never shows below it */
+}
+.env-body {
+  position: relative; /* no z-index or transform: its children stack with the card */
+  aspect-ratio: 320 / 200;
+}
+.env-back {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 3px;
+  background: var(--lattice) center / 18px 18px, linear-gradient(#4a0c0c, #6a1212);
+  background-blend-mode: soft-light, normal;
+}
+.env-pocket {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.env-flap {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 62%;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+}
+.env-flap-f,
+.env-flap-b {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+.env-flap-b {
+  /* the lining, seen once the flap is up; drawn tip-up so that after both flips it matches the front */
+  transform: rotateX(180deg);
+  clip-path: polygon(0 100%, 100% 100%, 54% 9%, 50% 2%, 46% 9%);
+  background: var(--lattice) center / 15px 15px, linear-gradient(#e6cf98, #f6e8c4);
+}
+.env-seal {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 58%;
+  width: 19%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+.env-seal svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.env-seal .seal-mono {
+  font-size: 30px;
+  font-family: var(--stack-body);
+  font-weight: 600;
+}
+.env[data-open] .env-flap {
+  z-index: 0;
+  transform: perspective(900px) rotateX(180deg);
+}
+.env[data-open] .env-seal {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ================= Scene 11 · blessings ================= */
+
+.bl {
+  display: grid;
+  justify-items: center;
+  gap: 26px;
+  text-align: center;
+}
+.bl h2 {
+  margin: 0;
+}
+.bl-env {
+  margin-top: 6px;
+}
+.bl-card {
+  position: relative;
+  z-index: 1;
+  margin: 0 6% -19%; /* its foot stays tucked into the pocket */
+  padding: 38px 30px calc(19% + 28px);
+  color: #2a2f25;
+  background: url('/assets/grain-a.png'), linear-gradient(#fdf8ec, #f6ecd4);
+  box-shadow: 0 -2px 10px rgb(60 20 0 / 0.25);
+}
+.bl-card::before {
+  /* the jasmine strand framing the message */
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 10px solid transparent;
+  border-image: var(--jasmine) 10 round;
+  pointer-events: none;
+}
+.bl-intro {
+  margin: 0 auto;
+  max-width: 30ch;
+  font-size: 18px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.inv:is(:lang(hi), :lang(ta)) .bl-intro {
+  font-size: 18px;
+  line-height: 1.75;
+}
+.inv:lang(ar) .bl-intro {
+  font-size: 20px;
+  line-height: 1.8;
+}
+.bl-mono {
+  margin: 12px 0 0;
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+  color: #7a5f2a;
+}
+.bl-shrine {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+}
+.bl-kalash {
+  width: 104px;
+  height: auto;
+}
+.bl-shrine .diya {
+  width: 40px;
+  height: auto;
+  margin-bottom: 2px;
+}
+.bl-seeds {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bl-seeds li {
+  margin-inline: auto;
+  font-style: italic;
+  color: var(--fg-muted);
+}
+.bl-seeds li::before {
+  content: '';
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: 0 auto 4px;
+  background: var(--carved) center / contain no-repeat;
+}
+
+/* ================= Scene 12 · RSVP ================= */
+
+.rs {
+  display: grid;
+  gap: 22px;
+}
+.rs h2 {
+  margin: 0;
+}
+.rs-cell {
+  display: grid;
+}
+.rs-cell > * {
+  grid-area: 1 / 1; /* the fold stage sits over the fading form, so nothing below moves */
+}
+.rs-form {
+  padding: 40px 24px 70px; /* the send button clears the bottom jaali corners */
+}
+.rs-jc {
+  position: absolute;
+  width: 50px;
+  opacity: 0.85;
+  pointer-events: none;
+}
+.rs-jc-tl { top: 11px; left: 11px; }
+.rs-jc-tr { top: 11px; right: 11px; scale: -1 1; }
+.rs-jc-bl { bottom: 11px; left: 11px; scale: 1 -1; }
+.rs-jc-br { bottom: 11px; right: 11px; scale: -1 -1; }
+.rs-by {
+  margin: 0 40px 24px;
+  text-align: center;
+}
+.rs-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0 0 24px;
+  padding: 0;
+  border: 0;
+}
+.rs-field legend {
+  margin-bottom: 8px;
+  padding: 0;
+}
+/* letterpress lines: a dark rule pressed into the paper, a light edge under it */
+.rs-line,
+.rs-lines,
+.rs-count input {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  color: #2a2f25;
+}
+.rs-line {
+  min-height: 48px;
+  padding: 10px 2px 6px;
+  font-size: 19px;
+  line-height: 1.4;
+  box-shadow:
+    0 1px 0 #6e5a3a,
+    0 2px 0 #fffaf0;
+}
+.rs-line:focus {
+  box-shadow:
+    0 2px 0 #6e4306,
+    0 3px 0 #fffaf0;
+}
+.rs-line[aria-invalid='true'] {
+  box-shadow:
+    0 2px 0 #9a2a1f,
+    0 3px 0 #fffaf0;
+}
+.rs-lines {
+  display: block;
+  min-height: 108px;
+  padding: 4px 2px 0;
+  font-size: 18px;
+  line-height: 32px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: repeating-linear-gradient(transparent 0 31px, #b5a17a 31px 32px) local;
+  background-position: 0 4px;
+}
+.rs-sub {
+  margin-top: 14px;
+  font-size: 15px;
+  color: #55462a;
+}
+/* choices: the input covers its label, so the whole chip is the tap target */
+.rs-opt,
+.rs-chip {
+  position: relative;
+  display: flex;
+}
+.rs-opt input,
+.rs-chip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+:is(.rs-opt, .rs-chip) input:focus-visible + span {
+  outline: 2px solid #6e4306;
+  outline-offset: 2px;
+}
+.rs-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.rs-opt span {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 58px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 17px;
+  line-height: 1.25;
+  text-align: center;
+  background: #fffaf0;
+  box-shadow: inset 0 0 0 1px #b39a68;
+}
+.rs-opt input:checked + span {
+  color: #fdf6e4;
+  background: #7a2a1f;
+  box-shadow:
+    inset 0 0 0 1px #4e120c,
+    inset 0 0 0 3px #d9b45c;
+}
+.rs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rs-chip span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 16px 4px 12px;
+  border-radius: 22px;
+  font-size: 16px;
+  line-height: 1.3;
+  background: #fffaf0;
+  box-shadow: inset 0 0 0 1px #b39a68;
+}
+.rs-chip span::before {
+  content: '';
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.4px #a8843f;
+}
+.rs-chip input:checked + span {
+  background: #f6e3b4;
+  box-shadow: inset 0 0 0 1.5px #8a6420;
+}
+.rs-chip input:checked + span::before {
+  /* a marigold bud */
+  background: radial-gradient(circle, #b8661a 0 22%, #f6b847 24% 48%, #d47f17 50% 100%);
+  box-shadow: none;
+}
+.rs-count {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.rs-count button {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 24px;
+  line-height: 1;
+  color: #2e2108;
+  background: radial-gradient(circle at 35% 30%, #f6e3a4, #c9a352 60%, #a07a32);
+  box-shadow:
+    inset 0 0 0 1px #6e5524,
+    0 2px 3px rgb(80 50 10 / 0.3);
+  cursor: pointer;
+}
+.rs-count button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.rs-count button:focus-visible {
+  outline: 2px solid #6e4306;
+  outline-offset: 3px;
+}
+.rs-count input {
+  width: 3ch;
+  min-height: 44px;
+  font-size: 26px;
+  text-align: center;
+  box-shadow:
+    0 1px 0 #6e5a3a,
+    0 2px 0 #fffaf0;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.rs-count input::-webkit-inner-spin-button,
+.rs-count input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.rs-err {
+  margin: 2px 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #9a2a1f;
+}
+.rs-failed {
+  margin: 0 0 14px;
+  text-align: center;
+  font-weight: 600;
+}
+.rs-send {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 4px;
+  font-size: 18px;
+}
+
+/* the fold stage: sticks in view over the fading form while the letter folds and goes into the envelope */
+.rs-stage {
+  position: sticky;
+  top: 12svh;
+  align-self: start;
+  justify-self: center;
+  width: min(100%, 340px);
+  padding-top: 8px;
+  pointer-events: none;
+}
+.rs-env {
+  width: 100%;
+}
+.rs-letter {
+  position: relative;
+  z-index: 1;
+  height: 210px;
+  margin: 0 7% 24px;
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+.rs-third {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.rs-fold-t {
+  transform-origin: 50% 33.333%;
+}
+.rs-fold-b {
+  transform-origin: 50% 66.667%;
+}
+.rs-face,
+.rs-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  background: url('/assets/grain-a.png'), #fdf7ea;
+}
+.rs-fold-t > * {
+  clip-path: inset(0 0 66.667% 0);
+}
+.rs-mid > * {
+  clip-path: inset(33.333% 0 33.333% 0);
+}
+.rs-fold-b > * {
+  clip-path: inset(66.667% 0 0 0);
+}
+/* each back turns about its own third, so the fold carries it face-up onto the middle */
+.rs-back {
+  background: #efe2c4;
+  transform: rotateX(180deg);
+}
+.rs-fold-t .rs-back {
+  transform-origin: 50% 16.667%;
+}
+.rs-fold-b .rs-back {
+  transform-origin: 50% 83.333%;
+}
+.rs-lbody {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  align-items: center;
+  padding: 0 18px;
+  text-align: center;
+  color: #2a2f25;
+  box-shadow:
+    inset 0 0 0 7px #fdf7ea,
+    inset 0 0 0 8px #a8843f;
+}
+.rs-lbody p {
+  margin: 0;
+}
+.rs-l-name {
+  font-size: 24px;
+  font-style: italic;
+  line-height: 1.2;
+}
+.rs-l-reply {
+  font-size: 18px;
+  font-weight: 600;
+  color: #7a2a1f;
+}
+.rs-l-events {
+  font-size: 14px;
+  line-height: 1.35;
+  color: #55462a;
+}
+.rs-thanks {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 44px 28px 40px;
+  text-align: center;
+}
+.rs-thanks:focus {
+  outline: none;
+}
+.rs-thanks-seal {
+  width: 64px;
+}
+.rs-thanks-line {
+  max-width: 22ch;
+  margin: 0;
+  font-size: clamp(1.5rem, 6.4vw, 1.9rem);
+  font-style: italic;
+  line-height: 1.3;
+  color: #6b1f17;
+}
+
+/* ================= Scene 13 · finale ================= */
+
+#finale::before {
+  display: none; /* the finale's toran frames its line instead of hanging from the section top */
+}
+.fin {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 30px;
+  min-height: min(74svh, 620px);
+  text-align: center;
+}
+.fin-sky {
+  /* .stage and .fin are unpositioned, so this spans the whole section, edge to edge */
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.fin-frame {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 420px);
+  padding: 78px 44px 34px;
+}
+.fin-frame::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -6px;
+  right: -6px;
+  height: 52px;
+  background: var(--toran) center top / auto 52px round no-repeat;
+  filter: drop-shadow(0 4px 3px rgb(0 0 0 / 0.45));
+}
+.fin-ladi {
+  position: absolute;
+  top: 28px;
+  bottom: 30px;
+  width: 24px;
+  background: var(--strand) repeat-y 50% 0 / 24px 30px;
+}
+.fin-ladi::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -12px;
+  width: 24px;
+  height: 24px;
+  background: var(--tassel) center / contain no-repeat;
+}
+.fin-ladi-l {
+  left: 2px;
+}
+.fin-ladi-r {
+  right: 2px;
+}
+.fin-line {
+  margin: 0;
+  text-shadow:
+    0 0 0.5em #0e1424,
+    0 0 0.15em #0e1424; /* lanterns drift behind the line; the night stays around the letters */
+}
+.fin-mono {
+  margin: 18px 0 0;
+  font-size: 2.4rem;
+  letter-spacing: 0.06em;
+  color: transparent;
+  background: linear-gradient(100deg, #8a6a2e, #f1e2b0 40%, #c9a352 55%, #f6e7b8 70%, #8a6a2e);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.fin-share {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 26px;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  color: #2e2108;
+  background: linear-gradient(#f0d58e, #c9a352 50%, #b8913f 55%, #e2c47a);
+  box-shadow:
+    inset 0 0 0 1px #6e5524,
+    0 6px 16px -6px rgb(0 0 0 / 0.6);
+  cursor: pointer;
+}

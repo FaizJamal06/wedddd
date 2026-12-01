@@ -13,11 +13,10 @@ import { Divider, scallop } from '../art/opening';
 import { ArchRule, IconTime, IconVenue, PaisleyCorner, Posy } from '../art/ornaments';
 import { Slot } from '../env';
 import { useLang } from '../lang';
-import type { SceneProps } from './placeholders';
+import type { SceneProps } from './props';
 import './cards.css';
 
 const RING = scallop(50, 50, 46, 26, 3.6);
-const NIGHT = new Set(['sangeet', 'reception']);
 const MIRRORS = new Set(['mehendi', 'sangeet']);
 
 /** A glint at a spot on the card (cqw), with its own delay so they never flash together. */
@@ -58,7 +57,7 @@ function EventCard({ e, flip }: { e: WeddingEvent; flip: boolean }) {
   const mirrors = MIRRORS.has(e.palette);
   const stars = e.palette === 'reception';
   const posy = (pos: string) => (
-    <Slot id={NIGHT.has(e.palette) ? 'deco.posy-night' : 'deco.posy'} className={`posy ${pos}`}>
+    <Slot id="deco.posy" className={`posy ${pos}`}>
       <Posy kind={e.palette} className={`posy ${pos}`} />
     </Slot>
   );
