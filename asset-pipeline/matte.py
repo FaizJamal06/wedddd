@@ -16,14 +16,14 @@ def triangulate_matte(
     white_path: str | Path,
     black_path: str | Path,
     *,
-    alpha_floor: float = 0.02,
-    alpha_ceil: float = 0.985,
+    alpha_floor: float = 0.08,
+    alpha_ceil: float = 0.90,
     gamma: float = 1.0,
 ) -> Image.Image:
     """Compute an RGBA master from paired white-bg and black-bg renders.
 
-    Uses triangulation matting: alpha = 1 - mean(W - B) / 255.
-    Unpremultiplies foreground colour from both B and W estimates to reduce compression noise.
+    Calibrates against the 95th-percentile (W - B) luminance span so textured off-white
+    paper (~245) in the white pass doesn't leave a translucent veil in empty areas.
     """
     w_img = Image.open(white_path).convert("RGB")
     b_img = Image.open(black_path).convert("RGB")
@@ -33,10 +33,10 @@ def triangulate_matte(
     w = np.asarray(w_img, dtype=np.float32)
     b = np.asarray(b_img, dtype=np.float32)
 
-    # Luminance-weighted difference preserves coloured translucent pixels better than single-channel
     diff = w - b
-    lum_diff = (0.2126 * diff[..., 0] + 0.7152 * diff[..., 1] + 0.0722 * diff[..., 2]) / 255.0
-    alpha = np.clip(1.0 - lum_diff, 0.0, 1.0)
+    lum_diff = 0.2126 * diff[..., 0] + 0.7152 * diff[..., 1] + 0.0722 * diff[..., 2]
+    bg_span = max(float(np.percentile(lum_diff, 95)), 215.0)
+    alpha = np.clip(1.0 - lum_diff / bg_span, 0.0, 1.0)
 
     if gamma != 1.0:
         alpha = np.power(alpha, gamma)
@@ -44,9 +44,18 @@ def triangulate_matte(
     alpha[alpha < alpha_floor] = 0.0
     alpha[alpha > alpha_ceil] = 1.0
 
+    # Estimate actual white-bg RGB from background mask
+    bg_mask = alpha == 0.0
+    if np.any(bg_mask):
+        bg_w_rgb = np.median(w[bg_mask], axis=0)
+        bg_b_rgb = np.median(b[bg_mask], axis=0)
+    else:
+        bg_w_rgb = np.array([250.0, 250.0, 250.0], dtype=np.float32)
+        bg_b_rgb = np.array([0.0, 0.0, 0.0], dtype=np.float32)
+
     safe_a = np.where(alpha > 0.005, alpha, 1.0)[..., None]
-    fg_from_b = b / safe_a
-    fg_from_w = (w - 255.0 * (1.0 - alpha[..., None])) / safe_a
+    fg_from_b = (b - bg_b_rgb * (1.0 - alpha[..., None])) / safe_a
+    fg_from_w = (w - bg_w_rgb * (1.0 - alpha[..., None])) / safe_a
     fg = np.clip(0.5 * (fg_from_b + fg_from_w), 0.0, 255.0)
 
     # Zero RGB where fully transparent so WebP doesn't encode invisible chroma noise
@@ -76,14 +85,30 @@ def save_master_and_webp(
 
     q = start_quality
     while q >= 55:
-        resized.save(webp_p, format="WEBP", quality=q, method=6, exact=False)
+        resized.save(webp_p, format="WEBP", quality=q, alpha_quality=90, method=6, exact=False)
         size_kb = os.path.getsize(webp_p) // 1024
         if size_kb <= max_kb:
             return q, os.path.getsize(webp_p)
         q -= 4
 
-    resized.save(webp_p, format="WEBP", quality=55, method=6, exact=False)
+    resized.save(webp_p, format="WEBP", quality=55, alpha_quality=90, method=6, exact=False)
     return 55, os.path.getsize(webp_p)
+
+
+def center_crop_to_aspect(img: Image.Image, target_w: int, target_h: int) -> Image.Image:
+    """Center-crop img to match target_w:target_h aspect ratio before resizing."""
+    w, h = img.size
+    target_ratio = target_w / target_h
+    cur_ratio = w / h
+    if abs(cur_ratio - target_ratio) < 1e-3:
+        return img
+    if cur_ratio > target_ratio:
+        new_w = int(round(h * target_ratio))
+        x0 = (w - new_w) // 2
+        return img.crop((x0, 0, x0 + new_w, h))
+    new_h = int(round(w / target_ratio))
+    y0 = (h - new_h) // 2
+    return img.crop((0, y0, w, y0 + new_h))
 
 
 def find_centre_seam_x(img: Image.Image, search_half_width: int = 24) -> int:

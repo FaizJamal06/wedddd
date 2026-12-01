@@ -18,3 +18,7 @@ reference/*
 .claude/skills/
 
 asset-pipeline/__pycache__/
+
+# Generation inputs and RGBA masters stay local (large binaries); the delivered WebP files in public/ are committed.
+asset-pipeline/raw/
+asset-pipeline/masters/
